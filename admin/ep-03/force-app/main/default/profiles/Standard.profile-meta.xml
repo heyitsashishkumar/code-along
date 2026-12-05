@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Kestrel_Service</application>
+        <default>false</default>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <custom>false</custom>
+    <layoutAssignments>
+        <layout>Installed_Unit__c-Installed Unit Layout</layout>
+    </layoutAssignments>
+    <tabVisibilities>
+        <tab>Installed_Unit__c</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+</Profile>

@@ -1,0 +1,11 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Installed_Unit__c",
+                "referenceId": "InstalledUnitRef1"
+            },
+            "CurrencyIsoCode": "USD"
+        }
+    ]
+}
