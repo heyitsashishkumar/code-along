@@ -1,0 +1,31 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Installed_Unit__c",
+                "referenceId": "Installed_Unit__cRef1"
+            },
+            "Name": "U-00001",
+            "CurrencyIsoCode": "USD",
+            "Model__c": "PX-90",
+            "Serial_Number__c": "PX90-4471",
+            "Install_Date__c": "2024-12-03",
+            "Warranty_End__c": "2027-12-03",
+            "Purchase_Price__c": 12000,
+            "Extended_Warranty__c": false
+        },
+        {
+            "attributes": {
+                "type": "Installed_Unit__c",
+                "referenceId": "Installed_Unit__cRef2"
+            },
+            "Name": "U-00003",
+            "CurrencyIsoCode": "GBP",
+            "Model__c": "PX-60",
+            "Serial_Number__c": "PX60-0388",
+            "Install_Date__c": "2023-12-26",
+            "Warranty_End__c": "2026-12-26",
+            "Extended_Warranty__c": false
+        }
+    ]
+}
