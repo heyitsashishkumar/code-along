@@ -1,6 +1,59 @@
-# Troubleshooting · ep-03 · Where does a pump live?
+# Troubleshooting · ep-04a · Fifteen ways to store a date
 
-The traps in episode 3 come first, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+The traps in episode 4, part 1 come first, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+
+## My Install Date value disappeared
+
+You changed Install Date from Text to Date, and the unit's Install Date is blank.
+
+- **Why:** that is what the warning said: *Changing to the selected datatype will cause you to lose all existing data in this field.* Salesforce can't turn "last spring, roughly" into a date, so it clears the field. It is expected, not a bug.
+- **Fix:** type a real date into the unit: Edit, Install Date, pick it from the calendar or type it in your own locale's format, Save.
+
+## There's no Change Field Type button
+
+- **Why:** it isn't on the field's detail page. It is on the field's **Edit** page.
+- **Fix:** Setup, Object Manager, Installed Unit, Fields & Relationships, click **Install Date**, click **Edit**. **Change Field Type** is at the top of that page.
+
+## Tom can't see the new fields
+
+Logged in as Tom, Serial Number, Install Date and the others aren't on U-00001.
+
+- **Why:** the wizard's third step, field-level security, had **Visible** unticked for his profile (or his profile isn't in the list: a hands-on org's Tom may be Standard Platform User).
+- **Fix:** log out as Tom. Open the field, **Set Field-Level Security**, tick **Visible** for his profile, Save. In a deployed org the trimmed profile files do this.
+
+## "Field Name Install_Date already exists" (or Warranty_End, and so on)
+
+- **Why:** the field exists already, or you deleted one with that name: a deleted field waits **15 days** in **Deleted Fields** and still holds its name. A new org from this folder has the field already, too.
+- **Fix:** Object Manager, Installed Unit, **Deleted Fields**, **Erase** the old one (or **Undelete** it), or pick another Field Name. In a new org made from this folder, don't make it again by hand.
+
+## "Invalid date" as Tom
+
+- **Why:** Tom's locale is English (United Kingdom), so dates go **day first**: `03/12/2024` is 3 December. `12/31/2024` is not a date for him.
+- **Fix:** type it day first, or pick it from the calendar.
+
+## The date looks different as me
+
+As Owen, U-00001's Install Date reads `12/3/2024`, not `03/12/2024`.
+
+- **Why:** your locale is English (United States), month first. It is the same date. Each person sees dates their own way.
+- **Fix:** nothing to fix. Another locale (such as English (India)) shows it day first.
+
+## No pounds in brackets next to Purchase Price
+
+Purchase Price reads `USD 12,000.00` as Tom, with nothing in brackets.
+
+- **Why:** the bracket shows the **viewer's** own currency, converted. Tom's personal currency must be GBP (see "Danny's deal shows dollars" below), and multiple currencies must be on. In a hands-on org without them you see only your symbol, like $12,000.00.
+- **Fix:** Setup, Users, Tom Ashworth, Edit, Currency **GBP - British Pound**, Save.
+
+## The Currency step asks for Length and Decimal Places
+
+- **Why:** this is the wizard in an org with multiple currencies off. (With them on, as in the video's org, it still asks for the two; the video leaves them as they are.)
+- **Fix:** keep what is there. If yours is empty, **16** and **2** work. Not tested here in a hands-on org.
+
+## I have two units, U-00001 and U-00002
+
+- **Why:** you loaded `data/Installed_Unit__c.json` into an org that already had U-00001.
+- **Fix:** nothing breaks. Delete U-00002, or ignore it. To fill in U-00001, use the README's `sf data update record` command, never the load.
 
 ## "no CustomField named Installed_Unit__c.CurrencyIsoCode found"
 

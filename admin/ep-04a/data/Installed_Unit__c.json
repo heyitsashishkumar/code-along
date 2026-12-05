@@ -5,7 +5,13 @@
                 "type": "Installed_Unit__c",
                 "referenceId": "InstalledUnitRef1"
             },
-            "CurrencyIsoCode": "USD"
+            "Name": "U-00001",
+            "CurrencyIsoCode": "USD",
+            "Serial_Number__c": "PX90-4471",
+            "Install_Date__c": "2024-12-03",
+            "Warranty_End__c": "2027-12-03",
+            "Purchase_Price__c": 12000,
+            "Extended_Warranty__c": false
         }
     ]
 }

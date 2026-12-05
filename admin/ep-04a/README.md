@@ -1,76 +1,68 @@
-# ep-03 · Where does a pump live?
+# ep-04a · Fifteen ways to store a date
 
-The finished org for **The Accidental Admin, episode 3**. Start the episode from [`ep-02b`](../ep-02b/); this folder is what your org looks like at the end of episode 3. Episode 4 starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+The finished org for **The Accidental Admin, episode 4, part 1**. Start the episode from [`ep-03`](../ep-03/); this folder is what your org looks like at the end of part 1. Part 2 starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-> **Edition note:** like `ep-02b`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, 3 used (you, Tom and Lena). This episode adds **no user**: it gives Tom a permission set.
+> **Edition note:** like `ep-03`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, 3 used (you, Tom and Lena). This episode adds **no user**.
 
 > **One way only:** this folder still turns on **multiple currencies** (from `ep-02a`), which can never be switched off. That's fine in a scratch org. Never deploy this folder to a work org.
 
-> **Why a new org needs two deploys:** the Installed Unit page layout shows the **Currency** field, and that field exists only once multiple currencies are on. A new org gets currencies from `settings/`, so deploy `settings/` first, then everything. One deploy would stop on the layout with `no CustomField named Installed_Unit__c.CurrencyIsoCode found`. The commands below do it in that order. The org you already have (from `ep-02b`) has currencies on, so it needs one deploy.
+> **Why a new org needs two deploys:** the Installed Unit page layout shows the **Currency** field, and that field exists only once multiple currencies are on. A new org gets currencies from `settings/`, so deploy `settings/` first, then everything. One deploy would stop on the layout with `no CustomField named Installed_Unit__c.CurrencyIsoCode found`. The commands below do it in that order. The org you already have (from `ep-03`) has currencies on, so it needs one deploy.
 
 ## What's in this folder
 
+Everything from `ep-03`, plus the five new fields (marked NEW):
+
 ```
-ep-03/
-  sfdx-project.json
-  config/project-scratch-def.json       the same blueprint as ep-02b
+ep-04a/
   force-app/main/default/
-    objects/Installed_Unit__c/          NEW: the object, with its "All" list view
-    tabs/Installed_Unit__c.tab-meta.xml NEW: its tab (Gears)
-    applications/Kestrel_Service.app-meta.xml            NEW: the Lightning app
-    flexipages/Kestrel_Service_UtilityBar.flexipage-meta.xml   NEW: the app's (empty) utility bar
-    layouts/Installed_Unit__c-Installed Unit Layout.layout-meta.xml   NEW: the page layout Salesforce made
-    permissionsets/Installed_Unit_Access.permissionset-meta.xml       NEW: Tom's key
-    profiles/Admin.profile-meta.xml     NEW (trimmed): what the new things add to System Administrator
-    profiles/Standard.profile-meta.xml  NEW (trimmed): what the new things add to Standard User
-    permissionsets/Kestrel_Practice.permissionset-meta.xml    from ep-01
-    settings/ objects/Account/ objects/Opportunity/            from ep-02a and ep-02b
-  data/plan.json  data/Account.json     Brookfield Water (from ep-01)
-  data/Installed_Unit__c.json           NEW: the first unit, U-00001
-  data/plan-installed-unit.json         NEW: loads only that unit (for the org you already have)
-  scripts/rename-admin-user.apex        from ep-01
-  scripts/add-deals.apex                from ep-02a
-  scripts/add-users.apex                from ep-02b
-  scripts/give-tom-access.apex          NEW: gives Tom the permission set
+    objects/Installed_Unit__c/fields/   NEW: Install_Date__c, Warranty_End__c, Serial_Number__c, Purchase_Price__c, Extended_Warranty__c
+    layouts/Installed_Unit__c-Installed Unit Layout.layout-meta.xml   CHANGED: the five fields added
+    profiles/Admin.profile-meta.xml     CHANGED (trimmed): field access for the five fields
+    profiles/Standard.profile-meta.xml  CHANGED (trimmed): field access for the five fields
+    everything else                     as in ep-03
+  data/Installed_Unit__c.json           CHANGED: U-00001 with its serial number, dates and price
+  data/plan-installed-unit.json         REMOVED: the org you already have updates U-00001 instead (see below)
   README.md  TROUBLESHOOTING.md
 ```
 
-## What changed in EP 3
+## What changed in EP 4a
 
-- **A custom object, Installed Unit** (Setup, Object Manager, Create, Custom Object): Label **Installed Unit**, Plural Label **Installed Units**, API Name **`Installed_Unit__c`** (Salesforce fills in `Installed_Unit` and adds `__c`, which marks a custom object), Record Name **Unit Number**, Data Type **Auto Number**, Display Format **`U-{00000}`**, Starting Number **1**, **Allow Reports** ticked. In `objects/Installed_Unit__c/`. Salesforce adds five fields by itself: Unit Number, Owner, Currency (because multiple currencies are on), Created By and Last Modified By.
-- **Its tab:** Tab Style **Gears**, visibility **Default On** for all profiles, **added to no app** (the tab wizard starts with every app ticked; the video unticks them all). In `tabs/`, and as `tabVisibilities` in the two profile files.
-- **A Lightning app, Kestrel Service** (Setup, Quick Find `app`, App Manager, New Lightning App): Primary Color **`#1F3A5F`** (navy); navigation items **Installed Units** (first, so the app opens on it), **Accounts**, **Cases**, **Reports**; visible to the **Standard User** and **System Administrator** profiles. "Use the app's image and color instead of the org's custom theme" is **not** ticked. In `applications/`; the profile files carry the app's visibility. The empty `flexipages/` file is the app's utility bar, which Salesforce makes for every Lightning app.
-- **The first record, U-00001**, owned by you (Owen Hartley), currency USD. It is data, so it is in `data/`.
-- **A permission set, Installed Unit Access** (License **None**): object permissions on Installed Units **Read, Create, Edit** (Delete, View All Records, Modify All Records and View All Fields stay clear), and the **Installed Units** tab **Available and Visible**. In `permissionsets/`.
-- **Tom has that permission set.** An assignment is a record, so `scripts/give-tom-access.apex` does it, like Setup, Users, Tom Ashworth, Permission Set Assignments, Edit Assignments.
-- **Why Tom needs it:** a new custom object gives profiles **no** object permissions. System Administrator gets them automatically (that is why you can open the object); Standard User, Tom's profile, gets none. So the profile files add the tab and the app, and **no** `objectPermissions` for Standard User. The first "Log in as Tom" shows the app but no Installed Units, until Tom has the permission set.
-- **Not changed:** currencies, time zones, Tom and Lena, login access, fiscal year, business hours, holiday and sharing from `ep-02a` and `ep-02b`; the `Kestrel_Practice` permission set.
+Every field is made in Setup, Object Manager, **Installed Unit**, **Fields & Relationships**, **New**. They are in `objects/Installed_Unit__c/fields/`.
 
-The profile files are **trimmed on purpose**: a full profile is thousands of lines of every permission in the org, and deploying all of it back into a new org would overwrite things this episode never touched. These two files keep only what episode 3 adds.
+- **Install Date** (`Install_Date__c`, **Date**). In the video it starts as a **Text(255)** field, so Owen can type "last spring, roughly" into it. Then Owen opens the field, **Edit**, **Change Field Type**, picks **Date** and clicks **OK** on the warning (it says the field's existing data will be lost): the value disappears, on purpose. This folder has the end result, a Date field.
+- **Warranty End** (`Warranty_End__c`, **Date**).
+- **Serial Number** (`Serial_Number__c`, **Text**, Length **20**; Required, Unique and External ID left off).
+- **Purchase Price** (`Purchase_Price__c`, **Currency**, Length **18**, Decimal Places **0**, as the wizard leaves it).
+- **Extended Warranty** (`Extended_Warranty__c`, **Checkbox**, Default Value **Unchecked**).
+- **Field access and layout.** The wizard's step 3 made each field **Visible** for every profile, and step 4 put it on the **Installed Unit Layout** (the first section, left column, in the order above). A deploy grants no field access by itself, so the two trimmed profile files carry **read and edit** access to the five fields, and the layout file has them.
+- **U-00001, filled in by Tom** (as the video does it): Serial Number **PX90-4471**, Install Date **3 Dec 2024**, Warranty End **3 Dec 2027**, Purchase Price **12,000** (USD), Extended Warranty unticked. It is data, so it is in `data/Installed_Unit__c.json`.
+- **Not changed:** the object, its tab, the Kestrel Service app, the permission sets (`Installed_Unit_Access` and `Kestrel_Practice` carry no field permissions), currencies, time zones, Tom and Lena.
+
+The profile files are **trimmed on purpose**, as in `ep-03`: a full profile is thousands of lines of every permission in the org, and deploying all of it back into a new org would overwrite things this episode never touched.
 
 ## See the changes on GitHub
 
-This folder was added in two commits: a plain copy of `ep-02b` (`copy ep-02b to ep-03`), then the episode's changes. Open [EP 3: Installed Unit, its tab, Kestrel Service, Installed Unit Access for Tom](https://github.com/heyitsashishkumar/code-along/commit/aa0492162b4b474c0939e9ad4d7bd995cf83947c): its page shows exactly what episode 3 added, green lines added. Everything in `force-app/` that the episode adds is new, so those lines are green.
+This folder was added in two commits: a plain copy of `ep-03` (`copy ep-03 to ep-04a`), then the episode's changes. Open the pull request or the second commit on GitHub: its page shows exactly what episode 4a added, green lines added.
 
-To compare on your own computer: `git diff --no-index admin/ep-02b admin/ep-03`.
+To compare on your own computer: `git diff --no-index admin/ep-03 admin/ep-04a`.
 
 ## By clicks (no code, nothing to deploy)
 
-Finished the clicks of [`ep-02b`](../ep-02b/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 3's four "Try it now" cards, in order. Open Setup from the gear at the top right.
+Finished the clicks of [`ep-03`](../ep-03/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 4a's four "Try it now" cards, in order. Open Setup from the gear at the top right. Reach Installed Unit by clicking **Setup**, **Object Manager**, then typing `Installed` in the Quick Find at the top right and clicking **Installed Unit**; don't type or paste the page's address (see TROUBLESHOOTING, "Insufficient Privileges").
 
-1. **Look first.** Click the App Launcher (nine dots), type `Accounts`, open **Accounts**: each **row** is a record, each **column** a field. (List empty? Search for `Brookfield`.) Then Setup, **Object Manager**, Quick Find at the top right (not the one on the left) `Asset`: look at its **Type** column, **Standard Object**.
-2. **Create Installed Unit and its tab.** Setup, **Object Manager**, **Create**, **Custom Object**. Label **Installed Unit**, Plural Label **Installed Units**. Click out of Label and Object Name fills itself `Installed_Unit`. Record Name **Unit Number**, Data Type **Auto Number**, Display Format **`U-{00000}`**, Starting Number **1**. Tick **Allow Reports** and **Launch New Custom Tab Wizard**, then **Save**. Read the note near the top of the form: *Permissions for this object are disabled for all profiles by default.* The wizard opens: Tab Style, click the magnifier, pick any style (the video uses **Gears**), **Next**; choose **Default On**, **Next**; **untick every app**, **Save**. On the object's **Details** page you can see the API Name, `Installed_Unit__c`.
-3. **Build Kestrel Service.** Quick Find `app`, **App Manager**, **New Lightning App**. App Name **Kestrel Service**, Primary Color Hex Value **`#1F3A5F`**, then **Next, Next, Next** (App Options, Utility Items, Navigation Items; leave the first two as they are, and leave "Use the app's image and color..." unticked). Navigation Items: click the search box, type a name, click it, then the **right arrow**: **Installed Units** first, then **Accounts**, **Cases**, **Reports**. **Next**. User Profiles: **Standard User** and **System Administrator**, right arrow each, **Save & Finish**. Open the App Launcher, type `Kestrel`, open **Kestrel Service**: it opens on **Installed Units** because it is the top item. Click **New**, leave Unit Number empty, check Owner is you and Currency is USD, **Save**. You should see the toast `Installed Unit "U-00001" was created.`
-4. **Log in as Tom, fail, fix, and log in again.** Quick Find `users`, **Users**, **Login** next to **Tom Ashworth**. Tom lands on **Sales**. App Launcher, `Kestrel`, **Kestrel Service**: it opens on **Accounts**, and the App Launcher finds no Installed Units. Click **Log out as Tom Ashworth** at the top. Now Quick Find `permission sets`, **New**: Label **Installed Unit Access**, License **--None--**, **Save**. Under Apps, click **Object Settings**, **Installed Units**, **Edit**: Tab Settings **Available** and **Visible**; Object Permissions **Read**, **Create**, **Edit** (leave Delete, View All Records and Modify All Records clear), **Save**. Then Quick Find `users`, **Users**, **Tom Ashworth**, scroll to **Permission Set Assignments**, **Edit Assignments**, pick **Installed Unit Access**, **Add**, **Save**. Log in as Tom again, open **Kestrel Service**: it opens on **Installed Units**. The list may say 0 items under Recently Viewed: open the list view picker (**Recently Viewed**) and pick **All**. **U-00001** is there. Click **Log out as Tom Ashworth**.
+1. **Make Install Date a Text field, on purpose.** **Fields & Relationships**, **New**, **Text**, **Next**. Field Label **Install Date**, Length **255**, **Next**. Field-level security: **Standard User** is **Visible**, **Next**. Add to layout: **Installed Unit Layout** ticked, **Save**. Then App Launcher (nine dots), `Kestrel`, **Kestrel Service**, open **U-00001**, **Edit**, type anything into Install Date (like `ask Gary`), **Save**. (Yes, on purpose: the next card fixes it.)
+2. **Change Install Date to a Date field, then add Warranty End.** **Fields & Relationships**, click **Install Date**, **Edit**, **Change Field Type**, pick **Date**. A warning says the existing data will be lost: click **OK**. **Next**, **Next**, **Save**. Then **New**, **Date**, **Next**, Field Label **Warranty End**, **Next**, **Next**, **Save**.
+3. **Add Serial Number, Purchase Price and Extended Warranty.** **New**, three times. Each time: pick the type, **Next**, fill in, **Next**, **Next**, **Save**. **Text**, Field Label **Serial Number**, Length **20**. **Currency**, Field Label **Purchase Price**, leave Length and Decimal Places as they are. **Checkbox**, Field Label **Extended Warranty**, Default Value **Unchecked**.
+4. **Log in as Tom and fill in U-00001. Then look at it as yourself.** Quick Find `users`, **Users**, **Login** next to **Ashworth, Tom**. App Launcher, `Kestrel`, **Kestrel Service**, **Installed Units**, the list view picker (**Recently Viewed**), **All**, **U-00001**, **Edit**. Serial Number `PX90-4471`, Install Date `03/12/2024`, Warranty End `03/12/2027` (day first: Tom's way), Purchase Price `12000`, **Save**. Click **Log out as Tom Ashworth**, then open U-00001 yourself.
 
-   *You should see:* Tom sees the unit only after step 4's permission set, and your own login never needed one.
+   *You should see:* as Tom, Install Date **03/12/2024** and Purchase Price **USD 12,000.00 (GBP 9,480.00)**. As yourself with an English (United States) locale: **12/3/2024** and **USD 12,000.00** with no bracket (another locale shows the date its own way).
 
 **What a hands-on org does differently**
 
-- **Licenses.** A hands-on org has **2 Salesforce licenses** and Tom's profile may be **Standard Platform User**, not Standard User. If so, at step 3's User Profiles page add **Standard Platform User** too, so the app reaches Tom, and give the permission set the same way.
-- **Not in the list?** On the Navigation Items and User Profiles pages the list shows only 50 names. Type in the search box to find the one you want.
-- **Currency field.** Currency shows on the New Installed Unit form only if you turned on multiple currencies in episode 2. Without it, skip that check.
-- **Permanent things.** Creating a custom object and an app can be undone later (you can delete them); multiple currencies can't.
+- **Every click works there.** Without multiple currencies (episode 2, part 1), Purchase Price shows your org's currency symbol, like **$12,000.00**: no currency code and no brackets. This is not tested here.
+- **The Currency step.** Without multiple currencies the wizard's Currency step asks for **Length** and **Decimal Places**: the video's org leaves them as they are. If yours asks and has no default, use **16** and **2**. This was not tested in a hands-on org.
+- **Licenses.** Tom's profile may be **Standard Platform User**. Step 3's Visible box is ticked by default for it too.
+- **Permanent things.** A field can be deleted later (it waits 15 days in Deleted Fields); multiple currencies can't be switched off.
 
 ## Deploy it
 
@@ -79,12 +71,12 @@ Do the one-time setup from the setup video first (Dev Hub, the CLI, `sf org logi
 **Two paths. Pick one.**
 
 - **A new org:** create it from this folder, then deploy in two steps, assign, load, run the four scripts and set the time zone, as below.
-- **The org you already have** (your `kestrel` org from `ep-02b`): see "The org you already have", further down.
+- **The org you already have** (your `kestrel` org from `ep-03`): see "The org you already have", further down.
 
 For a **new org**, from this folder:
 
 ```bash
-cd code-along/admin/ep-03
+cd code-along/admin/ep-04a
 sf org create scratch --definition-file config/project-scratch-def.json --alias kestrel --set-default --duration-days 30
 sf project deploy start --source-dir force-app/main/default/settings
 sf project deploy start
@@ -98,13 +90,13 @@ sf apex run --file scripts/give-tom-access.apex
 sf org open
 ```
 
-(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-03`.) In order:
+(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-04a`.) In order:
 
 1. **Create** the org.
 2. **Deploy the settings first**: multiple currencies with GBP and EUR, the fiscal year, the login policy, the business hours and the holiday.
-3. **Deploy everything**: the new object, tab, app, layout and permission set, the two profile changes, and the settings again (unchanged). It lists 16 components.
+3. **Deploy everything**: the five new fields, the layout with them on it, the two profile changes (they carry the field access), and the settings again (unchanged). It ends with `Status: Succeeded`.
 4. **Assign** the `Kestrel_Practice` permission set to yourself.
-5. **Load** Brookfield Water **and** the first unit, U-00001. Only once, or you'll get a second of each.
+5. **Load** Brookfield Water **and** the first unit, U-00001, with its serial number, dates and price already filled in. Only once, or you'll get a second of each.
 6. **Rename** yourself to Owen Hartley.
 7. **Add the deals**: Brookfield Water - pumps and Pennine Pumps - Manchester.
 8. **Add the users**: Tom and Lena, and your own time zone.
@@ -116,28 +108,25 @@ Already have a `kestrel` org? A new one with the same alias takes over the name.
 
 ### The org you already have
 
-Your `kestrel` org is at the end of episode 2 (`ep-02b`). From **this** folder:
+Your `kestrel` org is at the end of episode 3 (`ep-03`). From **this** folder:
 
 ```bash
-cd code-along/admin/ep-03
+cd code-along/admin/ep-04a
 sf config set target-org kestrel
 sf project deploy start --ignore-conflicts
-sf data import tree --plan data/plan-installed-unit.json
-sf apex run --file scripts/give-tom-access.apex
+sf data update record --sobject Installed_Unit__c --where "Name='U-00001'" --values "Serial_Number__c='PX90-4471' Install_Date__c=2024-12-03 Warranty_End__c=2027-12-03 Purchase_Price__c=12000"
 ```
 
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
 - **Deploy** with `--ignore-conflicts`, because each folder is its own project. Your org already has multiple currencies, so one deploy is enough.
-- **The unit load** uses `plan-installed-unit.json`, which holds only the unit. Don't use `plan.json` here: it would add a second Brookfield Water.
-- **The permission set script** gives Tom the access. Don't run the other scripts: your org already has their work.
+- **The record update** fills in U-00001. **Never load `data/Installed_Unit__c.json` into this org**: that makes a second unit, U-00002. (There is no `plan-installed-unit.json` in this folder for that reason.) Don't run the scripts either: your org already has their work.
 
-Did episode 3 by hand, with the video? Still run the deploy if you want the profile and layout changes; you can skip the unit load (you made U-00001 yourself) and the script (you gave Tom the permission set yourself). The deploy finds the object, tab, app and permission set by name and updates them.
+Did episode 4a by hand, with the video? Still run the deploy if you want the profile and layout changes; the deploy finds the fields by name and updates them. Skip the record update (you filled in U-00001 as Tom).
 
 ## What you should see
 
-- **Setup, Object Manager:** **Installed Unit**, API Name **`Installed_Unit__c`**, Type **Custom Object**. Open it, Fields & Relationships: **5 items** (Created By, Currency, Last Modified By, Owner, Unit Number). Unit Number is an **Auto Number**.
-- **Setup, Tabs:** **Installed Units**, Gears, in no app (the App Launcher's **All Items** finds it; the Kestrel Service bar shows it first).
-- **Setup, App Manager:** **Kestrel Service**, a Lightning app, navy header. Open it: the bar reads **Installed Units, Accounts, Cases, Reports**, and it lands on Installed Units.
-- **Installed Units, list view All:** one item, **U-00001**, owner Owen Hartley.
-- **Setup, Permission Sets, Installed Unit Access:** Object Settings, Installed Units: Read, Create, Edit; the tab **Available and Visible**. Manage Assignments: **Tom Ashworth**.
-- **Login, next to Tom Ashworth:** the Kestrel Service app opens on **Installed Units**, and **All** lists **U-00001**. Lena, who has no permission set, would see no Installed Units.
+- **Setup, Object Manager, Installed Unit, Fields & Relationships:** **10 items**: the five from episode 3 plus **Install Date** (Date), **Purchase Price** (Currency(18, 0)), **Serial Number** (Text(20)), **Warranty End** (Date) and **Extended Warranty** (Checkbox).
+- **Installed Unit Layout:** the five new fields, in that order, in the first section's left column.
+- **U-00001 as yourself** (English (United States)): Install Date **12/3/2024**, Warranty End **12/3/2027**, Purchase Price **USD 12,000.00**, Serial Number **PX90-4471**, Extended Warranty an empty tick box.
+- **U-00001 as Tom** (Login next to Tom Ashworth, English (United Kingdom)): Install Date **03/12/2024**, Warranty End **03/12/2027**, Purchase Price **USD 12,000.00 (GBP 9,480.00)**.
+- **Installed Units, list view All:** one item, **U-00001**.
