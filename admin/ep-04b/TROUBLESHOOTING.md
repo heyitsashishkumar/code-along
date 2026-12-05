@@ -1,6 +1,66 @@
-# Troubleshooting · ep-04a · Fifteen ways to store a date
+# Troubleshooting · ep-04b · The big blue one
 
-The traps in episode 4, part 1 come first, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+The traps in episode 4, part 2 come first, then episode 4, part 1's, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+
+## A warning pop-up when I tick Required
+
+A box titled **Warning: Potential Integration Impact** appears.
+
+- **Why:** making a field required can break any outside system or code that creates records without a value for it: *Making this field required may break existing API or Apex requests that do not supply a value for this field.* In this practice org nothing does, so it is safe.
+- **Fix:** click **Confirm**, then Save as usual. Click Cancel if you aren't sure.
+
+## "Unique" or "Required" won't save, or an old unit stops me
+
+Saving Serial Number with Required or Unique ticked fails, or a unit refuses to save later.
+
+- **Why:** **Unique** can't be turned on while two units already share a serial number (ABC and abc count as the same when case-insensitive). **Required** is checked on every save: a unit with an empty serial number can't be saved until it has one.
+- **Fix:** open the units, give each its own serial number (or delete the extra), then save the field again. Old units with empty serials are fine until you edit them.
+
+## "duplicate value found: Serial_Number__c duplicates value on record with id: ..."
+
+As Tom, saving a new unit with `px90-4471` stops with this message.
+
+- **Why:** that is the Unique rule working. `px90-4471` is the same serial as U-00001's `PX90-4471`, because the rule ignores capital letters. The refused save used up a Unit Number, so the next unit may be U-00003 and not U-00002. That is normal.
+- **Fix:** type a serial number no unit has, like `PX60-0388`.
+
+## "Complete this field." on Serial Number
+
+- **Why:** Serial Number is Required now. Salesforce refuses an empty one, and a "We hit a snag" box may stay open over the form until the next Save.
+- **Fix:** type a serial number. Save again.
+
+## "Field Name Model already exists", or the deleted field is called Model_del
+
+You made Model again after deleting it and Salesforce complains, or Deleted Fields lists **Model_del__c**.
+
+- **Why:** a deleted field waits **15 days** in Deleted Fields. Salesforce renames it to `Model_del__c` and a field named Model can be made again. If the name is still taken, an older deleted Model is still waiting.
+- **Fix:** Object Manager, Installed Unit, **Deleted Fields**, **Erase** the old one (or **Undelete** it), or pick another Field Name. Erase can't be undone.
+
+## "Unable to Complete the Requested Change" when I delete Warranty End
+
+- **Why:** the formula Under Warranty uses Warranty End. *This custom field is referenced elsewhere in salesforce.com.* Salesforce won't delete a field that another field needs.
+- **Fix:** click **here** to return. Delete or change the formula field first, then the date. (The video leaves both alone.)
+
+## "Error: Field TODAY does not exist. Check spelling."
+
+- **Why:** the formula is `Warranty_End__c >= TODAY`, without the brackets. TODAY is a function, and a function needs `()`.
+- **Fix:** type `TODAY()` and click **Check Syntax** again.
+
+## Under Warranty isn't ticked, or the unit isn't on Tom's list
+
+- **Why:** the unit's Warranty End is in the past (Under Warranty is a comparison with today), or the list view's **NEXT 30 DAYS** starts **tomorrow**: a unit whose warranty ends today is under warranty but isn't on the list.
+- **Fix:** set the unit's Warranty End three weeks from today. See the README's "A date to set yourself".
+
+## I can't find "Warranty ending soon" in the code
+
+- **Why:** it is a **private** list view, Tom's own, and an admin can't retrieve or deploy another user's private list view.
+- **Fix:** make it by clicks as Tom (the README's card 5).
+
+## "You cannot deploy to a required field: Installed_Unit__c.Serial_Number__c"
+
+A deploy stops on a profile after you made Serial Number Required.
+
+- **Why:** Salesforce doesn't allow a profile file to list a required field's access, because it is always visible and editable. This folder's profile files leave it out.
+- **Fix:** delete the Serial Number block from your own profile files and deploy again.
 
 ## My Install Date value disappeared
 
