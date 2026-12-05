@@ -1,6 +1,70 @@
-# Troubleshooting · ep-02b · While you're in there
+# Troubleshooting · ep-03 · Where does a pump live?
 
-The traps in episode 2, part 2 come first, then the errors from building this folder (the scripts, the time zone command, and moving an org you already have). Below them are episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. Part 1's currency traps are in [ep-02a's TROUBLESHOOTING.md](../ep-02a/TROUBLESHOOTING.md). The setup video's messages were copied from a real terminal (Salesforce CLI 2.158.7); the ones new in `ep-02a` and `ep-02b` were copied from a real terminal too (Salesforce CLI 2.138.6), when these folders were tested in fresh scratch orgs. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+The traps in episode 3 come first, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+
+## "no CustomField named Installed_Unit__c.CurrencyIsoCode found"
+
+The first deploy in a new org stops with one failure. The note at the top of the New Custom Object form, *Permissions for this object are disabled for all profiles by default*, is the answer to the "Logged in as Tom" trap below. Type Layout, name `Installed_Unit__c-Installed Unit Layout`, problem: `In field: field - no CustomField named Installed_Unit__c.CurrencyIsoCode found` (copied).
+
+- **Why:** the Installed Unit page layout shows the **Currency** field, and Salesforce adds that field to every object only once **multiple currencies** are on. A brand new org doesn't have them on yet, and one deploy can't turn them on and use them in the same go.
+- **Fix:** deploy the settings first, then everything: `sf project deploy start --source-dir force-app/main/default/settings`, then `sf project deploy start`. The README's new-org commands already do this. In the org you already have (from `ep-02b`), currencies are on, so one deploy works.
+
+## My first unit is called U-00000
+
+The first record's Unit Number reads `U-00000`, not `U-00001`.
+
+- **Why:** an Auto Number starts at the **Starting Number** you gave. The form's default is **0**. In the by-clicks path, you left it at 0. (In this folder, the object file carries `<startingNumber>1</startingNumber>`.)
+- **Fix:** nothing breaks, the record is fine. To match the video, delete the unit, Setup, Object Manager, Installed Unit, Fields & Relationships, **Unit Number**, Edit, Starting Number **1**, Save, and make a new one.
+
+## Logged in as Tom, I can't see Installed Units
+
+Tom has Kestrel Service, the app opens on **Accounts**, and the App Launcher finds nothing for `Installed`.
+
+- **Why:** a new custom object gives profiles **no object permissions**. System Administrator gets them automatically, which is why you can see the object. Standard User, Tom's profile, gets none, and a standard profile's object permissions can't be edited. A tab with **Default On** only means the door isn't hidden; he still has no key.
+- **Fix:** give him the key with a permission set. Log out as Tom. Setup, Quick Find `permission sets`, open **Installed Unit Access**, Object Settings, Installed Units, Edit: Tab Settings **Available** and **Visible**, Object Permissions **Read, Create, Edit**, Save. Then give it to Tom: Users, Tom Ashworth, Permission Set Assignments, Edit Assignments, **Installed Unit Access**, Add, Save. Or run `sf apex run --file scripts/give-tom-access.apex`. Log in as Tom again.
+
+## I gave Tom the permission set, and the unit list is empty
+
+Tom opens **Installed Units** and sees **Recently Viewed**, 0 items.
+
+- **Why:** Recently Viewed lists only records Tom himself has opened.
+- **Fix:** click the list view picker (**Recently Viewed**) and pick **All**. **U-00001** is there.
+
+## "There is no Tom Ashworth yet"
+
+`scripts/give-tom-access.apex` stops with `System.IllegalArgumentException: There is no Tom Ashworth yet. Run scripts/add-users.apex first (or add Tom by hand, as in episode 2).`
+
+- **Why:** the script gives the permission set to a user named Tom Ashworth, and your org has none (or he is deactivated).
+- **Fix:** run `sf apex run --file scripts/add-users.apex` first, as the README's order shows, then run the script again.
+
+## "Already there, skipped: Tom Ashworth has Installed Unit Access"
+
+That is not an error. The script found the assignment in place and did nothing. Running it twice is safe.
+
+## Kestrel Service, or Installed Units, isn't in the list of items
+
+On the app wizard's Navigation Items or User Profiles page, the name you want isn't in the Available list.
+
+- **Why:** each list shows only the first 50 items.
+- **Fix:** click in the search box above it and type the name, for example `Installed`, then click it and the right arrow. There is no Add button: the arrow moves it.
+
+## The tab isn't in the Kestrel Service bar, or Installed Units isn't first
+
+- **Why:** you added the items in another order, or didn't add the tab. New items land at the bottom. The first navigation item is the page the app opens on.
+- **Fix:** App Manager, the row's arrow, **Edit**, **Navigation Items**. Put Installed Units at the top (the up arrow), Save.
+
+## I can't pick Tom's profile, or Tom has a different one
+
+In a free hands-on org, Tom's profile can be **Standard Platform User**, because that org has only 2 Salesforce licenses.
+
+- **Fix:** at the app wizard's User Profiles step, add that profile too. The permission set works the same.
+
+## I can't open Setup to make the permission set
+
+You can't reach Setup to make the permission set.
+
+- **Why:** you are still logged in as Tom, and Setup is out of reach for him.
+- **Fix:** click **Log out as Tom Ashworth** at the top first.
 
 ## My own time zone still says Los Angeles
 

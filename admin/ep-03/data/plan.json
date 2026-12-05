@@ -4,5 +4,11 @@
         "files": [
             "Account.json"
         ]
+    },
+    {
+        "sobject": "Installed_Unit__c",
+        "files": [
+            "Installed_Unit__c.json"
+        ]
     }
 ]

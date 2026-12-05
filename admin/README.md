@@ -12,8 +12,9 @@ Each folder is Kestrel's practice org **at the end of one episode**, as a comple
 | [ep-01](ep-01/) | Same metadata as `ep-00`, plus the account Brookfield Water (in `data/`) and a script that renames you to Owen Hartley | Episode 1: You're the Salesforce guy now |
 | [ep-02a](ep-02a/) | Multiple currencies on (USD corporate, GBP 0.79, EUR 0.92, in `settings/`), plus a script that adds two deals to Brookfield Water | Episode 2, part 1: Manchester wants pounds |
 | [ep-02b](ep-02b/) | Fiscal year from April, the login access policy, Manchester Support Hours and a holiday, and Account and Opportunity sharing Public Read Only (in `settings/` and `objects/`), plus a script that adds Tom and Lena and sets your time zone, and one command for the company's time zone | Episode 2, part 2: While you're in there |
+| [ep-03](ep-03/) | The custom object Installed Unit (`Installed_Unit__c`, Auto Number `U-{00000}`) with its tab, the Lightning app Kestrel Service, the first unit U-00001 (in `data/`), and the permission set Installed Unit Access, plus a script that gives it to Tom | Episode 3: Where does a pump live? |
 
-More folders are added as each episode is recorded. Episode 2 comes in two parts, so it has two folders, `ep-02a` and `ep-02b`.
+More folders are added as each episode is recorded. Episode 2 comes in two parts, so it has two folders, `ep-02a` and `ep-02b`. A new org needs two deploys from `ep-03` on (settings first); that folder's README shows the order.
 
 ## Start any episode
 
