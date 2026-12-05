@@ -66,6 +66,17 @@ You can't reach Setup to make the permission set.
 - **Why:** you are still logged in as Tom, and Setup is out of reach for him.
 - **Fix:** click **Log out as Tom Ashworth** at the top first.
 
+## "Insufficient Privileges" when I click New on Installed Unit's fields
+
+Setup, Object Manager, Installed Unit, Fields & Relationships, **New**. Instead of *Step 1. Choose the field type*, the page says (copied from the screen):
+
+> Insufficient Privileges
+> You do not have the level of access necessary to perform the operation you requested. Please contact the owner of the record or your administrator if access is necessary.
+
+- **When:** only when the address bar shows the object's API name, `…/lightning/setup/ObjectManager/Installed_Unit__c/…`. That happens when you type, paste or bookmark that address, or open a link someone sent. Clicking your way there never does it. Open Installed Unit from the Object Manager list, from **Search Setup** at the top, or from the gear's **Edit Object** on the Installed Units tab, and the address shows a code starting with `01I` where `Installed_Unit__c` was. Then New opens the wizard.
+- **Why:** this is how Salesforce behaves, not something this folder does. An Installed Unit made by clicks, as in the video, does the same. For a custom object, the New Custom Field page needs the object's ID (the `01I` code) and can't find the object from its API name. Your permissions are fine: New on **Account** works, because a standard object's address always uses its name. The same address also breaks **Set History Tracking**, **Deleted Fields** and **New** on Record Types.
+- **Fix:** refreshing the page doesn't help. Click **Object Manager** at the top of Setup, type `Installed` in the Quick Find box at the top right, and click **Installed Unit**. Then click **Fields & Relationships**, then **New**. A bookmark of that page works, but only in this org: a new org gives the object a new `01I` code.
+
 ## My own time zone still says Los Angeles
 
 You changed the company's Default Time Zone to Chicago, but your picture, Settings, Advanced User Details still says **(GMT-08:00) Pacific Standard Time (America/Los_Angeles)**.
