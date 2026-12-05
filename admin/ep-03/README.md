@@ -50,7 +50,7 @@ The profile files are **trimmed on purpose**: a full profile is thousands of lin
 
 ## See the changes on GitHub
 
-This folder was added in two commits: a plain copy of `ep-02b` (`copy ep-02b to ep-03`), then the episode's changes. Open the second commit: its page shows exactly what episode 3 added, green lines added. Everything in `force-app/` that the episode adds is new, so those lines are green.
+This folder was added in two commits: a plain copy of `ep-02b` (`copy ep-02b to ep-03`), then the episode's changes. Open [EP 3: Installed Unit, its tab, Kestrel Service, Installed Unit Access for Tom](https://github.com/heyitsashishkumar/code-along/commit/aa0492162b4b474c0939e9ad4d7bd995cf83947c): its page shows exactly what episode 3 added, green lines added. Everything in `force-app/` that the episode adds is new, so those lines are green.
 
 To compare on your own computer: `git diff --no-index admin/ep-02b admin/ep-03`.
 
