@@ -12,7 +12,7 @@ One playlist that builds Miller Supply's **Customer Desk** from zero: the screen
 | 2 | How This Playlist Works | no code |
 | 3 | Your Own Free Salesforce Org | no code |
 | 4 | VS Code, the Terminal and the Salesforce CLI | no code |
-| 5 | The Extension Pack, Your Project, and Connecting Your Org | [005-lwc-your-project](005-lwc-your-project/) |
+| 5 | The Extension Pack, Your Project, and Connecting Your Org | [005-lwc-project-connect](005-lwc-project-connect/) |
 | 6 | Your First Component | [006-lwc-first-component](006-lwc-first-component/) |
 | 7 | Put Your Component on a Real Salesforce Page | [007-lwc-on-a-real-page](007-lwc-on-a-real-page/) |
 | 8 | Show Data from JavaScript | [008-lwc-show-data](008-lwc-show-data/) |
