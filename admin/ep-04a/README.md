@@ -59,7 +59,7 @@ Finished the clicks of [`ep-03`](../ep-03/README.md#by-clicks-no-code-nothing-to
 
 **What a hands-on org does differently**
 
-- **Every click works there.** Without multiple currencies (episode 2, part 1), Purchase Price shows your org's currency symbol, like **$12,000.00**: no currency code and no brackets. Tested: with Length **16** and Decimal Places **2** it shows **$12,000.00**; left at 18 and 0 it shows **$12,000**.
+- **Every click works there.** Without multiple currencies (episode 2, part 1), Purchase Price shows your org's currency symbol, like **$12,000.00**: no currency code and no brackets. Checked on 6 Dec 2026: the Currency step starts at 18 and 0, and left there the price shows without cents (**₹12,000** in an org set to India); with Decimal Places **2** it shows cents, like **$12,000.00** in a US-dollar org.
 - **The Currency step.** Without multiple currencies the wizard's Currency step starts at Length **18** and Decimal Places **0**. Type **16** and **2** to see cents. With multiple currencies on, a note says decimal places are set per currency instead, so leave both boxes (the video's org does).
 - **Licenses.** Tom's profile may be **Standard Platform User**. Step 3's Visible box is ticked by default for it too.
 - **Permanent things.** A field can be deleted later (it waits 15 days in Deleted Fields); multiple currencies can't be switched off.
