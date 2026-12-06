@@ -126,7 +126,7 @@ Did episode 4a by hand, with the video? Still run the deploy if you want the pro
 ## What you should see
 
 - **Setup, Object Manager, Installed Unit, Fields & Relationships:** **10 items**: the five from episode 3 plus **Install Date** (Date), **Purchase Price** (Currency(18, 0)), **Serial Number** (Text(20)), **Warranty End** (Date) and **Extended Warranty** (Checkbox).
-- **Installed Unit Layout:** the five new fields, in that order, in the first section's left column.
+- **Installed Unit Layout:** the five new fields, in the first section's left column. On a record they read Install Date, Currency, Warranty End, Serial Number, Purchase Price, Extended Warranty: the Currency field (multiple currencies) sits between the first two.
 - **U-00001 as yourself** (English (United States)): Install Date **12/3/2024**, Warranty End **12/3/2027**, Purchase Price **USD 12,000.00**, Serial Number **PX90-4471**, Extended Warranty an empty tick box.
 - **U-00001 as Tom** (Login next to Tom Ashworth, English (United Kingdom)): Install Date **03/12/2024**, Warranty End **03/12/2027**, Purchase Price **USD 12,000.00 (GBP 9,480.00)**.
 - **Installed Units, list view All:** one item, **U-00001**.

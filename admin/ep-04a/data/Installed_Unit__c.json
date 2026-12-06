@@ -5,7 +5,6 @@
                 "type": "Installed_Unit__c",
                 "referenceId": "InstalledUnitRef1"
             },
-            "Name": "U-00001",
             "CurrencyIsoCode": "USD",
             "Serial_Number__c": "PX90-4471",
             "Install_Date__c": "2024-12-03",
