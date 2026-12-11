@@ -4,7 +4,7 @@ The code at the end of **video 6** of *LWC & Apex from Zero: Code Along*, "Your 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: *(link to video 6 in the playlist: to be added)*
+Video: [#6 · LWC: Your First Component: Three Files and What Every Line Means](https://youtu.be/m0gM1ke_CKM)
 
 ## What you built
 
