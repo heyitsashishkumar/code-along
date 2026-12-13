@@ -68,6 +68,33 @@ Your path will look different. There is no line or column.
 
 **Fix:** in `customerCard.js-meta.xml`, line 6, type the second underscore so it reads `<target>lightning__AppPage</target>`. Save and deploy again. It says succeeded.
 
+## Deploy failed after changing the meta file: `must be terminated by the matching end-tag "</targets>"`
+
+**What you see:** the deploy fails with two errors, one after the other:
+
+- "Error parsing file: LWC Metadata Xml Parser: ParseError at [row,col]:[7,3]"
+- "XML parse error: ParseError at [row,col]:[7,3]"
+
+Each is followed by:
+
+```text
+Message: The element type "targets" must be terminated by the matching end-tag "</targets>".
+```
+
+These are the words the `sf project deploy start` command prints. VS Code's Output may show them a little differently, and any path in it will look different on your computer.
+
+**Why:** the closing tag `</targets>` is missing. The file reads `<targets>` and its `<target>` line, but never closes `targets`. `[7,3]` is row 7, column 3: the `</LightningComponentBundle>` line, where the reader noticed.
+
+**Fix:** add `</targets>` on its own line, right under the `<target>` line and above `</LightningComponentBundle>`, as on the video's card:
+
+```xml
+    <targets>
+        <target>lightning__AppPage</target>
+    </targets>
+```
+
+Save and deploy again.
+
 ## Still stuck?
 
 Comment under the video with:
