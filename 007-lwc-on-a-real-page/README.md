@@ -4,7 +4,7 @@ The code at the end of **video 7** of *LWC & Apex from Zero: Code Along*, "Put Y
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#7 · LWC: Put Your Component on a Real Salesforce Page](VIDEO-LINK-TO-BE-ADDED)
+Video: [#7 · LWC: Put Your Component on a Real Salesforce Page](https://youtu.be/uKm8JH014Io)
 
 ## What you built
 
