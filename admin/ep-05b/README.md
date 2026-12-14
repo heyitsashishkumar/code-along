@@ -118,7 +118,7 @@ sf apex run --file scripts/add-contract.apex
 
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
 - **Deploy** with `--ignore-conflicts`, because each folder is its own project. It ends with `Status: Succeeded`.
-- **`add-contract.apex`** prices Tom's first unit, adds `PX60-0417` and `PX60-0452`, makes the Draft contract and its three Covered Units. It prints `Added a Draft contract covering 3 units`. Run it again and it says `Already there, skipped`.
+- **`add-contract.apex`** prices the two PX-60s (`PX60-0388` and `PX60-0417`, which `ep-05a` already holds), adds `PX60-0452`, makes the Draft contract and its three Covered Units. It prints `Added a Draft contract covering 3 units`. Run it again and it says `Already there, skipped`.
 - **Never load `data/` into this org**, and don't run the other scripts: your org already has their work.
 - Did the by-clicks cards instead? You have these fields already. Run the deploy only if you want the layout and profile changes: it finds the fields by name and updates them.
 

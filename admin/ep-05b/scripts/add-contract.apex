@@ -1,6 +1,6 @@
 // Episode 5 part 2's data, as a script, for the org you already have (a new org loads it with data/plan.json):
-//   - price Tom's first unit, PX60-0388, at GBP 7,110 (PX60-0417 is added with the same price),
-//   - Tom's units PX60-0417 and PX60-0452 on Brookfield Water, if they aren't there,
+//   - price the two PX-60s, PX60-0388 and PX60-0417 (Tom's unit from part 1), at GBP 7,110 each,
+//   - Tom's units PX60-0417 and PX60-0452 on Brookfield Water, if they aren't there (part 1's script adds PX60-0417),
 //   - a Draft contract for Brookfield Water (start 1 Jan 2027, 12 months) covering U-00001 and the two priced PX-60s.
 // Safe to run twice: it skips what is already there.
 //   sf apex run --file scripts/add-contract.apex
@@ -9,7 +9,7 @@ if (brookfield.isEmpty()) {
     throw new IllegalArgumentException('No account called Brookfield Water.');
 }
 Id acc = brookfield[0].Id;
-List<Installed_Unit__c> px = [SELECT Id, Purchase_Price__c FROM Installed_Unit__c WHERE Serial_Number__c = 'PX60-0388' AND Purchase_Price__c = null];
+List<Installed_Unit__c> px = [SELECT Id, Purchase_Price__c FROM Installed_Unit__c WHERE Serial_Number__c IN ('PX60-0388', 'PX60-0417') AND Purchase_Price__c = null];
 for (Installed_Unit__c u : px) { u.Purchase_Price__c = 7110; }
 update px;
 Set<String> have = new Set<String>();
