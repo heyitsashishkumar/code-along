@@ -1,6 +1,40 @@
-# Troubleshooting · ep-04b · The big blue one
+# Troubleshooting · ep-05a · Lookup or master-detail?
 
 The traps in episode 4, part 2 come first, then episode 4, part 1's, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+
+## "Cannot add master-detail relationship due to existing data rows"
+
+Making Account a master-detail field stops with this message (a deploy shows it as a component failure on `Installed_Unit__c.Account__c`).
+
+- **Why:** a master-detail field is required, so Salesforce won't add one while any unit has no Account. One empty unit is enough.
+- **Fix:** make Account a **Lookup** first, give **every** unit an account (the paper-clip test unit too: delete it or fill it), then change the field type. By code that is the `lookup-first` folder, `scripts/fill-accounts.apex`, then the real deploy (README, "The org you already have").
+
+## "You cannot deploy to a required field: Installed_Unit__c.Account__c"
+
+- **Why:** a master-detail field is always required, and Salesforce refuses a profile or permission set that names a required field.
+- **Fix:** remove the `fieldPermissions` block for `Installed_Unit__c.Account__c` from the file. Nothing else is needed: the field is always visible and editable.
+
+## "Permission Read Installed_Unit__c depends on permission(s): Read Account"
+
+Tom's (or anyone's) permission set refuses to save or deploy Installed Unit permissions.
+
+- **Why:** a unit is now the detail of an account, so reading units needs reading accounts. Changing Account to master-detail also **emptied** the set's Installed Unit boxes without a word.
+- **Fix:** by clicks, tick **Read**, **Create**, **Edit** on Installed Units again and Salesforce adds Read on Accounts. By code, deploy this folder: `Installed_Unit_Access` has both.
+
+## Tom can see units but can't add one
+
+- **Why:** either his Installed Unit boxes were emptied by the change (see above), or the master-detail's **Sharing Setting** is **Read/Write**, which needs edit access to the account itself.
+- **Fix:** re-tick Read, Create, Edit on the permission set, and set the Sharing Setting to **Read Only** (Fields & Relationships, Account, Edit).
+
+## My unit vanished
+
+- **Why:** its account was deleted, and a master-detail's detail records go with their master.
+- **Fix:** **Recycle Bin** (App Launcher, search it), undelete the account: its units come back. It works for up to 15 days.
+
+## "Installed Units isn't on Brookfield's page", or "There's no Owner on my units"
+
+- **Why:** the related list loads when it scrolls into view, and a deployed field doesn't add itself to a layout (this folder's Account Layout does). A unit has no Owner because the account's owner owns it.
+- **Fix:** scroll down on **Related**, or add **Installed Units** to the Account page layout. No Owner is right.
 
 ## A warning pop-up when I tick Required
 

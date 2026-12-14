@@ -11,7 +11,8 @@
             "Install_Date__c": "2024-12-03",
             "Warranty_End__c": "2027-12-03",
             "Purchase_Price__c": 12000,
-            "Extended_Warranty__c": false
+            "Extended_Warranty__c": false,
+            "Account__c": "@AccountRef1"
         },
         {
             "attributes": {
@@ -23,7 +24,8 @@
             "Serial_Number__c": "PX60-0388",
             "Install_Date__c": "2023-12-26",
             "Warranty_End__c": "2026-12-26",
-            "Extended_Warranty__c": false
+            "Extended_Warranty__c": false,
+            "Account__c": "@AccountRef1"
         }
     ]
 }
