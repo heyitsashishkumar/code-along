@@ -23,8 +23,9 @@ ep-05a/
     layouts/Account-Account Layout      NEW: the Installed Units related list added
     permissionsets/Installed_Unit_Access   CHANGED: Read on Account added (Installed Unit's Read, Create, Edit again)
     everything else                     as in ep-04b
-  data/Installed_Unit__c.json           CHANGED: both units belong to Brookfield Water
+  data/Installed_Unit__c.json           CHANGED: all three units belong to Brookfield Water (Tom's PX60-0417 added)
   scripts/fill-accounts.apex            NEW: gives every unit its account (for the org you already have)
+  scripts/add-tom-unit.apex             NEW: adds Tom's unit PX60-0417 (for the org you already have)
   lookup-first/                         NEW: a tiny project that makes Account a plain lookup first (same path)
   README.md  TROUBLESHOOTING.md
 ```
@@ -38,7 +39,7 @@ ep-05a/
 - **Installed Unit Access** lost every Installed Unit permission when the field changed; this folder gives them back (**Read, Create, Edit**) and adds **Read on Account**. Salesforce refuses the set without it: `Permission Read Installed_Unit__c depends on permission(s): Read Account`.
 - **No field permissions for Account.** A master-detail field is required, so it's always visible. Naming it in a profile or permission set stops the deploy: `You cannot deploy to a required field`.
 - **Brookfield's page** shows an **Installed Units** related list: a deploy doesn't add one, so the Account Layout file in this folder does.
-- **Both units belong to Brookfield Water**: **U-00001** and Tom's **PX60-0388** (U-00002 in a new org).
+- **All three units belong to Brookfield Water**: **U-00001**, Tom's **PX60-0388** (U-00002 in a new org) and the unit Tom adds himself at the end, **PX60-0417** (U-00003 in a new org).
 - **Not in this folder:** the video's throwaway "Paper Clip Test" and "Staple Test" accounts (the try-it cards make and delete them), and Tom's private list view from ep-04b.
 - **Not changed:** the other fields, the tab, the Kestrel Service app, currencies, time zones, Tom and Lena.
 
@@ -90,7 +91,7 @@ sf org open
 2. **Deploy the settings first**: multiple currencies with GBP and EUR, the fiscal year, the login policy, the business hours and the holiday.
 3. **Deploy everything**: the master-detail Account field, the layouts, the permission-set changes and the rest. It ends with `Status: Succeeded`. A new org has no units yet, so a master-detail field is allowed straight away.
 4. **Assign** the `Kestrel_Practice` permission set to yourself.
-5. **Load** Brookfield Water **and** the two units, each pointing at Brookfield Water. Only once, or you'll get a second of each.
+5. **Load** Brookfield Water **and** the three units, each pointing at Brookfield Water. Only once, or you'll get a second of each.
 6. **Rename** yourself to Owen Hartley.
 7. **Add the deals**: Brookfield Water - pumps and Pennine Pumps - Manchester.
 8. **Add the users**: Tom and Lena, and your own time zone.
@@ -113,12 +114,14 @@ sf project deploy start --ignore-conflicts
 cd ..
 sf apex run --file scripts/fill-accounts.apex
 sf project deploy start --ignore-conflicts
+sf apex run --file scripts/add-tom-unit.apex
 ```
 
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder. The `lookup-first` folder is its own tiny project, so it needs the same setting once.
 - **`lookup-first`** deploys the same Account field as a plain **Lookup**, with field access for the admin so the next script can fill it.
-- **`fill-accounts.apex`** gives every unit without an account Brookfield Water. It prints `Gave 2 unit(s) the account Brookfield Water`. Run it again and it says `Gave 0 unit(s)`.
+- **`fill-accounts.apex`** gives every unit without an account Brookfield Water. It prints `Gave 2 unit(s) the account Brookfield Water` (or fewer, if some units already have one). Run it again and it says `Gave 0 unit(s)`.
 - **The last deploy** turns the lookup into a master-detail field and does the rest. Use `--ignore-conflicts`, because each folder is its own project. It ends with `Status: Succeeded`. Your org already has multiple currencies, so one deploy is enough.
+- **`add-tom-unit.apex`** adds Tom's third unit, serial `PX60-0417`, model `PX-60`, on Brookfield Water. It prints `Added the unit PX60-0417 to Brookfield Water`. Run it again and it says `Already there, skipped`. **Skip this step if you did the third "Try it now" card**: you added a unit as Tom yourself (give it serial `PX60-0417` if you want it to match part 2).
 - **Never load `data/` into this org**, and don't run the other scripts: your org already has their work.
 - Done the by-clicks cards instead? You already have the field. Skip this path.
 
@@ -126,9 +129,9 @@ sf project deploy start --ignore-conflicts
 
 - **Setup, Object Manager, Installed Unit, Fields & Relationships:** **Account** is **Master-Detail(Account)**. There is no **Owner** field any more.
 - **Installed Unit, Sharing Settings:** the object is **Controlled by Parent**.
-- **Account, Installed Units:** a deployed new org shows **U-00001** and **U-00002**, both on **Brookfield Water**. Brookfield's page has an **Installed Units** list (scroll: it loads when it comes into view).
+- **Account, Installed Units:** a deployed new org shows **U-00001**, **U-00002** and **U-00003**, all on **Brookfield Water**. Brookfield's page has an **Installed Units** list (scroll: it loads when it comes into view).
 - **Setup, Permission Sets, Installed Unit Access, Object Settings:** **Installed Units** Read, Create, Edit ticked (no Delete); **Accounts** Read ticked.
-- **As Tom** (Login): he can open both units and edit them (the Read Only Sharing Setting), and add a unit from Brookfield's page.
+- **As Tom** (Login): he can open all three units and edit them (the Read Only Sharing Setting), and add a unit from Brookfield's page.
 - **Deleting a customer deletes its units.** They wait in the Recycle Bin for up to 15 days.
 
 > **Tested:** 14 Dec 2026, Salesforce CLI 2.138.6, two one-day scratch orgs. A new org from this folder followed the new-org path to the end, and every item above checked out by queries. An org built from `ep-04b` took the three steps of the org-you-already-have path and ended in the same state.
