@@ -25,7 +25,35 @@
             "Install_Date__c": "2023-12-26",
             "Warranty_End__c": "2026-12-26",
             "Extended_Warranty__c": false,
-            "Account__c": "@AccountRef1"
+            "Account__c": "@AccountRef1",
+            "Purchase_Price__c": 7110
+        },
+        {
+            "attributes": {
+                "type": "Installed_Unit__c",
+                "referenceId": "Installed_Unit__cRef3"
+            },
+            "Account__c": "@AccountRef1",
+            "CurrencyIsoCode": "GBP",
+            "Model__c": "PX-60",
+            "Serial_Number__c": "PX60-0417",
+            "Install_Date__c": "2024-03-04",
+            "Warranty_End__c": "2027-03-04",
+            "Purchase_Price__c": 7110,
+            "Extended_Warranty__c": false
+        },
+        {
+            "attributes": {
+                "type": "Installed_Unit__c",
+                "referenceId": "Installed_Unit__cRef4"
+            },
+            "Account__c": "@AccountRef1",
+            "CurrencyIsoCode": "GBP",
+            "Model__c": "PX-60",
+            "Serial_Number__c": "PX60-0452",
+            "Install_Date__c": "2025-06-10",
+            "Warranty_End__c": "2028-06-10",
+            "Extended_Warranty__c": false
         }
     ]
 }

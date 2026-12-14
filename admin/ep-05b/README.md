@@ -1,62 +1,67 @@
-# ep-05a · Lookup or master-detail?
+# ep-05b · One pump, three contracts
 
-The finished org for **The Accidental Admin, episode 5, part 1**. Start the episode from [`ep-04b`](../ep-04b/); this folder is what your org looks like at the end of part 1. Part 2 ([`ep-05b`](../ep-05b/)) starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+The finished org for **The Accidental Admin, episode 5, part 2**. Start the episode from [`ep-05a`](../ep-05a/); this folder is what your org looks like at the end of part 2. The next episode starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-> **Edition note:** like `ep-04b`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, 3 used (you, Tom and Lena). This episode adds **no user**.
+> **Edition note:** like `ep-05a`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, 3 used (you, Tom and Lena). This episode adds **no user**.
 
 > **One way only:** this folder still turns on **multiple currencies** (from `ep-02a`), which can never be switched off. That's fine in a scratch org. Never deploy this folder to a work org.
 
-> **Another way only:** a master-detail field can't be turned back into a lookup once a roll-up summary field uses it (part 2 adds those). Keep this in a practice org.
+> **Another way only:** with the roll-ups in place, Installed Unit's Account field can't be turned back into a lookup (`This custom field is referenced elsewhere in salesforce.com.`). Delete the roll-up summary fields first. Keep this in a practice org.
 
 > **Why a new org needs two deploys:** the Installed Unit page layout shows the **Currency** field, and that field exists only once multiple currencies are on. A new org gets currencies from `settings/`, so deploy `settings/` first, then everything. One deploy would stop on the layout with `no CustomField named Installed_Unit__c.CurrencyIsoCode found`. The commands below do it in that order.
 
 ## What's in this folder
 
-Everything from `ep-04b`, plus the changes marked NEW or CHANGED:
+Everything from `ep-05a`, plus the changes marked NEW or CHANGED:
 
 ```
-ep-05a/
+ep-05b/
   force-app/main/default/
-    objects/Installed_Unit__c/fields/Account__c   NEW: Master-Detail(Account), Sharing Setting Read Only, no reparenting
-    objects/Installed_Unit__c/Installed_Unit__c.object-meta.xml   CHANGED: Controlled by Parent (sharing follows the account)
-    layouts/Installed_Unit__c-Installed Unit Layout   CHANGED: Account added, Owner gone
-    layouts/Account-Account Layout      NEW: the Installed Units related list added
-    permissionsets/Installed_Unit_Access   CHANGED: Read on Account added (Installed Unit's Read, Create, Edit again)
-    everything else                     as in ep-04b
-  data/Installed_Unit__c.json           CHANGED: both units belong to Brookfield Water
-  scripts/fill-accounts.apex            NEW: gives every unit its account (for the org you already have)
-  lookup-first/                         NEW: a tiny project that makes Account a plain lookup first (same path)
+    objects/Account/fields/             NEW: Unit_Count__c, Installed_Value__c, PX60_Count__c (roll-up summary fields)
+    objects/Covered_Unit__c/            NEW: the junction object, with Contract__c and Installed_Unit__c (both master-detail)
+    layouts/Account-Account Layout      CHANGED: the three roll-ups added
+    layouts/Contract-Contract Layout    NEW: the Units related list, with columns
+    layouts/Installed_Unit__c-Installed Unit Layout   CHANGED: the Contracts related list
+    profiles/Admin, Standard            CHANGED (trimmed): read access to the three roll-ups
+    everything else                     as in ep-05a
+  data/                                 CHANGED: four units, one contract, three Covered Units
+  scripts/add-contract.apex             NEW: the same data, for the org you already have
   README.md  TROUBLESHOOTING.md
 ```
 
-## What changed in EP 5a
+## What changed in EP 5b
 
-- **Account** (`Account__c`) on Installed Unit became a **Master-Detail** field. In the video it starts as a **Lookup** (each unit points at its customer), every unit is given Brookfield Water, and only then is it changed to master-detail: Salesforce refuses a new master-detail field while any unit has no Account (`Cannot add master-detail relationship due to existing data rows`). This folder has the end result.
-  - **Sharing Setting: Read Only** (`writeRequiresMasterRead` is true): anyone who can read the account can edit its units, if their permissions allow.
-  - **Allow reparenting: off**: a unit can't be moved to another account.
-  - **No Owner on a unit** any more: the account's owner owns it, and **Installed Unit is Controlled by Parent**. Deleting an account deletes its units.
-- **Installed Unit Access** lost every Installed Unit permission when the field changed; this folder gives them back (**Read, Create, Edit**) and adds **Read on Account**. Salesforce refuses the set without it: `Permission Read Installed_Unit__c depends on permission(s): Read Account`.
-- **No field permissions for Account.** A master-detail field is required, so it's always visible. Naming it in a profile or permission set stops the deploy: `You cannot deploy to a required field`.
-- **Brookfield's page** shows an **Installed Units** related list: a deploy doesn't add one, so the Account Layout file in this folder does.
-- **Both units belong to Brookfield Water**: **U-00001** and Tom's **PX60-0388** (U-00002 in a new org).
-- **Not in this folder:** the video's throwaway "Paper Clip Test" and "Staple Test" accounts (the try-it cards make and delete them), and Tom's private list view from ep-04b.
-- **Not changed:** the other fields, the tab, the Kestrel Service app, currencies, time zones, Tom and Lena.
+- **Roll-up summary fields on Account.** A roll-up works out a number from the records that are its **details**. Account is the master of Installed Unit (episode 5a), so it can:
+  - **Unit Count** (`Unit_Count__c`): **COUNT** of Installed Units.
+  - **Installed Value** (`Installed_Value__c`): **SUM** of **Purchase Price**. It's in **the master's currency**: Brookfield's PX-60 units cost GBP 7,110 each, and the total shows USD 30,000.
+  - **PX-60 Count** (`PX60_Count__c`): **COUNT** of Installed Units **only where Model equals PX-60** (a filter). It is the filtered roll-up from the video; it shows **3**.
+  - They are **read only**. Salesforce fills them in by itself. A roll-up can't filter on a formula that depends on today (Under Warranty): Salesforce refuses it.
+- **The junction object Covered Unit** (`Covered_Unit__c`, Auto Number `CU-{0000}`, no tab). One contract covers many pumps and one pump can be on many contracts: that is many-to-many, and it needs a **junction object** with two master-detail fields:
+  - **Contract** (`Contract__c`): the **first** master-detail field, the **primary** master (`relationshipOrder` 0), related list **Units**.
+  - **Installed Unit** (`Installed_Unit__c`): the second (`relationshipOrder` 1), related list **Contracts**.
+  - Both Sharing Settings are **Read/Write** (`writeRequiresMasterRead` false). Deleting a contract (or a unit) deletes its Covered Units, and only those. A third master-detail field on it is refused.
+- **Related lists.** The **Contract Layout** has a **Units** list and the **Installed Unit Layout** a **Contracts** list. A related list shows only the junction's own number (CU-0001) until you give it columns: the Contract layout's list also shows the unit's **Serial Number** and **Model**. The Installed Unit layout's list shows only the number; add the **Contract** column by clicks (card 4, step 3; label to be checked), because the Metadata API refused every name it was given for a Contract column.
+- **Brookfield's page** shows Unit Count, Installed Value and PX-60 Count, and the Installed Units related list from `ep-05a`.
+- **Read access to the roll-ups.** A deployed field gets no field access, so the two trimmed profile files carry **read** access to the three roll-ups (Tom is a Standard User, so Unit Count shows for him). They carry **nothing for Contract or Installed Unit on Covered Unit**: a master-detail field is required, and naming it stops the deploy (`You cannot deploy to a required field`).
+- **Data.** Brookfield Water now has **four units**: **U-00001** (PX-90, USD 12,000), **PX60-0388** and **PX60-0417** (PX-60, GBP 7,110 each) and Tom's new **PX60-0452** (PX-60, GBP, no price). One **Draft** contract (start 1 Jan 2027, 12 months, number **00000101**) covers the first three, as **CU-0001** to **CU-0003**. The load order matters: the contract before its Covered Units.
+- **Tom** can't see or add Covered Units: this folder gives his permission set nothing for the junction.
+- **Not changed:** the permission sets, the object Installed Unit, the app, currencies, time zones, Tom and Lena.
 
 ## See the changes on GitHub
 
-This folder was added in two commits: a plain copy of `ep-04b` (`copy ep-04b to ep-05a`), then the episode's changes. Open the pull request or the second commit on GitHub: green lines are what episode 5a added. On your own computer: `git diff --no-index admin/ep-04b admin/ep-05a`.
+This folder was added in two commits: a plain copy of `ep-05a` (`copy ep-05a to ep-05b`), then the episode's changes. Open the pull request or the second commit on GitHub: green lines are what episode 5b added. On your own computer: `git diff --no-index admin/ep-05a admin/ep-05b`.
 
 ## By clicks (no code, nothing to deploy)
 
-Finished the clicks of [`ep-04b`](../ep-04b/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 5a's three "Try it now" cards, in order. Open Setup from the gear at the top right. Reach Installed Unit by clicking **Setup**, **Object Manager**, then typing `Installed` in the Quick Find at the top right and clicking **Installed Unit**; don't type or paste the page's address (see TROUBLESHOOTING, "Insufficient Privileges").
+Finished the clicks of [`ep-05a`](../ep-05a/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 5b's five "Try it now" cards, in order. Open Setup from the gear at the top right. Reach an object by clicking **Setup**, **Object Manager**, then typing its name in the Quick Find at the top right and clicking it; don't type or paste the page's address (see TROUBLESHOOTING, "Insufficient Privileges"). Every click path below was written from Salesforce Help and the API and is **(label to be checked)** against the screen: if a label differs, tell us in the video's comments.
 
-1. **Build the Account lookup, then give every unit Brookfield Water.** **Fields & Relationships**, **New**, **Lookup Relationship** (not External Lookup), **Next**. Related To **Account**, **Next**. Field Label `Account`, press Tab. Leave **Clear the value of this field** chosen. **Next**, **Next**, **Next**, **Save**. App Launcher (nine dots), `Kestrel`, **Kestrel Service**, **Installed Units**, the list view picker (**Recently Viewed**), **All**, open each unit, **Edit**, in Account type `Brookfield`, pick **Brookfield Water**, **Save**. Then **Accounts**, **Brookfield Water** (in Recently Viewed; not there? type Brookfield Water in the Search box at the top), **Related**, scroll to **Installed Units**: your units are there.
-   *Optional, the paper clip:* **Accounts**, **New**, `Paper Clip Test`, **Save**, **Related**, scroll to **Installed Units**, **New**, Serial Number `CLIP-0001`, **Save**. Then **Delete** (top of the page), **Delete**: the unit stays (**Installed Units**, **All**, `CLIP-0001`: its Account is empty). **Delete** that unit too. Skip that last delete and the next card's change is refused.
-2. **Change Account to master-detail, with Read Only and no reparenting. Then give Tom his key back.** **Fields & Relationships**, **Account**, **Edit**, **Change Field Type**, **Master-Detail Relationship**, **Next**. **Sharing Setting: Read Only**; **Allow reparenting** unticked. **Next**, **Next**, **Save**. Then **Setup**, **Permission Sets**, **Installed Unit Access**, **Object Settings**, **Installed Units**, **Edit**, tick **Read**, **Create**, **Edit**, **Save**. Back in **Object Settings**, **Accounts**: **Read** is ticked.
-   *Refused?* A unit still has an empty Account (see TROUBLESHOOTING). *No Tom?* The permission-set step still matters for anyone who has the set.
-3. **Delete a test customer that has one unit, then add a unit as Tom.** **Accounts**, **New**, `Staple Test`, **Save**, **Related**, scroll to **Installed Units**, **New**, Serial Number `STAPLE-0001`, **Save**. **Delete** (top of the page), **Delete**: **Installed Units**, **All**: the test unit is gone with it. Then Quick Find `users`, **Users**, **Login** next to **Ashworth, Tom**, App Launcher, `Kestrel`, **Kestrel Service**, **Accounts**, **Brookfield Water**, **Related**, scroll to **Installed Units**, **New**, Serial Number and Model, **Save**. Click **Log out as Tom Ashworth**. *No Tom?* Add the unit as yourself. Don't try step 1 on Brookfield.
+1. **Build Unit Count on Account, then open Brookfield.** Object Manager, **Account**, **Fields & Relationships**, **New**, **Roll-Up Summary**, **Next**. Field Label `Unit Count`, press Tab, **Next**. Summarized Object **Installed Units**, Roll-Up Type **COUNT**, **All records** (label to be checked). **Next**, **Next**, **Save**. App Launcher (nine dots), `Kestrel`, **Kestrel Service**, **Accounts**, **Brookfield Water** (Recently Viewed, or the Search box at the top), **Details**: **Unit Count**.
+2. **Build Installed Value, price your PX-60s, and open Brookfield.** Same path: **New**, **Roll-Up Summary**, **Next**, Field Label `Installed Value`, **Next**. Summarized Object **Installed Units**, Roll-Up Type **SUM**, Field to Aggregate **Purchase Price**, **All records**. **Next**, **Next**, **Save**. App Launcher, **Kestrel Service**, **Installed Units**, **Recently Viewed**, **All**, each PX-60, **Edit**, Purchase Price `7110`, **Save**. Then **Accounts**, **Brookfield Water**, **Details**: **Installed Value**. *Not $30,000?* Check each unit's currency: GBP 7,110 is about USD 9,000 at the org's rate. *Optional, a third roll-up, PX-60 Count:* **COUNT**, **Only records meeting certain criteria**, Model **equals** `PX-60`.
+3. **Build Covered Unit, and its two master-details: Contract first.** Object Manager, **Create**, **Custom Object**. Label `Covered Unit`, Plural Label `Covered Units`, Record Name `Covered Unit Number`, Data Type **Auto Number**, Display Format `CU-{0000}`, Starting Number `1`, leave **Launch New Custom Tab Wizard** unticked, **Save**. In Covered Unit: **Fields & Relationships**, **New**, **Master-Detail Relationship**, **Next**, Related To **Contract**, **Next**, Field Label `Contract`, press Tab, **Next**, **Next**, **Next**, Related List Label `Units`, **Save**. **New** again, **Master-Detail Relationship**, Related To **Installed Unit**, Field Label `Installed Unit`, press Tab, **Next**, **Next**, **Next**, Related List Label `Contracts`, **Save**. *The first master-detail field you make is the primary one, so make Contract first.*
+4. **Make a contract, put your units on it, then add the columns.** App Launcher, **Contracts** (not there? search it), **New**. Account Name **Brookfield Water**, Status **Draft**, Contract Start Date `1/1/2027`, Contract Term `12`, **Save**. **Related**, **Units**, **New**, Installed Unit: each of your units, **Save**. The Units list shows only CU numbers. So: Object Manager, **Contract**, **Page Layouts**, **Contract Layout**, the Units list's wrench, add **Installed Unit** (and Serial Number) to the columns, **OK**, **Save**; then Object Manager, **Installed Unit**, **Page Layouts**, **Installed Unit Layout**, the Contracts list's wrench, add **Contract**, **OK**, **Save**. (All of this card: label to be checked.)
+5. **Delete a test contract and watch only its Covered Units go. Then, as Tom, add a unit and watch the count.** App Launcher, **Contracts**, **New**, Account Name **Brookfield Water**, Status **Draft**, a start date, Contract Term `12`, **Save**, **Related**, **Units**, **New**, add two units, then **Delete** (top right, or the arrow), **Delete**. Open one of those units, **Related**, **Contracts**: one row is left, the 2027 contract. Then Quick Find `users`, **Users**, **Login** next to **Ashworth, Tom**, App Launcher, **Kestrel Service**, **Accounts**, **Brookfield Water**, **Related**, scroll to **Installed Units**, **New**, Serial Number `PX60-0452`, Model `PX-60`, **Save**, **Details**: **Unit Count** goes up. **Log out as Tom Ashworth**. *No Tom?* Add the unit as yourself; the count goes up the same way. *In a new org from this folder* `PX60-0452` is already there: use a different serial number. (All of this card: label to be checked.)
 
-**What a hands-on org does differently** (not tested here): its Account sharing may be Public Read/Write, so the Sharing Setting changes nothing you can see; it may have no Tom; the master-detail stays for good once part 2 adds a roll-up.
+**What a hands-on org does differently** (not tested here): it may have a single currency, so Installed Value shows one currency and the pounds-to-dollars point can't be seen; it may have no Tom; Contracts may need the App Launcher's search; Status may have to be picked on a new contract.
 
 ## Deploy it
 
@@ -65,12 +70,12 @@ Do the one-time setup from the setup video first (Dev Hub, the CLI, `sf org logi
 **Two paths. Pick one.**
 
 - **A new org:** create it from this folder, deploy in two steps, assign, load, run the four scripts and set the time zone, as below.
-- **The org you already have** (your `kestrel` org from `ep-04b`): see "The org you already have", further down.
+- **The org you already have** (your `kestrel` org from `ep-05a`): see "The org you already have", further down.
 
 For a **new org**, from this folder:
 
 ```bash
-cd code-along/admin/ep-05a
+cd code-along/admin/ep-05b
 sf org create scratch --definition-file config/project-scratch-def.json --alias kestrel --set-default --duration-days 30
 sf project deploy start --source-dir force-app/main/default/settings
 sf project deploy start
@@ -84,13 +89,13 @@ sf apex run --file scripts/give-tom-access.apex
 sf org open
 ```
 
-(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-05a`.) In order:
+(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-05b`.) In order:
 
 1. **Create** the org.
 2. **Deploy the settings first**: multiple currencies with GBP and EUR, the fiscal year, the login policy, the business hours and the holiday.
-3. **Deploy everything**: the master-detail Account field, the layouts, the permission-set changes and the rest. It ends with `Status: Succeeded`. A new org has no units yet, so a master-detail field is allowed straight away.
+3. **Deploy everything**: the three roll-ups on Account, the object Covered Unit with its two master-detail fields, the three layouts, the profile changes and the rest. It ends with `Status: Succeeded`.
 4. **Assign** the `Kestrel_Practice` permission set to yourself.
-5. **Load** Brookfield Water **and** the two units, each pointing at Brookfield Water. Only once, or you'll get a second of each.
+5. **Load** Brookfield Water, its **four** units, the contract, and then the contract's three Covered Units (the contract first: a Covered Unit needs it). Only once, or you'll get a second of each.
 6. **Rename** yourself to Owen Hartley.
 7. **Add the deals**: Brookfield Water - pumps and Pennine Pumps - Manchester.
 8. **Add the users**: Tom and Lena, and your own time zone.
@@ -102,33 +107,29 @@ Already have a `kestrel` org? A new one with the same alias takes over the name.
 
 ### The org you already have
 
-Your `kestrel` org is at the end of episode 4, part 2 (`ep-04b`), and its units have no account. Salesforce won't add a master-detail field to those, so this takes three steps, as in the video: **a lookup first, fill it, then the real deploy**. From **this** folder:
+Your `kestrel` org is at the end of episode 5, part 1 (`ep-05a`). From **this** folder:
 
 ```bash
-cd code-along/admin/ep-05a
-sf config set target-org kestrel
-cd lookup-first
+cd code-along/admin/ep-05b
 sf config set target-org kestrel
 sf project deploy start --ignore-conflicts
-cd ..
-sf apex run --file scripts/fill-accounts.apex
-sf project deploy start --ignore-conflicts
+sf apex run --file scripts/add-contract.apex
 ```
 
-- **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder. The `lookup-first` folder is its own tiny project, so it needs the same setting once.
-- **`lookup-first`** deploys the same Account field as a plain **Lookup**, with field access for the admin so the next script can fill it.
-- **`fill-accounts.apex`** gives every unit without an account Brookfield Water. It prints `Gave 2 unit(s) the account Brookfield Water`. Run it again and it says `Gave 0 unit(s)`.
-- **The last deploy** turns the lookup into a master-detail field and does the rest. Use `--ignore-conflicts`, because each folder is its own project. It ends with `Status: Succeeded`. Your org already has multiple currencies, so one deploy is enough.
+- **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
+- **Deploy** with `--ignore-conflicts`, because each folder is its own project. It ends with `Status: Succeeded`.
+- **`add-contract.apex`** prices Tom's first unit, adds `PX60-0417` and `PX60-0452`, makes the Draft contract and its three Covered Units. It prints `Added a Draft contract covering 3 units`. Run it again and it says `Already there, skipped`.
 - **Never load `data/` into this org**, and don't run the other scripts: your org already has their work.
-- Done the by-clicks cards instead? You already have the field. Skip this path.
+- Did the by-clicks cards instead? You have these fields already. Run the deploy only if you want the layout and profile changes: it finds the fields by name and updates them.
 
 ## What you should see
 
-- **Setup, Object Manager, Installed Unit, Fields & Relationships:** **Account** is **Master-Detail(Account)**. There is no **Owner** field any more.
-- **Installed Unit, Sharing Settings:** the object is **Controlled by Parent**.
-- **Account, Installed Units:** a deployed new org shows **U-00001** and **U-00002**, both on **Brookfield Water**. Brookfield's page has an **Installed Units** list (scroll: it loads when it comes into view).
-- **Setup, Permission Sets, Installed Unit Access, Object Settings:** **Installed Units** Read, Create, Edit ticked (no Delete); **Accounts** Read ticked.
-- **As Tom** (Login): he can open both units and edit them (the Read Only Sharing Setting), and add a unit from Brookfield's page.
-- **Deleting a customer deletes its units.** They wait in the Recycle Bin for up to 15 days.
+- **Brookfield Water, Details:** **Unit Count 4**, **Installed Value USD 30,000.00**, **PX-60 Count 3** (a new org from this folder; in the video, count 3 until Tom's unit).
+- **Setup, Object Manager, Account, Fields & Relationships:** the three roll-ups show as **Roll-Up Summary (COUNT Installed Unit)** and **(SUM Installed Unit)**.
+- **Object Manager, Covered Unit, Fields & Relationships:** **Contract** and **Installed Unit**, both **Master-Detail**. There is no Owner field.
+- **Contract 00000101** (Draft, start 1 Jan 2027, 12 months): **Units** list with **CU-0001** to **CU-0003**, showing each unit's serial number and model.
+- **U-00001** (Related, **Contracts**): one row, CU-0001.
+- **Delete a contract:** its Covered Units go, and the units stay.
+- **As Tom:** Unit Count is visible on Brookfield's page, and adding a unit raises it.
 
-> **Tested:** 14 Dec 2026, Salesforce CLI 2.138.6, two one-day scratch orgs. A new org from this folder followed the new-org path to the end, and every item above checked out by queries. An org built from `ep-04b` took the three steps of the org-you-already-have path and ended in the same state.
+> **Tested:** 14 Dec 2026, Salesforce CLI 2.138.6, one-day scratch orgs. A new org from this folder followed the new-org path to the end, and every item above checked out by queries (counts, sums, the Covered Units and their masters, the roll-ups' field access). The org-you-already-have path was run on an org at the end of `ep-05a`: deploy, then the script, then the script again, ending in the same numbers. No click path was tested: the cards are marked (label to be checked).

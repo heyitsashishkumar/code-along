@@ -10,5 +10,17 @@
         "files": [
             "Installed_Unit__c.json"
         ]
+    },
+    {
+        "sobject": "Contract",
+        "files": [
+            "Contract.json"
+        ]
+    },
+    {
+        "sobject": "Covered_Unit__c",
+        "files": [
+            "Covered_Unit__c.json"
+        ]
     }
 ]

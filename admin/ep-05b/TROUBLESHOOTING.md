@@ -1,6 +1,55 @@
-# Troubleshooting · ep-05a · Lookup or master-detail?
+# Troubleshooting · ep-05b · One pump, three contracts
 
 The traps in episode 4, part 2 come first, then episode 4, part 1's, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+
+## The roll-up is empty, or not up to date
+
+Unit Count or Installed Value shows nothing for someone, or an old number.
+
+- **Why:** a deployed field gets no field access. This folder gives the System Administrator and Standard User profiles **read** access to the three roll-ups; any other profile needs it too. Separately, Salesforce says a mass recalculation after a roll-up is made, or after a currency rate changes, can take **up to 30 minutes**.
+- **Fix:** Setup, Object Manager, Account, Fields & Relationships, the roll-up, **Set Field-Level Security**; or wait and refresh.
+
+## "This custom field is referenced elsewhere in salesforce.com."
+
+Changing Installed Unit's Account back to a lookup, or deleting Purchase Price, Install Date or the Account field, is refused.
+
+- **Why:** a roll-up summary field uses them. Salesforce locks the master-detail and the fields a roll-up adds up.
+- **Fix:** delete the roll-up summary field first (the lock is the point of the exam question).
+
+## "You cannot create this type of field because this object already has two master-detail relationships."
+
+- **Why:** a junction object has exactly two master-detail fields, and Covered Unit has both. A third is refused.
+
+## "You cannot deploy to a required field: Covered_Unit__c.Contract__c" (or `Installed_Unit__c`)
+
+- **Why:** a master-detail field is always required. A profile or permission set that names it is refused.
+- **Fix:** remove its `fieldPermissions` block.
+
+## A deploy says "Invalid field ... in related list" on a layout
+
+- **Why:** a related list's columns have to be fields the Metadata API knows by that name. This folder's Contract layout uses `Installed_Unit__c.Serial_Number__c` and `Installed_Unit__c.Model__c`; names for Contract's own fields (Contract Number and the rest) were all refused when this folder was built, so the Installed Unit layout's Contracts list has no Contract column. Add it by clicks (README card 4).
+
+## A load stops, or a Covered Unit says "required"
+
+- **Why:** a Covered Unit needs its contract and its unit first. `data/plan.json` loads Account, units, Contract and Covered Units in that order.
+- **Fix:** keep the order, and load only once.
+
+## I can add the same unit to a contract twice
+
+- **Why:** nothing stops it. A junction object doesn't prevent duplicates (no validation rule or unique field is in this folder). Unit Count counts units, not Covered Units, so it doesn't change.
+
+## There's no Contracts list on Brookfield's page, and no name on a contract
+
+- **Why:** Brookfield's Account Layout has Installed Units, not Contracts: open contracts from the App Launcher (search it if it isn't listed). A contract has no name box on the form: **Contract Name** exists but is hidden by default, so contracts are called by number (00000101).
+- **Fix:** none needed; make the Contract Name field visible only if you want it.
+
+## The new contract won't save without a Status
+
+- **Why:** Status has no default on the New Contract form. Pick **Draft**.
+
+## Tom can't see Covered Units
+
+- **Why:** this folder gives Tom's permission set nothing for them. If you add **Read** on Covered Units, Salesforce also needs Read on Contracts, Accounts and Installed Units in the same set; and to add rows he needs the junction's Contract field on **Read Only** (Sharing Setting).
 
 ## "Cannot add master-detail relationship due to existing data rows"
 
