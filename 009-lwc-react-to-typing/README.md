@@ -4,7 +4,7 @@ The code at the end of **video 9** of *LWC & Apex from Zero: Code Along*, "React
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#9 · LWC: React to Typing (Events, Handlers and this)](VIDEO-LINK-TO-FILL-IN)
+Video: [#9 · LWC: React to Typing (Events, Handlers and this)](https://youtu.be/1xo-PIDs2sw)
 
 ## What you built
 
@@ -116,4 +116,4 @@ The two boxes sit one under the other, the Customer name box first. Forgot `this
 
 ## The playlist
 
-[LWC & Apex from Zero: Build One Real App, Step by Step](PLAYLIST-LINK-TO-FILL-IN)
+[LWC & Apex from Zero: Build One Real App, Step by Step](https://www.youtube.com/playlist?list=PLNraRDli8UQ8)

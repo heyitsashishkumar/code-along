@@ -16,6 +16,7 @@ One playlist that builds Miller Supply's **Customer Desk** from zero: the screen
 | 6 | Your First Component | [006-lwc-first-component](006-lwc-first-component/) |
 | 7 | Put Your Component on a Real Salesforce Page | [007-lwc-on-a-real-page](007-lwc-on-a-real-page/) |
 | 8 | Show Data from JavaScript | [008-lwc-show-data](008-lwc-show-data/) |
+| 9 | React to Typing | [009-lwc-react-to-typing](009-lwc-react-to-typing/) |
 | 31 | Load Your Sample Customers into Your Org | [031-lwc-sample-customers](031-lwc-sample-customers/) |
 | 42 | The Lead Source Dropdown | [042-lwc-lead-source-dropdown](042-lwc-lead-source-dropdown/) |
 | 47 | Your First Apex Class | [047-apex-first-class](047-apex-first-class/) |
