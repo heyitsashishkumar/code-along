@@ -4,7 +4,7 @@ The code at the end of **video 8** of *LWC & Apex from Zero: Code Along*, "Show 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#8 · LWC: Show Data from JavaScript (Classes, Objects, Fields, Curly Braces)](VIDEO-LINK-TO-FILL-IN)
+Video: [#8 · LWC: Show Data from JavaScript (Classes, Objects, Fields, Curly Braces)](https://youtu.be/PIxszvp5R0M)
 
 ## What you built
 
@@ -113,4 +113,4 @@ export default class CustomerGreeting extends LightningElement {
 
 ## The playlist
 
-[LWC & Apex from Zero: Build One Real App, Step by Step](PLAYLIST-LINK-TO-FILL-IN)
+[LWC & Apex from Zero: Build One Real App, Step by Step](https://www.youtube.com/playlist?list=PLNraRDli8UQ8)
