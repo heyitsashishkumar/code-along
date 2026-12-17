@@ -1,6 +1,33 @@
-# Troubleshooting · ep-06a · Same object, two worlds
+# Troubleshooting · ep-06b · Dealers skip the small talk
 
-Episode 6, part 1's traps come first, then episode 5, part 2's (roll-ups and the junction object), then episode 4, part 2's, then episode 4, part 1's, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+Episode 6, part 2's traps come first, then episode 6, part 1's, then episode 5, part 2's (roll-ups and the junction object), then episode 4, part 2's, then episode 4, part 1's, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+
+## "Warning: A opportunity record type must be associated with a sales process"
+
+You click **New** on Opportunity's Record Types and Salesforce shows this instead of the form.
+
+- **Why:** an Opportunity record type has to name a sales process, and the org has none yet. (A deploy says the same in another way: a record type file with no `businessProcess` fails.)
+- **Fix:** make the sales process first: Setup, Quick Find `Sales Processes`, **New**. The warning page's link may do nothing: use Quick Find.
+
+## There's no choice page when I click New on a deal
+
+- **Why:** you have only one Opportunity record type to pick from, or **your own Set Default Record Types box** for Opportunity (avatar, **Settings**, **Display & Layout**, **Set Default Record Types**) is ticked. A deploy can't change that personal setting.
+- **Fix:** untick the box, or check your profile has both types (Setup, **Profiles**, your profile, **Record Type Settings**, Opportunity's **Edit**).
+
+## I changed a deal's record type and its Stage is wrong
+
+- **Why:** Change Record Type saves even when the deal's Stage isn't in the new sales process (a deal at Needs Analysis changed to a Dealer Deal): the stage bar lights no step.
+- **Fix:** open the deal, **Edit**, and pick a Stage the new process has.
+
+## "Record Type ID: this ID value isn't valid for the user"
+
+- **Why:** no profile (or permission set) gives that person the record type. A deployed record type is available to nobody until a profile names it: this folder's two profile files do that for System Administrator and Standard User only.
+- **Fix:** Setup, **Profiles**, the profile, **Record Type Settings**, Opportunity's **Edit**.
+
+## The deploy says the sales process "can't specify a default" (or a stage name is wrong)
+
+- **Why:** a sales process's values in metadata are only names, with no `default` (Salesforce says `Cannot specify a default on: Opportunity`), and a stage with `/` or `.` in it is written with an escape: `Proposal%2FPrice Quote`, `Negotiation%2FReview`, `Id%2E Decision Makers`.
+- **Fix:** copy the folder's files as they are.
 
 ## There's no "Select a record type" page when I click New
 
