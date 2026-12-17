@@ -1,6 +1,36 @@
-# Troubleshooting · ep-05b · One pump, three contracts
+# Troubleshooting · ep-06a · Same object, two worlds
 
-The traps in episode 4, part 2 come first, then episode 4, part 1's, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+Episode 6, part 1's traps come first, then episode 5, part 2's (roll-ups and the junction object), then episode 4, part 2's, then episode 4, part 1's, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+
+## There's no "Select a record type" page when I click New
+
+- **Why:** Salesforce skips the choice when you have only one record type to pick from, or when **your own Set Default Record Types box** (avatar, **Settings**, **Display & Layout**, **Set Default Record Types**) is ticked for Account: it then uses your default without asking. A deploy can't change that personal setting.
+- **Fix:** untick the box, or check that your profile has both types available (Setup, **Profiles**, your profile, **Record Type Settings**, Account's **Edit**).
+
+## I made Dealer first, and now every new account is a Dealer
+
+- **Why:** the first record type you make ticks everything, and **Make Default** goes to it for every profile. Direct Customer made second isn't anyone's default.
+- **Fix:** Setup, **Profiles**, your profile, **Record Type Settings**, Account's **Edit**, **Default: Direct Customer**, **Save**; do it for each profile you use. (From memory, not walked.)
+
+## The Type list shows ten values, not two
+
+- **Why:** the record has no record type (like Sample Account for Entitlements), or you opened the field's own page. A record with no record type, the **Master** one, offers every Type value.
+- **Fix:** give the record a record type (**Change Record Type** on its page), or edit Type under the record type's own Picklists Available for Editing.
+
+## "Record Type ID: this ID value isn't valid for the user"
+
+- **Why:** no profile (or permission set) gives that person the record type, so they can't make or save a record of it. A deploy of a record type gives it to nobody until a profile names it: this folder's two profile files do that for System Administrator and Standard User only.
+- **Fix:** Setup, **Profiles**, the profile, **Record Type Settings**, Account's **Edit**, move the type to Selected, **Save**.
+
+## I changed the layout and nothing changed
+
+- **Why:** the page is cached, or the layout isn't assigned to that record type and profile.
+- **Fix:** reload. If it hasn't changed, log out and in. Then check Setup, Object Manager, Account, Page Layouts, **Page Layout Assignment**.
+
+## A deploy of a record type or profile stops
+
+- **Why:** the video's research found that a record type with `active` false can't be a profile's default, so a profile file naming it as `default` true is refused. (This folder never does that; the message is from memory, not copied.)
+- **Fix:** keep a profile's default record type active and visible in every profile file you deploy.
 
 ## The roll-up is empty, or not up to date
 
