@@ -194,8 +194,7 @@
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
-        <fields>Installed_Unit__c.Serial_Number__c</fields>
-        <fields>Installed_Unit__c.Model__c</fields>
+        <fields>Installed_Unit__c.NAME</fields>
         <relatedList>Covered_Unit__c.Contract__c</relatedList>
     </relatedLists>
     <relatedLists>

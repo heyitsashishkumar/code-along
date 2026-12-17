@@ -6,7 +6,7 @@ The traps in episode 4, part 2 come first, then episode 4, part 1's, then episod
 
 Unit Count or Installed Value shows nothing for someone, or an old number.
 
-- **Why:** a deployed field gets no field access. This folder gives the System Administrator and Standard User profiles **read** access to the three roll-ups; any other profile needs it too. Separately, Salesforce says a mass recalculation after a roll-up is made, or after a currency rate changes, can take **up to 30 minutes**.
+- **Why:** a deployed field gets no field access. This folder gives the System Administrator and Standard User profiles **read** access to the two roll-ups; any other profile needs it too. Separately, Salesforce says a mass recalculation after a roll-up is made, or after a currency rate changes, can take **up to 30 minutes**.
 - **Fix:** Setup, Object Manager, Account, Fields & Relationships, the roll-up, **Set Field-Level Security**; or wait and refresh.
 
 ## "This custom field is referenced elsewhere in salesforce.com."
@@ -27,7 +27,7 @@ Changing Installed Unit's Account back to a lookup, or deleting Purchase Price, 
 
 ## A deploy says "Invalid field ... in related list" on a layout
 
-- **Why:** a related list's columns have to be fields the Metadata API knows by that name. This folder's Contract layout uses `Installed_Unit__c.Serial_Number__c` and `Installed_Unit__c.Model__c`; names for Contract's own fields (Contract Number and the rest) were all refused when this folder was built, so the Installed Unit layout's Contracts list has no Contract column. Add it by clicks (README card 4).
+- **Why:** a related list's columns have to be fields the Metadata API knows by that name. This folder's Contract layout uses `Installed_Unit__c.NAME` (the unit number); names for Contract's own fields (Contract Number and the rest) were all refused when this folder was built, so the Installed Unit layout's Contracts list has no Contract column. Add it by clicks (README card 4).
 
 ## A load stops, or a Covered Unit says "required"
 
