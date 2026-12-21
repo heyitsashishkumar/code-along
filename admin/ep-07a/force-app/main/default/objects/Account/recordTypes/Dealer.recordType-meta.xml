@@ -2,6 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Dealer</fullName>
     <active>true</active>
+    <compactLayoutAssignment>Dealer_Compact</compactLayoutAssignment>
     <description>Sells and installs Kestrel pumps for its own customers</description>
     <label>Dealer</label>
     <picklistValues>

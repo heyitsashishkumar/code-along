@@ -1,6 +1,63 @@
-# Troubleshooting · ep-06b · Dealers skip the small talk
+# Troubleshooting · ep-07a · Danny scrolls too much
 
-Episode 6, part 2's traps come first, then episode 6, part 1's, then episode 5, part 2's (roll-ups and the junction object), then episode 4, part 2's, then episode 4, part 1's, then episode 3's, then the errors from building this folder (the two-step deploy and the scripts). Below them are episode 2's traps, episode 1's traps and the setup video's errors, because a new org from this folder runs the same steps. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac.
+Episode 7, part 1's traps come first (Lightning pages, compact layouts and activation), then episode 6, part 2's, then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## My page doesn't show on the phone
+
+- **Why**, in the order to check:
+  - The page isn't **activated**: Lightning Record Pages shows it, but with no assignment. Save is not Activate. Setup, Object Manager, Account, Lightning Record Pages, **Dealer Phone Page**, **Edit**, **Activation...**.
+  - You're looking at the wrong **app**: the page is for the **Sales** app. In a console app, or in **Kestrel Service**, you get the usual page. Check with **Look Up an Assignment** (card 4).
+  - You're looking at a **desk**: the activation says **Phone**. On a desk nothing changes. That's the point.
+  - **You aren't a Standard User.** The activation names the **Standard User** profile. You, as the System Administrator, keep the usual page on your own phone. Look it up as Standard User instead of testing on your phone.
+  - The record isn't a **Dealer**: Brookfield Water is a Direct Customer and keeps the usual page.
+  - On a real phone the Salesforce app has to be **closed and opened again** after an activation.
+  - Reload the page in App Builder or the browser.
+- **A phone in a browser doesn't work.** A Mac browser pretending to be a phone lands in Salesforce Classic, not Lightning (found while building this episode). Use **Look Up an Assignment**, or App Builder's **Change Preview Device**, **Phone**.
+
+## The header didn't change on Pennine Pumps
+
+- **Why:** the record isn't a **Dealer** (a compact layout goes by record type), the assignment wasn't saved (**Compact Layout Assignment**, **Edit Assignment**, **Dealer** row, **Dealer Compact**), or the page is cached.
+- **Fix:** reload. Check Setup, Object Manager, Account, **Compact Layouts**, **Compact Layout Assignment**. A compact layout is never assigned to a profile or a person.
+
+## There's no tick box for Dealer on Compact Layout Assignment
+
+- **Why:** the Record Type Overrides list has no tick boxes (the page layout assignment grid does).
+- **Fix:** click the **Dealer** row, then pick **Dealer Compact** under **Compact Layout to Use**, then **Save**. The row reads `1 Selected`, then `1 Changed`.
+
+## "Edit Page" changed my live page, or made a page I didn't want
+
+- **Why:** a record's gear, **Edit Page**, makes a copy of Account's standard page the first time (named **Account Record Page**, not **Dealer Phone Page**). Once a custom page is active, **Edit Page** opens that live page, and a saved change goes live.
+- **Fix:** make a new page from **Lightning Record Pages**, **New** (card 1). To change an active page use **Lightning Record Pages**, the page, **Edit**.
+
+## The Opportunities list says it cannot be displayed
+
+- **Why:** a new **Related List - Single** starts on **Account Brands**, which a plain org has no use for, and App Builder warns until you change it.
+- **Fix:** select the component, set **Related List** to **Opportunities**.
+
+## "Save without required fields?" on a page I saved
+
+- **Why:** this org has **multiple currencies**, so Account's **Currency** is required by Salesforce and neither Account layout shows it. Only an upgraded **Dynamic Forms** page (part 2) warns about this; if you see it here, you're on a different page.
+- **Fix:** read it, and choose to save anyway.
+
+## My phone shows a different Salesforce seller page
+
+- **Why (not verified):** a new org has **Seller-Focused Sales Mobile Experience** on, with a **Sales Cloud Mobile** app, and a user with the **Native Seller Experience** permission may get Salesforce's own seller pages on a phone instead of ours. This was read in a third-party article and not tested on a real phone.
+- **Fix:** none needed for the lesson: the activation is tested with **Look Up an Assignment**.
+
+## The deploy of the Sales app stops
+
+- **Why:** this folder deploys the standard **Sales** app with one block added. The deploy checks every tab in it against your org; an org whose Sales app is different (a tab your org doesn't have, another utility bar) can refuse it. (Described here, not copied: this folder's deploy succeeded in the two test orgs.)
+- **Fix:** delete `force-app/main/default/applications/standard__LightningSales.app-meta.xml`, deploy again, and do card 3 by clicks.
+
+## The deploy stops on Dealer_Phone_Page: "property [label] in component [flexipage:tabset]"
+
+- **Why:** a Lightning page with a **Tabs** component only validates at **API version 68.0**; the research for this episode saw `Invalid... property [label] in component [flexipage:tabset]` at 62.0.
+- **Fix:** keep `"sourceApiVersion": "68.0"` in `sfdx-project.json`, as this folder has it.
+
+---
+
+Episode 6, part 2's traps and every earlier episode's follow, exactly as in `ep-06b`.
+
 
 ## "Warning: A opportunity record type must be associated with a sales process"
 
