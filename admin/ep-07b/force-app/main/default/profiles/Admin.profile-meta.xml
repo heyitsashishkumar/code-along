@@ -23,6 +23,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Installed_Unit__c.Extended_Until__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Installed_Unit__c.Install_Date__c</field>
         <readable>true</readable>
     </fieldPermissions>

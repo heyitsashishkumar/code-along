@@ -1,6 +1,68 @@
-# Troubleshooting · ep-07a · Danny scrolls too much
+# Troubleshooting · ep-07b · Now you see it
 
-Episode 7, part 1's traps come first (Lightning pages, compact layouts and activation), then episode 6, part 2's, then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 7, part 2's traps come first (Dynamic Forms, a new field, visibility rules and the new script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## I added a field and it isn't on the page
+
+- **Why:** a field added later in the **page layout editor** never reaches a Dynamic Forms page: the page lists its own fields. The **New Field** wizard's page step (step 4, **Installed Unit Record Page**, already ticked) puts a new field at the **bottom of the first section** of the page if the page is ticked.
+- **Fix:** open the page (a unit's gear, **Edit Page**), find the field in the **Fields** tab on the left and drag it where you want it, then **Save**. Or move the one the wizard added.
+
+## "Sorry to interrupt" after Upgrade Now's Finish
+
+- **Why:** App Builder sometimes shows this error banner (once, or twice stacked) while the wizard builds the sections. The page is fine.
+- **Fix:** click **OK** until it is gone and carry on. Don't copy the error ID anywhere.
+
+## The wizard added a "Record Detail - Mobile" component
+
+- **Why:** the Salesforce mobile app setting **Dynamic Forms and Dynamic Highlights Panel on Mobile** is off in your org, so Upgrade Now keeps a separate component for phones, and phones keep showing the whole layout (including Purchase Price).
+- **Fix:** Setup, Quick Find `Salesforce Mobile App`, turn **Dynamic Forms and Dynamic Highlights Panel on Mobile** on, then remove the **Record Detail - Mobile** component from the page. (A new scratch org has it on.)
+
+## Extended Until never shows
+
+- **Why**, in the order to check:
+  - **Extended Warranty** isn't ticked on that unit. The rule says it must be.
+  - The page isn't the active one: Setup, Object Manager, Installed Unit, **Lightning Record Pages**, the page's **Activation** should say **Org Default**. Or you opened the unit in a **console app**, which can use its own page.
+  - The user can't read **Extended Warranty** (a rule on a field the user can't see counts as false, Help says). A profile needs read access to it; this folder's two profile files give it to System Administrator and Standard User.
+  - Reload the page.
+
+## My Desktop rule's field shows on a tablet in the Salesforce app
+
+- **Why:** a rule on **Device** (Form Factor, Equal, Desktop) hides the field on a phone, and a tablet in the **Salesforce mobile app** counts as a phone in activation. If the field still shows there, Dynamic Forms on Mobile is off (see above) or you're looking at a browser on a tablet, which counts as a desktop.
+- **Fix:** turn the mobile setting on, close the app and open it again.
+
+## "Edit Page" opened my live page
+
+- **Why:** once a custom page is active, a record's gear, **Edit Page**, opens it, and a saved change goes live. That is what the cards use on purpose.
+- **Fix:** nothing to fix. To work on a copy, make a new page from **Lightning Record Pages**, **New**.
+
+## Serial Number won't take a rule
+
+- **Why:** Serial Number is a **required** field, so the video's advice is never to give it a rule: a rule that hides a required field on a page can leave a record that can't be saved. (Not tested here.)
+- **Fix:** give the rule to another field (Purchase Price or Extended Until).
+
+## A hidden field is still in my report / API / list view
+
+- **Why:** a visibility rule changes only what the **page** shows. It isn't security: reports, list views and the API still show the field to anyone allowed to read it. **Field-level security** is the lock.
+- **Fix:** for a real lock, remove the field from the profile or permission set (Setup, **Profiles**, the profile, **Object Settings**, Installed Unit, **Edit**).
+
+## The deploy says the Extended Until field "doesn't exist" in a profile or the layout
+
+- **Why (described, not copied):** the field and the profiles deploy in one go from this folder. Deploying only a profile or only the layout file into an org that lacks the field stops, because the file names a field the org doesn't have yet.
+- **Fix:** deploy the whole folder (`sf project deploy start --ignore-conflicts`), not single files.
+
+## The script says there is no unit with serial number PX60-0388
+
+- **Why:** a new org gets its units from `data/`, and you didn't load it; or you renamed the unit's serial number.
+- **Fix:** load `data/` once in a new org, or tick **Extended Warranty** and type **Extended Until** by hand on any unit (card 3).
+
+## The deploy stops on the page: "'{!$Client.formFactor}' is a picklist field ... invalid field value"
+
+- **Why:** a Device rule's value is the form factor's own name: **Large** is a desktop and **Small** a phone. `Desktop`, `DESKTOP` and `Medium` in the file are refused (copied from a real deploy while building this folder).
+- **Fix:** copy the folder's page as it is.
+
+---
+
+Episode 7, part 1's traps and every earlier episode's follow, exactly as in `ep-07a`.
 
 ## My page doesn't show on the phone
 

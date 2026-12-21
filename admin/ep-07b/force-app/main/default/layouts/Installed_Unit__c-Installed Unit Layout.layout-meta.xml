@@ -38,6 +38,10 @@
                 <behavior>Readonly</behavior>
                 <field>Under_Warranty__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Extended_Until__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
