@@ -1,6 +1,51 @@
-# Troubleshooting · ep-08a · The new hires start Monday
+# Troubleshooting · ep-08b · Who gets in
 
-Episode 8, part 1's traps come first (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 8, part 2's traps come first (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## My weekend is still open
+
+- **Why:** a day left at `--None--` means **all day**, not closed. Saving Monday to Friday only shows **Saturday All Day** and **Sunday All Day**.
+- **Fix:** Login Hours, **Edit**, set Saturday and Sunday from **12:00 AM** to **12:00 AM**, **Save**. That is how Salesforce closes a day. (In the deploy, `saturdayStart` and `saturdayEnd` are both `0`.)
+
+## Saving the login IP range says "Error: Invalid Data."
+
+- **Why:** Salesforce is warning you: the range doesn't cover **your own** IP address, so a user on this profile who logs in from your address would be refused. It prints your address in the message.
+- **Fix:** if you aren't on this profile, tick **Save this IP Range even though it does not cover my current IP address** and **Save**. Never do that on a profile you are on.
+
+## I locked myself out
+
+- **Why:** you were on a profile with login hours or an IP range, and logged in outside them or from another address.
+- **Fix:** Help describes how an admin removes the restriction ("Restrict Login Hours" and "Restrict Login IP Addresses" pages). This folder was never tried locked out, so nothing here is tested. Never put either on the profile you use: Kestrel Inside Sales has nobody on it for that reason.
+
+## Login hours look shifted
+
+- **Why:** the hours are stored as minutes after midnight and shown in the **org's default time zone** (Company Information). A profile's detail page shows them in your own time zone, the edit page in the org's. A scratch org's time zone is set to Chicago by the new-org path's `Organization` update.
+- **Fix:** check the org's default time zone in Setup, **Company Information**, and the note on the Login Hours edit page ("All times are in ...").
+
+## The trusted range didn't skip the code
+
+- **Why:** a trusted IP range **skips the new-device check in most cases**, not always. Free and practice orgs ask for the code anyway (Help). It also doesn't touch MFA, which is a different check.
+- **Fix:** nothing to fix: treat the range as a convenience, never as security. A **login IP range** on a profile is the one that blocks.
+
+## There is no Login link next to Danny
+
+- **Why:** **Administrators Can Log in as Any User** is off in **Login Access Policies**, or the user is inactive. This folder turns it on (since `ep-02b`).
+- **Fix:** Setup, Quick Find `login access`, **Login Access Policies**. Don't click Login in this episode.
+
+## I ticked the org-wide MFA box
+
+- **Why:** Identity Verification's multi-factor box applies to everyone, you included.
+- **Fix:** you'll be asked to register a method (an authenticator app, a security key, a passkey) at your next login. Help's "Register" page walks through it. Untick the box only after you have registered.
+
+## The deploy says the profile can't be created
+
+- **Why:** a profile on the **Salesforce** license needs a free license kind in the org. A scratch org from this folder has it. A hands-on org may not.
+- **Fix:** by clicks, clone Standard User (card 1); cloning needs no free license.
+
+## A Platform Danny can't take Kestrel Inside Sales
+
+- **Why:** the user license decides which profiles you can pick: a profile made from Standard User is a **Salesforce** license profile.
+- **Fix:** card 4 with Tom (Standard User), never your own user.
 
 ## Salesforce isn't in the User License list
 

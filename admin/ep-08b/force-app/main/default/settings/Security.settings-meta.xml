@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SecuritySettings xmlns="http://soap.sforce.com/2006/04/metadata">
     <enableAdminLoginAsAnyUser>true</enableAdminLoginAsAnyUser>
+    <networkAccess>
+        <ipRanges>
+            <description>Chicago office</description>
+            <end>203.0.113.255</end>
+            <start>203.0.113.0</start>
+        </ipRanges>
+    </networkAccess>
 </SecuritySettings>
