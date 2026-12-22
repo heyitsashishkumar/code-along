@@ -1,0 +1,11 @@
+<template>
+    <template lwc:if={isNew}>
+        <p>New customer</p>
+    </template>
+    <template lwc:elseif={isRegular}>
+        <p>Regular</p>
+    </template>
+    <template lwc:else>
+        <p>Top customer</p>
+    </template>
+</template>
