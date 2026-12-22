@@ -4,7 +4,7 @@ The code at the end of **video 13** of *LWC & Apex from Zero: Code Along*, "Let 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#13 · LWC: Let the Staff Type It: Number Boxes and Number()](VIDEO-LINK-TO-FILL-IN)
+Video: [#13 · LWC: Let the Staff Type It: Number Boxes and Number()](https://youtu.be/lGWd6ZDB0ms)
 
 ## What you built
 
