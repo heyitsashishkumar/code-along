@@ -4,7 +4,7 @@ The code at the end of **video 14** of *LWC & Apex from Zero: Code Along*, "List
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#14 · LWC: Lists: for:each and key](VIDEO-LINK-TO-FILL-IN)
+Video: [#14 · LWC: Lists: for:each and key](https://youtu.be/W2m3t5lXJ6c)
 
 ## What you built
 

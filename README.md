@@ -21,6 +21,7 @@ One playlist that builds Miller Supply's **Customer Desk** from zero: the screen
 | 11 | Template Literals | [011-lwc-template-literals](011-lwc-template-literals/) |
 | 12 | if / else in Your HTML | [012-lwc-if-else](012-lwc-if-else/) |
 | 13 | Number Boxes and Number() | [013-lwc-number-boxes](013-lwc-number-boxes/) |
+| 14 | Lists: for:each and key | [014-lwc-lists](014-lwc-lists/) |
 | 31 | Load Your Sample Customers into Your Org | [031-lwc-sample-customers](031-lwc-sample-customers/) |
 | 42 | The Lead Source Dropdown | [042-lwc-lead-source-dropdown](042-lwc-lead-source-dropdown/) |
 | 47 | Your First Apex Class | [047-apex-first-class](047-apex-first-class/) |
