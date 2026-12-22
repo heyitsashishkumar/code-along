@@ -4,7 +4,7 @@ The code at the end of **video 12** of *LWC & Apex from Zero: Code Along*, "One 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#12 · LWC: One Message or Another: if / else in Your HTML](VIDEO-LINK-TO-FILL-IN)
+Video: [#12 · LWC: One Message or Another: if / else in Your HTML](https://youtu.be/FIbMu0rUIcQ)
 
 ## What you built
 
