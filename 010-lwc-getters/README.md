@@ -4,7 +4,7 @@ The code at the end of **video 10** of *LWC & Apex from Zero: Code Along*, "Gett
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#10 · LWC: Getters, a Value Worked Out Every Time](VIDEO-LINK-TO-FILL-IN)
+Video: [#10 · LWC: Getters, a Value Worked Out Every Time](https://youtu.be/gsZ1jBzS3oY)
 
 ## What you built
 
