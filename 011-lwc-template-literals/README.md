@@ -4,7 +4,7 @@ The code at the end of **video 11** of *LWC & Apex from Zero: Code Along*, "Temp
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#11 · LWC: Template Literals, and Why the Maths Stays in a Getter](VIDEO-LINK-TO-FILL-IN)
+Video: [#11 · LWC: Template Literals, and Why the Maths Stays in a Getter](https://youtu.be/FLZYu9wC3kc)
 
 ## What you built
 
