@@ -1,52 +1,49 @@
-# ep-07b · Now you see it
+# ep-08a · The new hires start Monday
 
-The finished org for **The Accidental Admin, episode 7, part 2**. Start the episode from [`ep-07a`](../ep-07a/); this folder is what your org looks like at the end of part 2. The next episode (`ep-08`) starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+The finished org for **The Accidental Admin, episode 8, part 1**. Start the episode from [`ep-07b`](../ep-07b/); this folder is what your org looks like at the end of part 1. Part 2 (`ep-08b`) starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-> **Edition note:** like `ep-07a`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, 3 used (you, Tom and Lena). This episode adds **no user**.
+> **Edition note:** like `ep-07b`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, 3 used (you, Tom and Lena). This episode **adds two users, Danny Reyes and Diane Foster, who take the last two**: afterwards Setup, **Company Information**, **User Licenses** shows Salesforce **5 total, 5 used, 0 remaining**. A user you freeze keeps their license; a user you deactivate gives it back.
 
-> **One way only:** this folder still turns on **multiple currencies** (from `ep-02a`), which can never be switched off. That's fine in a scratch org. Never deploy this folder to a work org.
-
-> **Why a new org needs two deploys:** the Installed Unit page layout shows the **Currency** field, and that field exists only once multiple currencies are on. A new org gets currencies from `settings/`, so deploy `settings/` first, then everything. One deploy would stop on the layout with `no CustomField named Installed_Unit__c.CurrencyIsoCode found`. The commands below do it in that order.
+> **Nothing here changes the org's metadata.** Users aren't metadata, so this folder is `ep-07b`'s project, unchanged, plus two scripts. The folder exists so every episode has the same shape, and so you can start the next one from it.
 
 ## What's in this folder
 
-Everything from `ep-07a`, plus the changes marked NEW or CHANGED:
+Everything from `ep-07b`, plus the changes marked NEW:
 
 ```
-ep-07b/
-  force-app/main/default/
-    flexipages/Installed_Unit_Record_Page          NEW: Installed Unit's Dynamic Forms page, with the two visibility rules
-    objects/Installed_Unit__c/fields/              NEW: Extended_Until__c (Date, "Extended Until")
-    objects/Installed_Unit__c/Installed_Unit__c.object-meta.xml   CHANGED: Installed Unit Record Page is the org default (desktop and phone)
-    layouts/Installed_Unit__c-Installed Unit Layout               CHANGED: Extended Until at the bottom of Information's first column
-    profiles/Admin, Standard                       CHANGED (trimmed): read and edit on Extended Until
-    everything else                                as in ep-07a
-  scripts/extend-px60-0388.apex                    NEW: ticks Extended Warranty on unit PX60-0388 and sets Extended Until to 26 December 2028
+ep-08a/
+  scripts/add-danny-diane.apex          NEW: adds Danny Reyes and Diane Foster (Standard User, Salesforce license)
+  scripts/add-new-reps-inactive.apex    NEW, OPTIONAL: adds the shared login "New Reps", frozen and deactivated
+  force-app/  config/  data/  scripts/   as in ep-07b
   README.md  TROUBLESHOOTING.md
 ```
 
-## What changed in EP 7b
+## What changed in EP 8a
 
-- **Installed Unit Record Page** (`Installed_Unit_Record_Page`): a Lightning record page for Installed Unit with **Dynamic Forms**: instead of one **Record Detail** box that shows the whole page layout, the fields are on the page itself, in two sections, **Information** and **System Information**, each field a component with its own settings. It is **the org default**, for desktop and phone, so every unit opens on it, for everyone, in every app.
-- **Extended Until** (`Extended_Until__c`): a **Date** field on Installed Unit. It is on the page layout too, and on the page directly **under Extended Warranty**.
-- **Rule 1: Extended Until shows only when Extended Warranty is ticked.** Its visibility rule says **Extended Warranty equals True**.
-- **Rule 2: Purchase Price shows only on a desk.** Its visibility rule is on the **device**: **Form Factor** equals **Desktop** (stored as `Large`, the form factor name for a desktop). A phone doesn't show it. (A rule isn't security: the field is still readable by anyone whose profile lets them, and the page layout and Salesforce's field-level security decide that.)
-- **Data.** Unit **PX60-0388** (the Boxing Day unit, `U-00002` in a new org) gets **Extended Warranty ticked** and **Extended Until 26 December 2028**. The other three units stay as they were.
-- **Not changed:** Account's Dealer Phone Page and its activation, Dealer Compact, every other layout and its assignment, every other record, every user.
+- **Danny Reyes and Diane Foster**, each their own user: **Standard User**, a **Salesforce** license, **no role**, time zone **America/Chicago**, **English (United States)**, **USD**. Their emails are `danny.reyes@example.com` and `diane.foster@example.com`: made up (`example.com` is reserved for examples), so no mail reaches anyone, and no welcome email is sent. Their usernames look like `danny.reyes.<a number>@kestrel.example`, with a number made up at the moment you run the script, because a username must be unique across every Salesforce org in the world.
+- **New Reps** (optional script): the wrong first idea, one shared login for thirty people. It is **frozen and inactive**, **Standard User**, and takes no license. Never share a login: Salesforce's agreements don't allow it, and you can't tell who did what. The user exists only so your Users list matches the video's. **There is no Delete for a user**: you freeze, then deactivate.
+- **Freeze or deactivate.** **Freeze** stops a user logging in **right now** and keeps their license. **Deactivate** gives the license back, and **can't be done to the default owner of leads** until you pick someone else in Setup, **Lead Settings**, **Default Lead Owner**. In your org that's you (Owen), so New Reps, Danny and Diane never block it.
+- **Not changed:** every object, field, layout, page, profile, setting, permission set and record from `ep-07b`. Password Policies, Session Settings, Lead Settings and Login Access Policies stay as they were.
 
 ## See the changes on GitHub
 
-This folder was added in two commits: a plain copy of `ep-07a` (`copy ep-07a to ep-07b`), then the episode's changes. Open the pull request or the second commit on GitHub: green lines are what episode 7b added. On your own computer: `git diff --no-index admin/ep-07a admin/ep-07b`.
+This folder was added in two commits: a plain copy of `ep-07b` (`copy ep-07b to ep-08a`), then the episode's changes. Open the pull request or the second commit on GitHub: green lines are what episode 8a added. On your own computer: `git diff --no-index admin/ep-07b admin/ep-08a`.
 
 ## By clicks (no code, nothing to deploy)
 
-Finished the clicks of [`ep-07a`](../ep-07a/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 7b's three "Try it now" cards, in order. Open Setup from the gear at the top right. Reach an object by clicking **Setup**, **Object Manager**, then typing its name in the Quick Find at the top right and clicking it (type it; pasted text doesn't filter), and don't type or paste the page's address. The click paths were walked in a browser on 18 Dec 2026 as the admin, in one scratch org; a Trailhead hands-on org was not walked: if a label differs on your screen, tell us in the video's comments.
+Finished the clicks of [`ep-07b`](../ep-07b/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 8a's three "Try it now" cards, in order. Open Setup from the gear at the top right. **Never click the Login link next to a user, and never open your own user's page.** A hands-on Trailhead org is different: see the note below.
 
-1. **Make the page, upgrade it to Dynamic Forms, and make it the org default.** Setup, Object Manager, **Installed Unit**, **Lightning Record Pages**, **New**, **Record Page**, **Next**, Label `Installed Unit Record Page`, Object: type `Installed Unit` and pick it, **Next**, the **Clone Salesforce Default Page** tab, **Grouped View Default**, **Done**. Click a field on the page (open the **Details** tab first if it isn't open): that selects **Record Detail**. Click **Upgrade Now**, **Next**, **Installed Unit Layout**, **Finish**, **Save**. Then **Activate**, **Org Default**, **Assign as Org Default**, pick **Desktop and phone** (it starts on **Desktop**), **Next**, **Save**. *An error after Finish? Click OK: the page is fine. If the wizard adds a Record Detail - Mobile component, see TROUBLESHOOTING. Open units in Kestrel Service, not a console app.*
-2. **Make Extended Until, drag it onto your page, and give it its rule.** Object Manager, **Installed Unit**, **Fields & Relationships**, **New**, **Date**, **Next**, Field Label `Extended Until`, **Next**, **Next** (field-level security), **Next** (your page, already ticked), **Save**. Open any unit (Kestrel Service, **Accounts**, **Brookfield Water**, **Related**, **Installed Units**), the gear, **Edit Page**, drag **Extended Until** up, under **Extended Warranty**, **Save**. Click **Extended Until** on the page, **Set Field Visibility**, **Add Filter**, **Record Field**, Field **Extended Warranty** (Equal and True fill in), **Done**, **Save**. *No change on the record? Reload the page.*
-3. **Give Purchase Price its Desktop rule. Then extend the Boxing Day unit, and watch the date box appear.** Open any unit, the gear, **Edit Page**, click **Purchase Price**, **Set Field Visibility**, **Add Filter**, **Device** (Form Factor, Equal, Desktop: already filled in), **Done**, **Save**. Then Kestrel Service, **Accounts**, **Brookfield Water**, **Related**, **Installed Units**, the unit whose Serial Number is **PX60-0388**, **Edit**, tick **Extended Warranty**: **Extended Until** appears at once. Type `12/26/2028`, **Save**. Back on Brookfield Water, open **PX60-0417**: no Extended Until. *On a desk the price still shows: that's right. No PX60-0388? Use any unit. No change? Reload the page. Never give Serial Number a rule: it's required.*
+1. **Make the shared login, freeze it, and watch the license count.** Setup, Quick Find `company`, **Company Information**, scroll down to **User Licenses**: **Salesforce** shows 5 · 3 · 2 (total, used, remaining). Then Quick Find `users`, **Users**, **New User**. First Name `New`, Last Name `Reps`, Email `newreps@example.com` (an example address). **Pick User License Salesforce first**: it may start on another license, and the Profile list follows the license. Profile **Standard User**. Change the Username to one nobody else in Salesforce has, for example add a long random number before the `@`. Leave "Generate new password and notify user immediately" ticked (the email goes to the example address), **Save**. Salesforce is now 4 of 5 used. Open **New Reps** (Users, click the name): there are Edit, Sharing, Reset Password, Login, Freeze and View Summary buttons, and **no Delete**. Click **Freeze**: no box appears and the button turns into **Unfreeze**. Company Information still says Salesforce 5 · 4 · 1 (it can take a while to refresh). *Freezing didn't give the license back: that's right.*
+2. **Deactivate New Reps and get the license back.** **Users**, **Edit** next to New Reps, untick **Active**, **Save**, and click **OK** in Salesforce's box. New Reps' Active box is unticked in the list; Company Information says Salesforce 5 · 3 · 2 again. *"You cannot deactivate a user who is the default owner of leads"? See TROUBLESHOOTING.* Look at Setup, Quick Find `lead settings`, **Lead Settings**: the Default Lead Owner is you. Don't click Edit, and go back.
+3. **Add Danny and Diane at once.** **Users**, **Add Multiple Users**. It says "Number of available Salesforce user licenses: 2". User License **Salesforce**, two rows: First `Danny`, Last `Reyes`, Email (User Name) a made-up unique address ending in `@example.com` that nobody else has, for example `danny.reyes.<a long random number>@example.com`, Profile **Standard User**; and `Diane`, `Foster` the same way. **Leave Role at `<None Specified>`**: Salesforce marks it with an asterisk but it saves empty. Untick "Generate passwords and notify user via email". **Save**. You're back on the Users list with no message. Company Information now says **Salesforce 5 · 5 · 0**. Open **User License** on **New User**: Salesforce is no longer in the list.
 
-**What a hands-on org does differently** (not tested here): it has one currency, so the unit has no Currency field; it may have no PX60-0388 (use any unit); console apps are there, so open units in Kestrel Service. Whether its **Dynamic Forms and Dynamic Highlights Panel on Mobile** setting is on is not known: see TROUBLESHOOTING.
+Then look at **Setup**, Quick Find `password`, **Password Policies**: the video reads the 90 days, 8 characters, alpha and numeric, 10 tries and 15 minutes aloud. **Cancel**; never Save it, it covers your own password. Don't open **Expire All Passwords**. On Danny's page, **Reset Password** is there; don't click it.
+
+*The click paths were walked in a browser on 22 Dec 2026 as the admin, in one scratch org. The scripts and the folder below were tested on 23 Dec 2026 (see Tested).*
+
+### A Trailhead hands-on org does differently
+
+**Not walked in a Trailhead Playground** (tell us in the video's comments if a label differs on your screen). A hands-on org is a **Developer Edition** with **2 Salesforce licenses and 3 Salesforce Platform licenses** (the numbers shown on Setup, Company Information, User Licenses). Both Salesforce licenses are already used since episode 2 (you, and Tom), so **Salesforce isn't in the User License list at all**. New Reps, Danny and Diane can only be **Salesforce Platform** users, if a Platform seat is left, and Salesforce Platform users **can't open deals**. Add Multiple Users shows one row for each free seat of the license you pick. The scripts here stop with a clear message ("Not enough Salesforce licenses") rather than failing halfway.
 
 ## Deploy it
 
@@ -55,12 +52,12 @@ Do the one-time setup from the setup video first (Dev Hub, the CLI, `sf org logi
 **Two paths. Pick one.**
 
 - **A new org:** create it from this folder, deploy in two steps, assign, load, run the scripts and set the time zone, as below.
-- **The org you already have** (your `kestrel` org from `ep-07a`): see "The org you already have", further down.
+- **The org you already have** (your `kestrel` org from `ep-07b`): see "The org you already have", further down.
 
 For a **new org**, from this folder:
 
 ```bash
-cd code-along/admin/ep-07b
+cd code-along/admin/ep-08a
 sf org create scratch --definition-file config/project-scratch-def.json --alias kestrel --set-default --duration-days 30
 sf project deploy start --source-dir force-app/main/default/settings
 sf project deploy start
@@ -74,57 +71,49 @@ sf apex run --file scripts/give-tom-access.apex
 sf apex run --file scripts/set-account-types.apex
 sf apex run --file scripts/set-deal-types.apex
 sf apex run --file scripts/extend-px60-0388.apex
+sf apex run --file scripts/add-new-reps-inactive.apex
+sf apex run --file scripts/add-danny-diane.apex
 sf org open
 ```
 
-(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-07b`.) In order:
+(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-08a`.) Everything up to `extend-px60-0388.apex` is `ep-07b`'s list, in the same order, and is explained in [`ep-07b`'s README](../ep-07b/README.md#deploy-it). This episode adds two lines:
 
-1. **Create** the org.
-2. **Deploy the settings first**: multiple currencies with GBP and EUR, the fiscal year, the login policy, the business hours and the holiday.
-3. **Deploy everything**: the roll-ups, Covered Unit, the layouts, the Account record types, the Opportunity sales processes and record types, Dealer Phone Page, Dealer Compact and the Sales app's activation, **and this episode's: the Extended Until field, the Installed Unit Record Page (Dynamic Forms) as Installed Unit's org default, and the profile changes**. It ends with `Status: Succeeded`.
-4. **Assign** the `Kestrel_Practice` permission set to yourself.
-5. **Load** Brookfield Water, its four units, the contract and its three Covered Units. Only once, or you'll get a second of each.
-6. **Rename** yourself to Owen Hartley.
-7. **Add the deals**: Brookfield Water - pumps and Pennine Pumps - Manchester.
-8. **Add the users**: Tom and Lena, and your own time zone.
-9. **Set the company's default time zone** to Chicago.
-10. **Give Tom the permission set.** It prints `Gave Tom Ashworth the Installed Unit Access permission set`.
-11. **Set the account types.** It prints `Made Brookfield Water a Direct Customer, Type Customer` and `Added Pennine Pumps, a Dealer owned by Tom`.
-12. **Set the deal types.** It prints `Changed 1 deal(s). Pennine's is a Dealer Deal on Pennine Pumps, and Brookfield's is a Direct Deal`.
-13. **Extend PX60-0388.** It prints `Extended PX60-0388 (U-00002) until 2028-12-26`; run it again and it says `Already there, skipped`.
-14. **Open** the org.
+- **`add-new-reps-inactive.apex`** (optional: leave it out if you'd rather not have the shared login). It adds New Reps, **frozen and inactive**, and prints `Added New Reps: frozen and inactive (1 login record frozen)`. Run it again and it prints `Already there, skipped: New Reps`.
+- **`add-danny-diane.apex`** adds Danny Reyes and Diane Foster and prints `Added Danny Reyes` and `Added Diane Foster`. Run it again and it prints `Already there, skipped: Danny Reyes` and the same for Diane. If fewer than two Salesforce licenses are free, it stops first with `Not enough Salesforce licenses: ...`.
+
+The scripts' messages are `USER_DEBUG` lines in the long log `sf apex run` prints. A script's own message never includes a username or password. Neither user has a password: nobody can log in as them until you reset it in Setup, which this episode doesn't do.
 
 Already have a `kestrel` org? A new one with the same alias takes over the name. Delete the old one first if you don't need it: `sf org delete scratch --target-org kestrel --no-prompt`.
 
 ### The org you already have
 
-Your `kestrel` org is at the end of episode 7, part 1 (`ep-07a`). From **this** folder:
+Your `kestrel` org is at the end of episode 7, part 2 (`ep-07b`). This episode has **nothing to deploy**: users aren't metadata. From **this** folder:
 
 ```bash
-cd code-along/admin/ep-07b
+cd code-along/admin/ep-08a
 sf config set target-org kestrel
-sf project deploy start --ignore-conflicts
-sf apex run --file scripts/extend-px60-0388.apex
+sf apex run --file scripts/add-new-reps-inactive.apex
+sf apex run --file scripts/add-danny-diane.apex
 ```
 
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
-- **Deploy** with `--ignore-conflicts`, because each folder is its own project. It ends with `Status: Succeeded`. The field, the page, the layout, the object's org default and the profiles go in one deploy.
-- **`extend-px60-0388.apex`** ticks Extended Warranty on the unit with serial number PX60-0388 and sets Extended Until to 26 December 2028. It needs that unit, which `data/` loaded in a new org. Run it again and it says `Already there, skipped`.
+- **No deploy.** (If you run `sf project deploy start --ignore-conflicts` anyway, it succeeds and changes nothing you care about.)
+- **Do the scripts only once, and only if you didn't do the by-clicks cards.** Both skip a user who is already there (same first and last name), so it's safe either way.
 - **Never load `data/` into this org**, and don't run the other scripts: your org already has their work.
-- Did the by-clicks cards instead? You have the field, the page, the rules and the dates already. Run the deploy only if you want this folder's exact settings: it finds them by name (`Installed Unit Record Page`, `Extended_Until__c`) and updates them. **It replaces your page** with this folder's, so any change you made to it is lost.
+- If you did the by-clicks cards instead, you already have everything this folder makes.
 
 ### What a deploy can't do
 
-- **The wizards' clicks, and the drag.** A deploy makes the finished page, the field and the rules. Upgrade Now, the drag of Extended Until, and the rule dialogs are the lesson: card 1 to 3 show them by clicks.
-- **Profiles other than System Administrator and Standard User.** This folder's two profile files give those two profiles read and edit on Extended Until. A deployed field is visible to nobody until a profile or permission set grants it, and a rule on a field the user can't read is false for them. Another profile gets it only when you tick it: Setup, **Profiles**, the profile, **Object Settings**, Installed Unit, **Edit**.
-- **Seeing the page on a phone.** A deploy can't show you the phone. The device rule can be checked in App Builder's **Change Preview Device**, **Phone** (no Purchase Price), and on a real phone after closing and opening the Salesforce app.
+- **A user's Freeze, Deactivate, Reset Password and Login.** The script makes New Reps frozen and inactive, but the lesson is the buttons: card 1 and 2 show them by clicks.
+- **Add Multiple Users, Password Policies and Lead Settings.** They're Setup pages, not metadata. The script adds the same two users by code; card 3 shows the page.
+- **A hands-on org's licenses.** A deploy can't give a Trailhead org more Salesforce licenses.
 
 ## What you should see
 
-- **Setup, Object Manager, Installed Unit, Lightning Record Pages:** one page, **Installed Unit Record Page**, with an **Org Default** assignment on **Desktop and phone**.
-- **Installed Unit, Fields & Relationships:** **Extended Until** (Date).
-- **Any unit, as yourself, on a desk:** it opens on the Dynamic Forms page: **Information** and **System Information** with the fields as before (Purchase Price shows), and **Extended Until** **only** when **Extended Warranty** is ticked.
-- **PX60-0388:** Extended Warranty ticked, Extended Until 12/26/2028, shown under Extended Warranty. **PX60-0417** (and the other two): Extended Warranty unticked, no Extended Until on the page.
-- **Account:** unchanged from `ep-07a`: Dealer Phone Page activated for Sales, Phone, Dealer, Standard User; Dealer Compact on the Dealer record type.
+- **Setup, Company Information, User Licenses:** Salesforce **5 · 5 · 0**.
+- **Setup, Users:** Danny Reyes and Diane Foster **active**, **Standard User**; New Reps **not active** (if you added it); Owen Hartley, Tom Ashworth and Lena Vogel as before. Everyone but you is on Standard User.
+- **Setup, Lead Settings:** Default Lead Owner is you (Owen Hartley). Nothing else changed.
+- **Setup, Users, New User, User License:** Salesforce isn't in the list: the org has none left.
+- **Everything else:** as `ep-07b`.
 
-> **Tested:** 21 Dec 2026, Salesforce CLI 2.138.6, two one-day scratch orgs, CLI only. **A new org** followed the new-org path to the end, including `extend-px60-0388.apex`. **An org at the end of `ep-07a`** (built by `ep-06b`'s new-org path, then `ep-07a`'s deploy) took this folder's deploy (`Succeeded`), then the script, twice (`Extended PX60-0388 (U-00002) until 2028-12-26`, then `Already there, skipped`). Both ended the same, checked by metadata retrieves and queries: Extended Until is a Date field; the layout lists it last in the first column of Information; Installed Unit's View override for desktop (`Large`) and phone (`Small`) is Installed Unit Record Page; the page has the **Information** and **System Information** sections, rule 1 (`Extended Warranty` equals `true`) on Extended Until and rule 2 (`$Client.formFactor` equals `Large`) on Purchase Price and no other rule; Admin and Standard have read and edit on Extended Until; PX60-0388 is ticked with 2028-12-26 and the other three units are unticked with no date; Account's page, compact layout and the Sales app's activation from `ep-07a` are unchanged. **Not tested:** nothing was opened in a browser, so how the page looks, whether the rules show and hide as the video shows, and that App Builder's Device rule labelled **Desktop** is stored as `Large` are not checked here; nobody logged in as Tom; a phone was not used; a Trailhead hands-on org was not used.
+> **Tested:** 23 Dec 2026, Salesforce CLI 2.138.6, two one-day scratch orgs on a Dev Hub, CLI only (nobody logged in as anyone, nothing was opened in a browser). **A new org** followed the new-org path to the end; **an org at the end of `ep-07b`** (built by `ep-07b`'s new-org path) took the existing-org path. Both ended the same, checked by queries: Danny Reyes and Diane Foster **active**, **Standard User**, no role, America/Chicago, `en_US`, USD, `example.com` emails; New Reps **inactive** with its login record frozen; **Salesforce 5 total, 5 used**; each script run a second time said `Already there, skipped`. The scratch org's licenses were read first: Salesforce 5 total, 3 used before the scripts, which is what the new-org path needs. **Not tested:** nothing was opened in a browser, so how Add Multiple Users looks and the click paths aren't checked here; nobody logged in as Danny, Diane or New Reps; **a Trailhead hands-on org (a Playground) was not walked**.

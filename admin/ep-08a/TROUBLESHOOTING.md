@@ -1,6 +1,46 @@
-# Troubleshooting · ep-07b · Now you see it
+# Troubleshooting · ep-08a · The new hires start Monday
 
-Episode 7, part 2's traps come first (Dynamic Forms, a new field, visibility rules and the new script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 8, part 1's traps come first (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## Salesforce isn't in the User License list
+
+- **Why:** the org has **no Salesforce licenses left**. Setup, Quick Find `company`, **Company Information**, **User Licenses** shows total, used and remaining. A practice org from this folder has 5, and Danny and Diane take the last two. A Trailhead hands-on org has only 2 and they're used since episode 2, so Salesforce is never in the list there.
+- **Fix:** deactivate a practice user you don't need (a deactivated user gives the license back; a frozen one doesn't), or use **Salesforce Platform** if the list offers it. Salesforce Platform users can't open deals.
+
+## `Not enough Salesforce licenses` or `LICENSE_LIMIT_EXCEEDED` from a script
+
+- **Why:** the same thing, from the command line. `add-danny-diane.apex` checks first and prints `Not enough Salesforce licenses: N left, 2 needed`; if something else used the licenses between the check and the insert, Salesforce says `LICENSE_LIMIT_EXCEEDED`.
+- **Fix:** free a license (deactivate a user), then run the script again. It skips anyone already added.
+
+## I can't find Delete on a user
+
+- **Why:** there isn't one. A Salesforce user can't be deleted, because records point at them: their deals, their notes, their history.
+- **Fix:** **Freeze** to stop a login now; **Deactivate** (untick **Active**) when nothing needs them.
+
+## I froze a user and the license count didn't change
+
+- **Why:** that's right. **Freeze** stops the login and **keeps the license**. Only **Deactivate** gives it back.
+- **Fix:** untick **Active** on the user (Users, **Edit**). Company Information can take a while to refresh: Help, "View Your Org's User Licenses in Setup".
+
+## I can't deactivate a user: "default owner of leads"
+
+- **Why:** Salesforce won't deactivate the user named as the **Default Lead Owner**, because new leads from the web would have nobody to belong to. In this org that's you, so it doesn't happen to New Reps, Danny or Diane.
+- **Fix:** Setup, Quick Find `lead settings`, **Lead Settings**, **Edit**, pick someone else as **Default Lead Owner**, **Save**, then deactivate. Don't deactivate yourself.
+
+## Add Multiple Users marks Role with an asterisk
+
+- **Why:** the page shows `*` on Role, but a row saves with no role.
+- **Fix:** leave Role at `<None Specified>`. Danny and Diane are meant to have no role.
+
+## Add Multiple Users says the username is taken
+
+- **Why:** a username (the **Email (User Name)** box) must be unique across **every** Salesforce org in the world, and `danny.reyes@example.com` is taken in many.
+- **Fix:** add a long random number: `danny.reyes.48210937@example.com`. The code does this for you (`danny.reyes.<number>@kestrel.example`).
+
+## The script printed nothing
+
+- **Why:** `sf apex run` prints a program's `System.debug` lines inside the debug log, among many other lines.
+- **Fix:** look for the lines that contain `USER_DEBUG`, such as `Added Danny Reyes` or `Already there, skipped: Danny Reyes`.
 
 ## I added a field and it isn't on the page
 
