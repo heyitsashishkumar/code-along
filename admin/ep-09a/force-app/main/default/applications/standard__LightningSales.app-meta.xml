@@ -18,6 +18,15 @@
         <profile>Standard</profile>
         <type>Flexipage</type>
     </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Dealer_Phone_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.Dealer</recordType>
+        <profile>Kestrel Sales Rep</profile>
+        <type>Flexipage</type>
+    </profileActionOverrides>
     <tabs>standard-home</tabs>
     <tabs>standard-WaveHomeLightning</tabs>
     <tabs>standard-Opportunity</tabs>

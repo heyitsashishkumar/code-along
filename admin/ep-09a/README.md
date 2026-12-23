@@ -1,57 +1,59 @@
-# ep-08b · Who gets in
+# ep-09a · Profiles are not who you are
 
-The finished org for **The Accidental Admin, episode 8, part 2**. Start the episode from [`ep-08a`](../ep-08a/); this folder is what your org looks like at the end of part 2. The next episode (`ep-09`) starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+The finished org for **The Accidental Admin, episode 9, part 1**. Start the episode from [`ep-08b`](../ep-08b/); this folder is what your org looks like at the end of part 1. Part 2 (`ep-09b`) starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-> **Edition note:** like `ep-08a`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, all 5 used (you, Tom, Lena, Danny and Diane). This episode adds **no user** and changes no one's license.
+> **Draft:** the episode's script is draft 1 and the owner hasn't approved it yet. This folder follows the draft; a label or a step may change.
 
-> **One way only:** this folder still turns on **multiple currencies** (from `ep-02a`), which can never be switched off. That's fine in a scratch org. Never deploy this folder to a work org: **it also adds a trusted IP range to the org's Network Access.**
+> **Edition note:** like `ep-08b`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, all 5 used (you, Tom, Lena, Danny and Diane). This episode adds **no user**.
+
+> **One way only:** this folder still turns on **multiple currencies** (from `ep-02a`), which can never be switched off, and it still adds a **trusted IP range** to the org's Network Access (from `ep-08b`). Fine in a scratch org. Never deploy this folder to a work org.
 
 ## What's in this folder
 
-Everything from `ep-08a`, plus the changes marked NEW or CHANGED:
+Everything from `ep-08b`, plus the changes marked NEW or CHANGED:
 
 ```
-ep-08b/
+ep-09a/
   force-app/main/default/
-    profiles/Kestrel Inside Sales        NEW: a profile for inside sales, with login hours, a login IP range and the MFA permission
-    settings/Security.settings           CHANGED: Network Access gains the trusted range 203.0.113.0 to 203.0.113.255, "Chicago office"
-    everything else                      as in ep-08a
-  scripts/                               as in ep-08a (no new script: users aren't touched)
+    profiles/Kestrel Sales Rep                  NEW: a profile for field reps: Standard User's object permissions with Accounts "Delete" off
+    profiles/Kestrel Inside Sales               CHANGED: now has Standard User's object permissions (Accounts "Delete" off) and Standard User's other permissions; its hours, IP range and MFA permission are as in ep-08b
+    applications/standard__LightningSales       CHANGED: the Dealer Phone Page is activated for Kestrel Sales Rep as well as Standard User
+    everything else                             as in ep-08b
+  scripts/move-danny-to-sales-rep.apex          NEW: moves Danny Reyes to Kestrel Sales Rep (safe to run twice)
   README.md  TROUBLESHOOTING.md
 ```
 
-## What changed in EP 8b
+## What changed in EP 9a
 
-- **Kestrel Inside Sales**, a profile made from **Standard User** (a **Salesforce** license), with three things Standard User doesn't have:
-  - **Login hours:** Monday to Friday **8:00 AM to 6:00 PM**. **Saturday and Sunday are 12:00 AM to 12:00 AM**: that is how Salesforce closes a day. A day left blank means **all day**, not closed. Login hours are set on a **profile**, never on a user, and are read in your org's **default time zone**.
-  - **A login IP range:** **203.0.113.0** to **203.0.113.255**, described as "Chicago office". Once a profile has one, a login from **any other address is refused**, with no code to type. (203.0.113.x is a range reserved for documentation: it belongs to nobody.)
-  - **The MFA permission** (Multi-Factor Authentication for User Interface Logins), so a pilot group can be asked for it without switching it on for everyone.
-- **Network Access:** the same range as a **trusted IP range**, "Chicago office". A trusted range only **skips the new-device check** (the emailed code) and **blocks no one**. MFA is a different check, required for every employee login in a real company's org; Identity Verification's org-wide MFA box stays **off** in a practice org.
-- **Nobody is on Kestrel Inside Sales.** In the video, Danny is moved onto it for the test and **moved back to Standard User** at the end. In this folder he is on **Standard User** and the profile is empty, so nothing locks you out. **Never put a login IP range or login hours on a profile you are on yourself**: Salesforce warns you for the range, and the hours would shut you out outside them.
-- **Not changed:** System Administrator and Standard User, Session Settings, Password Policies, Lead Settings, Login Access Policies and Identity Verification's MFA box. Every user is as `ep-08a` left them.
+- **Kestrel Sales Rep**, a profile made from **Standard User** (a **Salesforce** license) with **one change**: **Delete** is off on **Accounts**. Read, Create and Edit stay on, and so does every other object permission Standard User has (49 objects). **Danny Reyes** is on it, for good.
+- **Kestrel Inside Sales** (from `ep-08b`) now **also has no Delete on Accounts**. Its login hours, its login IP range and the MFA permission are exactly as `ep-08b` left them. Nobody is on it.
+- **Dealer Phone Page** (episode 7) is **activated for Kestrel Sales Rep** too: a page is activated **by profile**, so a new profile has no phone page until you add it.
+- **No permission set was added.** In the video, Owen first makes a set called **Account No Delete**, gives it to Danny, sees that **Delete is still on** (a permission set only **adds**), and deletes it again. Nothing of that is left in the org.
+- **Not changed:** System Administrator, **Standard User** (Salesforce's own profile: Setup won't let you edit its object permissions, and this folder doesn't deploy any either), sharing settings, Network Access, Identity Verification and every login setting. Tom, Lena and Diane stay on Standard User with **Delete on Accounts**: only the reps' profile changes.
 
-> **The deployed profile is a trimmed clone.** Clicking **Clone** in Setup copies every permission Standard User has. A deploy can't clone: `Kestrel Inside Sales.profile-meta.xml` is a profile of its own that carries Standard User's trimmed copy in this folder (app visibility, the field permissions, page layouts, record types and the Installed Unit tab) plus the three things above. Use the clicks below if you want the full copy.
+> **A deploy can't clone, so the profile files carry the copy.** Clicking **Clone** in Setup copies everything Standard User has. A deploy creates a profile from a file, and a new profile starts almost empty (only five Read rows, like **Minimum Access - Salesforce**). So in `ep-08b`, a deployed **Kestrel Inside Sales** had **no access to Accounts at all**. This folder's two profile files carry Standard User's **49 object permissions**, its **user permissions** (such as Lightning Experience User, API Enabled, Run Reports, View Setup), app visibility, field permissions, page layouts, record types and the Installed Unit tab, so a profile deployed from this folder matches the one the video clones by clicks. **Kestrel Inside Sales** also keeps its login hours, IP range and the MFA permission.
 
 ## See the changes on GitHub
 
-This folder was added in two commits: a plain copy of `ep-08a` (`copy ep-08a to ep-08b`), then the episode's changes. Open the pull request or the second commit on GitHub: green lines are what episode 8b added. On your own computer: `git diff --no-index admin/ep-08a admin/ep-08b`.
+This folder was added in two commits: a plain copy of `ep-08b` (`copy ep-08b to ep-09a`), then the episode's changes. Open the pull request or the second commit on GitHub: green lines are what episode 9a added. On your own computer: `git diff --no-index admin/ep-08b admin/ep-09a`.
 
 ## By clicks (no code, nothing to deploy)
 
-Finished the clicks of [`ep-08a`](../ep-08a/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 8b's four "Try it now" cards, in order. Open Setup from the gear at the top right. **Never open your own user's page, never change System Administrator, and never click a Login link.**
+Finished the clicks of [`ep-08b`](../ep-08b/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 9a's cards, in order. Open Setup from the gear at the top right. **Never open your own user's page, never change System Administrator, never change Standard User, and never click a Login link.**
 
-1. **Clone Standard User and give the clone its hours.** Setup, Quick Find `profiles`, **Profiles**, **Standard User**, **Clone**. Profile Name `Kestrel Inside Sales`, **Save**. On the new profile's page, **Login Hours** says "No login hours specified" and **Login IP Ranges** says "No login IP ranges specified. Users from any IP address are allowed to log in." Click **Edit** in **Login Hours**: the page says "All times are in" your org's time zone. Set Monday to Friday **8:00 AM** to **6:00 PM** and leave Saturday and Sunday at **--None--**, **Save**. The page now says **Sunday All Day** and **Saturday All Day**: a blank day is all day. **Edit** again and set Saturday and Sunday from **12:00 AM** to **12:00 AM**, **Save**: now "Sunday 12:00 AM ... 12:00 AM" and Saturday the same.
-2. **Trust the office, then lock the profile to it.** Quick Find `network`, **Network Access**, **New**: Start IP Address `203.0.113.0`, End IP Address `203.0.113.255`, Description `Chicago office`, **Save**. Then Profiles, **Kestrel Inside Sales**, **Login IP Ranges**, **New**, the same range and description, **Save**: Salesforce says **Error: Invalid Data.** and warns that the range doesn't cover **your** address (it prints your own IP). Tick **Save this IP Range even though it does not cover my current IP address**, **Save**. *This is safe only because you aren't on this profile.*
-3. **Look at MFA and the profile's permission.** Quick Find `identity`, **Identity Verification**: the box for multi-factor authentication is **off**. **Don't tick it** (you would be asked to register a method at your next login), and leave by the Setup breadcrumb. Then Profiles, **Kestrel Inside Sales**, **Edit**, find **Multi-Factor Authentication for User Interface Logins** under General User Permissions, tick it, **Save**.
-4. **Test it with Danny, then put him back.** Users, **Edit** next to **Reyes, Danny** (check the page's name first), set Profile to **Kestrel Inside Sales**, **Save**. A login as Danny from any other address, or outside 8 to 6 on a weekday, is refused. Quick Find `login history`, **Login History**: every attempt is a row, with a Status that says why it failed (up to 20,000 rows, six months). **Setup Audit Trail** (Quick Find `audit`) lists setup changes instead. Then **Edit** Danny again and set Profile back to **Standard User**, **Save**. The row for Danny in Users still has **Edit | Login**: **don't click Login**.
+1. **Look at the four boxes on Accounts.** Setup, Quick Find `profiles`, **Profiles**, **Standard User**. Find **Standard Object Permissions** and the **Accounts** row: **Read, Create, Edit, Delete** are ticked. Nothing to change here. (Optional: click **Edit**. The object permissions are fixed ticks, not boxes: Setup won't let you change a standard profile's. **Cancel**.)
+2. **Clone Standard User, then take one box away.** On **Standard User**, **Clone**. Profile Name `Kestrel Sales Rep`, **Save**. On the new profile, **Edit**, find **Accounts** in **Standard Object Permissions** and untick **only Delete**, **Save**. There is no warning. **Never untick Read**, even for a moment: on Save the clone loses Assets, Contracts and Entitlements, and ticking Read again doesn't give them back (if it happens, delete the clone and clone again). Then **Profiles**, **Kestrel Inside Sales**, **Edit**, **Accounts**, untick **only Delete**, **Save**. Leave its login hours, range and MFA alone.
+3. **See what "Modify All Records" does, and don't save it.** **Kestrel Sales Rep**, **Edit**, **Accounts**, tick **Modify All Records**: **Delete**, **Read**, **Edit** and **View All Records** tick themselves, because Modify All needs them. Click **Cancel**, never Save.
+4. **Move Danny, then look at what he has.** Setup, **Users**, **Edit** next to **Reyes, Danny** (check the page's name first), Profile **Kestrel Sales Rep**, **Save**. Open Danny's user page and click **View Summary** (the **User Access Summary**), **Object Permissions**, **Account**: Read, Create and Edit are **Enabled**, **Delete** is **Disabled**. The row's menu, **Access Granted By**, shows **Profiles (1)**, Kestrel Sales Rep. Changed nothing yet? Refresh the page. Open Diane Foster's summary the same way: her **Delete** is still **Enabled** (she isn't a rep). Don't click **Login** next to anyone.
+5. **Give Danny's phone page back.** Setup, Quick Find `lightning app builder`, **Lightning App Builder**, **Dealer Phone Page**, **Activation**, the Sales app row for Dealer on Phone: add **Kestrel Sales Rep**, keeping **Standard User**, **Save**.
 
-**More on MFA, from Help:** the methods are passkeys, security keys, Salesforce Authenticator and other authenticator apps. If someone loses their phone, an admin can give them a **Temporary Verification Code** from the user's page (it expires in 1 to 24 hours).
+**A permission set can't take Delete away.** If you try it (a set with Read, Create and Edit and no Delete, given to Danny), his summary still says **Delete Enabled** and **Access Granted By** shows the profile giving it. To remove a set: take it off the user first, **then** delete it. Don't leave a set that does nothing.
 
-*The click paths were walked in a browser on 22 Dec 2026 as the admin, in one scratch org. The profile and the Network Access range below were deployed and read back on 23 Dec 2026 (see Tested).*
+*The click paths in this README follow the script's draft 1. They were checked against the plan, not yet walked in a browser by this folder's tests. The profiles, the app and the script were deployed and read back (see Tested).*
 
 ### A Trailhead hands-on org does differently
 
-**Not walked in a Trailhead Playground** (tell us in the video's comments if a label differs on your screen). There is **no free Salesforce license** after episode 2, so there may be no Danny or Diane, or a Danny on **Salesforce Platform**, who can't take a profile made from Standard User (Help: "The user license determines which profiles are available"). For card 4 use Tom (Standard User since episode 2b), **never your own user** (the profile would lock you out). Cloning a profile needs no free license. A new browser still gets the new-device code inside a trusted range there, and MFA isn't required in a Trailhead org, so leave Identity Verification's box unticked. Login History shows only your own logins.
+**Not walked in a Trailhead Playground.** There is **no free Salesforce license** after episode 2, so there may be no Danny or Diane, or a Danny on **Salesforce Platform**, who can't take a profile made from Standard User (Help: "The user license determines which profiles are available"). Cards 1, 2, 3 and 5 need no user: do them as written. For card 4, use **Tom** (he stays on Standard User; a View Summary needs no move), **never your own user** (it shows your email, and a profile change could lock you out). Cloning a profile needs no free license. If `move-danny-to-sales-rep.apex` finds no Danny, it says so and changes nothing. You can't deploy this folder into a hands-on org with the code here: deploying to a Playground is not covered in this episode.
 
 ## Deploy it
 
@@ -59,13 +61,13 @@ Do the one-time setup from the setup video first (Dev Hub, the CLI, `sf org logi
 
 **Two paths. Pick one.**
 
-- **A new org:** create it from this folder, deploy in two steps, assign, load, run the scripts and set the time zone, as below.
-- **The org you already have** (your `kestrel` org from `ep-08a`): see "The org you already have", further down.
+- **A new org:** create it from this folder and run `ep-08b`'s steps, plus this episode's one script, as below.
+- **The org you already have** (your `kestrel` org at the end of `ep-08b`): see "The org you already have", further down.
 
 For a **new org**, from this folder:
 
 ```bash
-cd code-along/admin/ep-08b
+cd code-along/admin/ep-09a
 sf org create scratch --definition-file config/project-scratch-def.json --alias kestrel --set-default --duration-days 30
 sf project deploy start --source-dir force-app/main/default/settings
 sf project deploy start
@@ -81,43 +83,46 @@ sf apex run --file scripts/set-deal-types.apex
 sf apex run --file scripts/extend-px60-0388.apex
 sf apex run --file scripts/add-new-reps-inactive.apex
 sf apex run --file scripts/add-danny-diane.apex
+sf apex run --file scripts/move-danny-to-sales-rep.apex
 sf org open
 ```
 
-(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-08b`.) Everything up to `extend-px60-0388.apex` is `ep-07b`'s list, explained in [`ep-07b`'s README](../ep-07b/README.md#deploy-it). The last two scripts are `ep-08a`'s ([its README](../ep-08a/README.md#deploy-it)): `add-new-reps-inactive.apex` (optional) adds the frozen, inactive shared login, and `add-danny-diane.apex` adds Danny Reyes and Diane Foster; each says `Already there, skipped` if you run it again. **This episode adds no line**: the new profile and the Network Access range are in `force-app/`, so the two deploys in steps 2 and 3 already carry them. The first deploy (`settings/`) brings the trusted range; the second brings the profile.
+(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-09a`.) Everything up to `add-danny-diane.apex` is `ep-08b`'s list ([its README](../ep-08b/README.md#deploy-it)). **This episode adds one line**, the last script: `move-danny-to-sales-rep.apex` puts Danny on **Kestrel Sales Rep**. The two deploys already carry the new profile, the changed one and the phone page's activation. Each script says `Already there, skipped` if you run it again.
 
 Already have a `kestrel` org? A new one with the same alias takes over the name. Delete the old one first if you don't need it: `sf org delete scratch --target-org kestrel --no-prompt`.
 
 ### The org you already have
 
-Your `kestrel` org is at the end of episode 8, part 1 (`ep-08a`). From **this** folder:
+Your `kestrel` org is at the end of episode 8, part 2 (`ep-08b`). From **this** folder:
 
 ```bash
-cd code-along/admin/ep-08b
+cd code-along/admin/ep-09a
 sf config set target-org kestrel
 sf project deploy start --ignore-conflicts
+sf apex run --file scripts/move-danny-to-sales-rep.apex
 ```
 
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
-- **Deploy** with `--ignore-conflicts`, because each folder is its own project. It ends with `Status: Succeeded`. The new profile and the Network Access range go in one deploy. **No script this time**: nobody is added or moved.
-- **Never load `data/` into this org**, and don't run the scripts: your org already has their work.
-- Did the by-clicks cards instead? You have the profile, its hours and range and the Network Access range already. Run the deploy only if you want this folder's exact settings: it finds the profile by name (`Kestrel Inside Sales`) and **replaces** its hours, range and permissions with this folder's, and **replaces your Network Access list** with the one range. Any other trusted range you added is lost. If Danny is still on Kestrel Inside Sales from card 4, move him back to Standard User first or leave him: either way the deploy works.
+- **Deploy** with `--ignore-conflicts`, because each folder is its own project. It ends with `Status: Succeeded`. It creates **Kestrel Sales Rep**, gives **Kestrel Inside Sales** its object permissions (no Delete on Accounts) and activates the phone page for the new profile.
+- **The script** moves Danny. It needs the profile, so it comes **after** the deploy.
+- **Never load `data/` into this org**, and don't run any other script: your org already has their work.
+- Did the by-clicks cards instead? You have **Kestrel Sales Rep** already, and Danny on it. Run the deploy only if you want this folder's exact settings: it finds both profiles by name and **replaces** their permissions with this folder's (Kestrel Sales Rep is replaced, not added to), and it replaces your Network Access list with the one range. The script skips Danny if he is already on Kestrel Sales Rep.
+- **Your Kestrel Inside Sales came from `ep-08b`'s deploy** (not from clicks)? Then it has **no access to Accounts at all** until you run this deploy: that's the profile's gap this folder fixes.
 
 ### What a deploy can't do
 
-- **Cloning.** A deploy can't copy a profile: it creates **Kestrel Inside Sales** with Standard User's *trimmed* copy from this folder, not every permission Standard User has. Card 1 clones the real one.
-- **Moving Danny** (or anyone) to the profile and back, and **trying a login**. Users aren't metadata, and the test is a login that is refused. Card 4 shows the clicks. Nobody is on the new profile after a deploy.
-- **Reading Login History and Setup Audit Trail.** They're Setup pages that show what happened. A deploy leaves nothing to see.
-- **Ticking Identity Verification's MFA box**, and **the clone's profile page dates.** Neither is in this folder on purpose.
-- **A different time zone for the login hours.** The hours are stored as minutes after midnight and read in your org's default time zone: change it and the same hours mean a different hour of the clock.
+- **Cloning.** A deploy can't copy a profile: it creates **Kestrel Sales Rep** from this folder's file (Standard User's permissions, written out), not by copying Standard User. Card 2 clones the real one.
+- **Moving Danny** to the profile. Users aren't metadata, so a script updates the user record, as the clicks do.
+- **Changing Standard User.** Not done, on purpose. Setup won't let you edit a standard profile's object permissions, and this folder never deploys any onto it.
+- **Looking at View Summary, Modify All Records's ticking, or the permission set that only adds.** They're pages and lessons: a deploy leaves nothing to see.
 - **A hands-on org's licenses.** A deploy can't give a Trailhead org more Salesforce licenses.
 
 ## What you should see
 
-- **Setup, Profiles:** **Kestrel Inside Sales**, license **Salesforce**. Its page: **Login Hours** Monday to Friday 8:00 AM to 6:00 PM, **Saturday and Sunday 12:00 AM to 12:00 AM**; **Login IP Ranges** 203.0.113.0 to 203.0.113.255, "Chicago office"; **Multi-Factor Authentication for User Interface Logins** ticked. **View Users** is empty.
-- **Setup, Network Access:** one trusted range, 203.0.113.0 to 203.0.113.255, "Chicago office".
-- **Setup, Users:** Danny Reyes and Diane Foster on **Standard User**, active; New Reps inactive; Salesforce still **5 · 5 · 0**.
-- **Setup, Identity Verification:** the org-wide MFA box **off**. **System Administrator:** no login hours, no IP ranges.
-- **Everything else:** as `ep-08a`.
+- **Setup, Profiles:** **Kestrel Sales Rep** and **Kestrel Inside Sales**, license **Salesforce**. In each, **Accounts**: Read, Create, Edit ticked, **Delete not ticked**; every other object as in Standard User. **Kestrel Inside Sales**: login hours Monday to Friday 8:00 AM to 6:00 PM, Saturday and Sunday 12:00 AM to 12:00 AM; login IP range 203.0.113.0 to 203.0.113.255; the MFA permission ticked. **Standard User**: Accounts Delete **ticked**.
+- **Setup, Users:** **Danny Reyes** on **Kestrel Sales Rep**. Tom, Lena and Diane on **Standard User**, Tom with **Installed Unit Access**. Salesforce still **5 · 5 · 0**.
+- **Setup, Permission Sets:** nothing new (no **Account No Delete**).
+- **Lightning App Builder, Dealer Phone Page, Activation:** Standard User and Kestrel Sales Rep.
+- **Everything else:** as `ep-08b`.
 
-> **Tested:** 23 Dec 2026, Salesforce CLI 2.138.6, three one-day scratch orgs on a Dev Hub, CLI only (nobody logged in as anyone; nothing was opened in a browser). **A new org** followed the new-org path to the end, including `ep-08a`'s two scripts. **Two orgs at the end of `ep-08a`** (one built by `ep-08a`'s new-org path, one by `ep-07b`'s path and then `ep-08a`'s existing-org path) took this folder's deploy. All three ended the same, checked by metadata retrieve and queries: the profile exists with license Salesforce and the MFA permission; its hours (Monday to Friday 480 to 1080 minutes after midnight, Saturday and Sunday 0 to 0, which the retrieve gives back as written) and its range 203.0.113.0 to 203.0.113.255; Network Access holds that one range; Danny and Diane on Standard User; Salesforce 5 · 5 · 0. Danny was moved onto Kestrel Inside Sales by an Apex update and back to Standard User, with no login. **Not tested:** nothing was opened in a browser, so the click paths, the warning on saving the range and what the hours look like on screen aren't checked here; **no login was tried**, so that the range and the hours refuse a user is Salesforce's Help, not seen here; **a Trailhead hands-on org (a Playground) was not walked**.
+> **Tested:** 23 Dec 2026, Salesforce CLI 2.138.6, two one-day scratch orgs on a Dev Hub, CLI only (nobody logged in as anyone; nothing was opened in a browser). **A new org** followed the new-org path to the end, including `move-danny-to-sales-rep.apex`. **An org built by `ep-08b`'s new-org path** took this folder's deploy and then the script (run twice: the second said `Already there, skipped`). Both ended the same, read back by SOQL and metadata retrieve: **Kestrel Sales Rep** and **Kestrel Inside Sales** each have 49 object-permission rows, identical to Standard User's except Accounts **Delete** (false); **Standard User** still has Accounts Delete true; both profiles carry Lightning Experience User, API Enabled, Run Reports and View Setup like Standard User, and Kestrel Inside Sales keeps its hours, its range and the MFA permission; Danny is on Kestrel Sales Rep, Tom, Lena and Diane on Standard User; no permission set was added; Salesforce is 5 · 5. **Delete on one account each user owns** (UserRecordAccess, `HasDeleteAccess`): Danny on Kestrel Sales Rep false, a test user on Kestrel Inside Sales false, Diane and Tom on Standard User true (the test accounts were deleted and the test user put back on Standard User). The phone page's activation for both profiles is in the retrieved app file. **Not tested:** nothing was opened in a browser, so every click path and label here follows the draft script, not a screen; **no login was tried**; **a Trailhead hands-on org (a Playground) was not walked**.

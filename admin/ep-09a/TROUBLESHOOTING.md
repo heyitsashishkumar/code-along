@@ -1,6 +1,57 @@
-# Troubleshooting · ep-08b · Who gets in
+# Troubleshooting · ep-09a · Profiles are not who you are
 
-Episode 8, part 2's traps come first (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 9, part 1's traps come first (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+
+## The Delete box on Standard User won't change
+
+- **Why:** Setup won't let you edit the object permissions of Salesforce's own profiles: on **Standard User**'s Edit page they are fixed ticks, not boxes. (Salesforce Help: "You can't edit object or user permissions in standard profiles.")
+- **Fix:** **Clone** it (Profiles, **Standard User**, **Clone**), and change the copy. This folder never deploys object permissions onto Standard User either.
+
+## My permission set has Delete off, and the user can still delete
+
+- **Why:** a permission set only **adds**. "Delete: disabled" in a set means "nothing from me", never "no". The user keeps everything their profile gives.
+- **Fix:** take the permission away on the **profile**. On the user's page, **View Summary**, **Object Permissions**, the Account row's menu, **Access Granted By** shows which profile or set gives it.
+
+## "Not changed yet?" View Summary still shows the old answer
+
+- **Why:** the summary doesn't update at once after you change a profile or an assignment.
+- **Fix:** refresh the page.
+
+## Ticking Modify All Records ticked Delete too
+
+- **Why:** Modify All Records needs Read, Edit, Delete and View All Records, so Salesforce ticks them for you. Via the API the same rule reads: `Permission Modify All Account depends on permission(s): Delete Account`.
+- **Fix:** **Cancel**, don't Save, if you only looked. To take Delete off, untick **Modify All Records** first.
+
+## My clone lost Contracts and Assets
+
+- **Why:** **Read** on Accounts was unticked and saved. The clone loses the objects that depend on it (Assets, Contracts, Entitlements) and ticking Read again doesn't bring them back.
+- **Fix:** delete the clone and clone **Standard User** again. Untick **only Delete**.
+
+## Danny's phone page disappeared
+
+- **Why:** a Lightning page is activated **by profile**. A new profile has no activation, so Danny on **Kestrel Sales Rep** sees the standard phone page until you add the profile.
+- **Fix:** Lightning App Builder, **Dealer Phone Page**, **Activation**, add **Kestrel Sales Rep** and keep Standard User. This folder's deploy already does it.
+
+## "There is no Kestrel Sales Rep profile yet" (the script)
+
+- **Why:** you ran `move-danny-to-sales-rep.apex` before deploying, or deployed another folder.
+- **Fix:** from `ep-09a`, `sf project deploy start --ignore-conflicts`, then run the script again. It also says `There is no Danny Reyes in this org` if Danny was never added: run `ep-08a`'s `scripts/add-danny-diane.apex` first.
+
+## I deployed ep-08b and Kestrel Inside Sales can't see Accounts
+
+- **Why:** a deploy can't clone, and `ep-08b`'s profile file carried no object permissions. Only five Read rows came with it.
+- **Fix:** deploy this folder (`The org you already have`). Its file carries all 49 of Standard User's object permissions, with Delete off on Accounts.
+
+## I can't delete my permission set
+
+- **Why:** a permission set that's assigned to someone can't be deleted.
+- **Fix:** take it off every user first (the user's page, **Permission Set Assignments**, **Edit Assignments**), then **Delete**.
+
+## "Add Assignment" says the list view was deleted
+
+- **Why:** a permission set's own **Manage Assignments**, **Add Assignments** page failed in our scratch org.
+- **Fix:** assign from the **user's** page: **Permission Set Assignments**, **Edit Assignments**.
 
 ## My weekend is still open
 
