@@ -1,7 +1,43 @@
-# Troubleshooting · ep-09a · Profiles are not who you are
+# Troubleshooting · ep-09b · Look, don't touch
 
-Episode 9, part 1's traps come first (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 9, part 2's traps come first (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
 
+
+
+## I muted Edit and the user can still edit
+
+- **Why:** a muting permission set mutes only the permission sets **inside its own group**. A permission set the user has **directly**, a **profile**, or another group still gives Edit.
+- **Fix:** on the user's page, **View Summary**, **Object Permissions**, the row's menu, **Access Granted By** shows which one gives it. Take that set off the user (here: **Installed Unit Access**, if it is still on Danny directly).
+
+## I muted Edit and Delete got muted too
+
+- **Why:** Delete and Modify All Records depend on Edit, so muting Edit mutes them with it. Through a deploy it works the other way: muting Delete alone is refused (`To mute Delete, first mute Modify All Records.`), so this folder's file mutes all four.
+- **Fix:** nothing to fix. Mute Edit by clicks and the dependants tick themselves.
+
+## The group says Outdated or Updating
+
+- **Why:** Salesforce recalculates a group after you change it. For a few seconds the group's **Status** reads **Outdated** or **Updating**, and assignments can't change meanwhile.
+- **Fix:** wait, and refresh the group's page, until it says **Updated**. Then run `give-danny-contract-reps.apex` again (it says so itself if it finds the group not yet Updated).
+
+## I can't find where to mute
+
+- **Why:** a muting permission set is made **inside a group**, never on its own: one per group.
+- **Fix:** Permission Set Groups, your group, **Muting Permission Set in Group**, **New**. The label is pre-filled `Kestrel Contract Reps Muted`: type over it.
+
+## "There is no Kestrel Contract Reps group yet" (the script)
+
+- **Why:** you ran `give-danny-contract-reps.apex` before deploying this folder.
+- **Fix:** `sf project deploy start --ignore-conflicts` from `ep-09b`, then run the script again. It also says `There is no Danny Reyes in this org` if Danny was never added: run `ep-08a`'s `scripts/add-danny-diane.apex`, then `ep-09a`'s `move-danny-to-sales-rep.apex`.
+
+## The deploy says the group can't be deployed, or the muting set is missing
+
+- **Why:** the group lists the muting set by its API Name (`No_Pump_Edits`), so both must go in the same deploy.
+- **Fix:** deploy the whole folder (`sf project deploy start`), not one file.
+
+## "Add Assignment" says the list view was deleted
+
+- **Why:** a permission set's own **Manage Assignments**, **Add Assignments** page failed in our scratch org.
+- **Fix:** assign from the **user's** page: **Permission Set Group Assignments** (or **Permission Set Assignments**), **Edit Assignments**.
 
 ## The Delete box on Standard User won't change
 
