@@ -1,6 +1,42 @@
-# Troubleshooting · ep-10a · Danny can see Diane's deals
+# Troubleshooting · ep-10b · The floor, not the ceiling
 
-Episode 10, part 1's traps come first (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 10, part 2's traps come first (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+
+## Installed Unit isn't on the Edit page
+
+- **Why:** an Installed Unit is the child of an account in a **master-detail** relationship, so it is **Controlled by Parent**: it follows its account, and Salesforce doesn't let you change it. It shows in the table at the bottom of the page (Covered Unit too) and never on **Edit**.
+- **Fix:** nothing to fix. To change who sees pumps, change Account's setting (a different episode), or a permission.
+
+## The external list offers Public Read/Write, but Save says no
+
+- **Why:** every row's outside list offers the same levels as its inside one, and Setup only checks when you click **Save**: the outside default must be **more restrictive or equal** to the inside one. Account's inside default is **Public Read Only**, so an outside **Public Read/Write** is refused.
+- **Fix:** **Cancel**. Nothing was saved. (In a hands-on org whose Account is Public Read/Write, that save **would** go through: Cancel anyway.)
+
+## I set accounts to Private and my deals and cases changed too
+
+- **Why:** Opportunity and Case must be at least as private as Account. Setup warns you with an alert that names deals, then switches deals and cases to Private together with accounts. The follow-on is a recalculation.
+- **Fix:** if you didn't mean it, **Cancel** before saving. If you saved, set the rows back one by one, one change at a time, waiting for each recalculation. Part 2 never saves that change.
+
+## Edit says Invalid Data
+
+- **Why:** the last change you saved is still being recalculated, and Setup refuses a second change meanwhile. The text we saw in the script's walk: `Error: Invalid Data. Review all error messages below to correct your data.`
+- **Fix:** **Cancel**, wait a minute, refresh the Sharing Settings page, try again.
+
+## Setup won't take my second change
+
+- **Why:** Setup says you can submit changes after the operation completes. The first one is still being recalculated.
+- **Fix:** wait, refresh until the yellow banner is gone, then change the next row.
+
+## I lowered deals and the page still shows the old value
+
+- **Why:** lowering a default keeps the old value on the page, with a yellow banner, until the recalculation finishes (about 30 to 50 seconds in this small org). Raising shows the new value at once.
+- **Fix:** refresh after a minute.
+
+## My Opportunity row says Public Read Only after part 2
+
+- **Why:** you raised it in card 1 and didn't put it back, or the lower-again save is still being recalculated.
+- **Fix:** card 1's second half: **Edit**, **Opportunity**: **Private**, **Save**, **OK**, wait a minute, refresh. Or run `sf project deploy start --ignore-conflicts` from this folder.
 
 ## My rep sees no deals at all
 
