@@ -4,7 +4,7 @@ The code at the end of **video 18** of *LWC & Apex from Zero: Code Along*, "Spac
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#18 · LWC: Spacing and Text with Classes (CSS Basics and SLDS)](VIDEO-LINK-TO-FILL-IN)
+Video: [#18 · LWC: Spacing and Text with Classes (CSS Basics and SLDS)](https://youtu.be/wgRvqF87VxM)
 
 ## What you built
 
