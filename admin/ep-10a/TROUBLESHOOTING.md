@@ -1,6 +1,52 @@
-# Troubleshooting · ep-09b · Look, don't touch
+# Troubleshooting · ep-10a · Danny can see Diane's deals
 
-Episode 9, part 2's traps come first (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 10, part 1's traps come first (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## My rep sees no deals at all
+
+- **Why:** you took Opportunities off the rep's **profile** (the bust). A profile is a key to a whole object: with Read off, the rep has no Opportunity row at all, not even for their own deals. Private doesn't do this; it still lets an owner see their own deals.
+- **Fix:** Setup, **Profiles**, **Kestrel Sales Rep**, **Edit**, tick **Delete** (Read and Edit tick with it), tick **Create**, **Save**. Then the org-wide default is the tool for "only their own".
+
+## I chose Private and it still says Public Read Only
+
+- **Why:** lowering a default makes Salesforce work through every deal. Setup keeps showing the old value, with a yellow banner, until it is done (about 30 to 50 seconds in this small org).
+- **Fix:** wait a minute, then refresh the Sharing Settings page. If you used the CLI, run the `owdUpdateFinished` check from the README until it shows a row.
+
+## Setup says I can't change it now
+
+- **Why:** the last change is still being recalculated, and Setup refuses a second change meanwhile. The error we saw in the script's walk: `Error: Invalid Data. Review all error messages below to correct your data.`
+- **Fix:** **Cancel**, wait a minute, refresh, and try again. Change only the Opportunity row.
+
+## I can't find Change Owner
+
+- **Why:** it isn't a button on the page. It sits in the deal's menu.
+- **Fix:** open the deal, then **Show more actions** (the arrow at the right of the buttons), **Change Owner**. If your org has no Danny or Diane (a hands-on org), give the deal to Tom, and keep Lakeside as yours.
+
+## The admin still sees every deal
+
+- **Why:** that's right. **System Administrator** has **View All Data** and **Modify All Data**, which sit above every default, so Private never hides a deal from the admin. It also means the Sharing Hierarchy can't show you what Danny can't see.
+- **Fix:** nothing to fix. Don't take those permissions off System Administrator. To check what Danny sees without logging in as him, use the `UserRecordAccess` query in the README.
+
+## My user isn't in the Sharing Hierarchy
+
+- **Why:** the Sharing Hierarchy lists only people who get **more** than the default: the owner, and users with View All Records or View All Data. At Private, someone who only has the floor isn't listed. In a hands-on org the 18 sample roles can also add people (next episode's).
+- **Fix:** nothing to fix. Danny isn't on **Lakeside's** list, which is the point.
+
+## "There is no Danny Reyes or no Diane Foster" (the script)
+
+- **Why:** the script found no such user, so it changed nothing. A hands-on org has neither, and a new org gets them from `add-danny-diane.apex`.
+- **Fix:** run `ep-08a`'s `scripts/add-danny-diane.apex` (a new-org path does it already), then run `give-deals-their-owners.apex` again. In a hands-on org, use clicks (the README's cards).
+
+## "Opportunity has no Direct Deal record type yet" or "No deal called Brookfield Water - pumps" (the script)
+
+- **Why:** you ran `give-deals-their-owners.apex` before the deploy (record types), or before `add-deals.apex`.
+- **Fix:** `sf project deploy start --ignore-conflicts` from `ep-10a`, and in a new org the earlier scripts in the README's order, then the script again.
+
+## Brookfield Water's Lakeside deal has the wrong owner or is there twice
+
+- **Why:** you made Lakeside by clicks and the script found it by name; or you made it twice.
+- **Fix:** the script finds the first one called `Brookfield Water - Lakeside plant` and gives it to Diane. Delete the extra by hand.
+
 
 
 
