@@ -1,0 +1,7 @@
+<template>
+    <ul>
+        <template for:each={labels} for:item="label">
+            <li key={label.id}>{label.text}</li>
+        </template>
+    </ul>
+</template>
