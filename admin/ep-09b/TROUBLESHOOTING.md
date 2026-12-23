@@ -17,7 +17,7 @@ Episode 9, part 2's traps come first (permission set groups and muting permissio
 ## The group says Outdated or Updating
 
 - **Why:** Salesforce recalculates a group after you change it. For a few seconds the group's **Status** reads **Outdated** or **Updating**, and assignments can't change meanwhile.
-- **Fix:** wait, and refresh the group's page, until it says **Updated**. Then run `give-danny-contract-reps.apex` again (it says so itself if it finds the group not yet Updated).
+- **Fix:** wait, and refresh the group's page, until it says **Updated**. If it stays stuck, click **Recalculate** on the group's page. Then run `give-danny-contract-reps.apex` again (it says so itself if it finds the group not yet Updated).
 
 ## I can't find where to mute
 
