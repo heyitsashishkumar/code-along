@@ -9,8 +9,8 @@ Episode 10, part 1's traps come first (owners, the org-wide default and the reca
 
 ## I chose Private and it still says Public Read Only
 
-- **Why:** lowering a default makes Salesforce work through every deal. Setup keeps showing the old value, with a yellow banner, until it is done (about 30 to 50 seconds in this small org).
-- **Fix:** wait a minute, then refresh the Sharing Settings page. If you used the CLI, run the `owdUpdateFinished` check from the README until it shows a row.
+- **Why:** lowering a default makes Salesforce work through every deal. Setup keeps showing the old value, with a yellow banner, until it is done (about 30 to 55 seconds in this small org).
+- **Fix:** wait a minute, then refresh the Sharing Settings page. If you used the CLI, run the `owdUpdateFinished` check from the README until it shows a row timed after your deploy.
 
 ## Setup says I can't change it now
 
