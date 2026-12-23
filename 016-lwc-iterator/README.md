@@ -4,7 +4,7 @@ The code at the end of **video 16** of *LWC & Apex from Zero: Code Along*, "iter
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#16 · LWC: iterator: the First and the Last](VIDEO-LINK-TO-FILL-IN)
+Video: [#16 · LWC: iterator: the First and the Last](https://youtu.be/m9gmmpn_yRE)
 
 ## What you built
 

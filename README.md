@@ -23,6 +23,7 @@ One playlist that builds Miller Supply's **Customer Desk** from zero: the screen
 | 13 | Number Boxes and Number() | [013-lwc-number-boxes](013-lwc-number-boxes/) |
 | 14 | Lists: for:each and key | [014-lwc-lists](014-lwc-lists/) |
 | 15 | filter, map and Arrow Functions | [015-lwc-filter-map](015-lwc-filter-map/) |
+| 16 | iterator: the First and the Last | [016-lwc-iterator](016-lwc-iterator/) |
 | 31 | Load Your Sample Customers into Your Org | [031-lwc-sample-customers](031-lwc-sample-customers/) |
 | 42 | The Lead Source Dropdown | [042-lwc-lead-source-dropdown](042-lwc-lead-source-dropdown/) |
 | 47 | Your First Apex Class | [047-apex-first-class](047-apex-first-class/) |
