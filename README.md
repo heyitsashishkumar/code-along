@@ -17,6 +17,15 @@ One playlist that builds Miller Supply's **Customer Desk** from zero: the screen
 | 7 | Put Your Component on a Real Salesforce Page | [007-lwc-on-a-real-page](007-lwc-on-a-real-page/) |
 | 8 | Show Data from JavaScript | [008-lwc-show-data](008-lwc-show-data/) |
 | 9 | React to Typing | [009-lwc-react-to-typing](009-lwc-react-to-typing/) |
+| 10 | Getters | [010-lwc-getters](010-lwc-getters/) |
+| 11 | Template Literals | [011-lwc-template-literals](011-lwc-template-literals/) |
+| 12 | if / else in Your HTML | [012-lwc-if-else](012-lwc-if-else/) |
+| 13 | Number Boxes and Number() | [013-lwc-number-boxes](013-lwc-number-boxes/) |
+| 14 | Lists: for:each and key | [014-lwc-lists](014-lwc-lists/) |
+| 15 | filter, map and Arrow Functions | [015-lwc-filter-map](015-lwc-filter-map/) |
+| 16 | iterator: the First and the Last | [016-lwc-iterator](016-lwc-iterator/) |
+| 17 | Cards, Icons and a Button | [017-lwc-base-components](017-lwc-base-components/) |
+| 18 | Spacing and Text with Classes | [018-lwc-css-slds](018-lwc-css-slds/) |
 | 31 | Load Your Sample Customers into Your Org | [031-lwc-sample-customers](031-lwc-sample-customers/) |
 | 42 | The Lead Source Dropdown | [042-lwc-lead-source-dropdown](042-lwc-lead-source-dropdown/) |
 | 47 | Your First Apex Class | [047-apex-first-class](047-apex-first-class/) |
