@@ -4,7 +4,7 @@ The code at the end of **video 17** of *LWC & Apex from Zero: Code Along*, "Card
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#17 · LWC: Cards, Icons and a Button (Salesforce's Ready-Made Parts)](VIDEO-LINK-TO-FILL-IN)
+Video: [#17 · LWC: Cards, Icons and a Button (Salesforce's Ready-Made Parts)](https://youtu.be/_Qo8WitTd0c)
 
 ## What you built
 
