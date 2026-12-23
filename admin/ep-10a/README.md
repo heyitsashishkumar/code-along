@@ -16,6 +16,7 @@ Everything from `ep-09b`, plus the changes marked NEW or CHANGED:
 ep-10a/
   force-app/main/default/objects/
     Opportunity/Opportunity.object-meta.xml   CHANGED: the org-wide default is Private (it was Public Read Only); external access is Private as before
+    Opportunity/listViews/All_Opportunities.listView-meta.xml   NEW: the All Opportunities list view (every deal, with the owner's full name)
     Case/Case.object-meta.xml                 NEW: pins Case at Private (a new Enterprise org already has this; the file makes every path agree)
     Lead/Lead.object-meta.xml                 NEW: pins Lead at Public Read/Write/Transfer (likewise)
     everything else                           as in ep-09b
@@ -41,14 +42,14 @@ This folder was added in two commits: a plain copy of `ep-09b` (`copy ep-09b to 
 Finished the clicks of [`ep-09b`](../ep-09b/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 10a's cards, in order. Open Setup from the gear at the top right. **Never open your own user's page, never change System Administrator, and never click a Login link** (the episode shows what Danny can't see without anyone logging in as him).
 
 1. **The bust: take Opportunities off the reps' profile (optional, and put it back).** Setup, **Profiles**, **Kestrel Sales Rep**, **Edit**. Under **Standard Object Permissions**, **Opportunities**: untick **Read**. Create, Edit and Delete untick with it, and the browser warns about cascade delete: click **OK**. **Save**. Danny's **View Summary** now has no Opportunity row: a profile is a key to the whole object, and can't pick single deals. **Put it back at once:** **Edit** again, tick **Delete** (Read and Edit tick with it), tick **Create**, **Save**. The row reads Read, Create, Edit and Delete again, as in `ep-09b`. Never do this on Accounts.
-2. **Look at who owns the deals.** App Launcher, search `Opportunities`, open **Opportunities** (the Kestrel Service app has no Opportunities tab). Your org has no list view that shows everything, so use the **Search** box at the top for `Brookfield Water`. Open **Brookfield Water - pumps** and **Pennine Pumps - Manchester**: the **Opportunity Owner** is the admin, for both.
+2. **Look at who owns the deals.** App Launcher, search `Opportunities`, open **Opportunities** (the Kestrel Service app has no Opportunities tab). In the list picker choose **All Opportunities** (this folder adds it; if you did these cards by clicks only, use the **Search** box at the top for `Brookfield Water` instead). Its **Opportunity Owner** column shows each deal's owner. Open **Brookfield Water - pumps** and **Pennine Pumps - Manchester**: the **Opportunity Owner** is the admin, for both.
 3. **Give the pumps deal to Danny.** Open **Brookfield Water - pumps**, **Show more actions**, **Change Owner**, **Select New Owner**, type `Danny Reyes` and pick the row, leave **Send Notification Email** unticked, **Submit**.
 4. **Make Lakeside, and give it to Diane.** Opportunities, **New**, record type **Direct Deal**, **Next**. Opportunity Name `Brookfield Water - Lakeside plant`, Account Name `Brookfield Water`, Close Date `3/31/2027`, Stage `Prospecting`, Amount `400,000` (USD). **Save**. The owner is you, because you made it. **Show more actions**, **Change Owner**, `Diane Foster`, email unticked, **Submit**.
 5. **Read the default first.** Setup, Quick Find `Sharing Settings`, **Sharing Settings**, **Organization-Wide Defaults**. The **Opportunity** row says **Public Read Only** under **Default Internal Access**. Just look: nothing to save yet.
-6. **Make deals Private.** On that page, **Edit**. **Opportunity**, **Default Internal Access**: **Private**. **Save**, and **OK** to the browser's question. Change only the Opportunity row. A yellow banner appears and the row **still says Public Read Only**: lowering a default keeps the old value on the page until Salesforce has worked through every deal. **Wait about a minute** (33 to 53 seconds in our tests, in this small org), then refresh: **Private**, **Private**.
-7. **Look at Lakeside's Sharing Hierarchy.** Open **Brookfield Water - Lakeside plant**, **Show more actions**, **Sharing Hierarchy**, then **View** beside **Diane Foster**: her reason is **Owner**. The page lists only people who get more than the floor, and you, as the admin, still see every deal at any default. So the page can't show you what **Danny** can't see: the episode proves that without anyone logging in as him, and so does the check below.
+6. **Make deals Private.** On that page, **Edit**. **Opportunity**, **Default Internal Access**: **Private**. **Save**, and **OK** to the browser's question. Change only the Opportunity row. A yellow banner appears and the row **still says Public Read Only**: lowering a default keeps the old value on the page until Salesforce has worked through every deal. **Wait about a minute** (about 30 to 55 seconds in our tests, in this small org), then refresh: **Private**, **Private**.
+7. **Look at Lakeside's Sharing Hierarchy.** Open **Brookfield Water - Lakeside plant**, **Show more actions**, **Sharing Hierarchy**, then **View** beside **Diane Foster**: her reason is **Owner**. Then open **Brookfield Water - pumps** (Danny's) the same way: **View** beside **Danny Reyes** says **Owner** there too. The page lists only people who get more than the floor, and you, as the admin, still see every deal at any default. So the page can't show you what **Danny** can't see: the episode proves that without anyone logging in as him, and so does the check below.
 
-**Check without logging in as anyone:** `sf data query -o kestrel -q "SELECT HasReadAccess, HasEditAccess FROM UserRecordAccess WHERE UserId = '<Danny's user Id>' AND RecordId = '<the Lakeside deal's Id>'"` says no read access for Danny. Read the two Ids from `sf data query -o kestrel -q "SELECT Id, Name FROM User WHERE Name = 'Danny Reyes'"` and the same for the deal.
+**Check without logging in as anyone:** `sf data query -o kestrel -q "SELECT RecordId, HasReadAccess, HasEditAccess FROM UserRecordAccess WHERE UserId = '<Danny's user Id>' AND RecordId = '<the Lakeside deal's Id>'"` says no read access for Danny. Read the two Ids from `sf data query -o kestrel -q "SELECT Id, Name FROM User WHERE Name = 'Danny Reyes'"` and the same for the deal.
 
 *The click paths in this README follow the script's draft 1. They were checked against the plan and a click walk by the script's authors, not yet by this folder's tests: the folder's tests were CLI only (see Tested).*
 
@@ -98,7 +99,7 @@ sf org open
 
 (For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-10a`.) Everything up to `give-danny-contract-reps.apex` is `ep-09b`'s list ([its README](../ep-09b/README.md#deploy-it)). **This episode adds one line**, the last script, `give-deals-their-owners.apex`, which needs Danny, Diane and Brookfield Water's deals to exist. The two deploys already carry the **Private** default for Opportunity and the Case and Lead files. Each script says `Already there, skipped` if you run it again.
 
-**In a new org the Private default goes in before any deal exists**, so there is no recalculation to wait for. Everything is ready when the last script has run.
+**In a new org the Private default goes in before any deal exists.** The deploy still starts one short recalculation (about a minute, because it raises Account to Public Read Only); it is usually done by the last script. If Sharing Settings shows the yellow banner, wait and refresh. Everything is ready when the last script has run.
 
 Already have a `kestrel` org? A new one with the same alias takes over the name. Delete the old one first if you don't need it: `sf org delete scratch --target-org kestrel --no-prompt`.
 
@@ -112,13 +113,13 @@ sf config set target-org kestrel
 sf project deploy start --ignore-conflicts
 ```
 
-Then **wait for the sharing recalculation**. Lowering Opportunity to Private makes Salesforce work through every deal, and it takes **about 30 to 50 seconds** in this small org. The deploy can say `Status: Succeeded` before it finishes. Watch for it either way:
+Then **wait for the sharing recalculation**. Lowering Opportunity to Private makes Salesforce work through every deal, and it takes **about 30 to 55 seconds** in this small org. The deploy can say `Status: Succeeded` before it finishes. Watch for it either way:
 
 - **Setup:** Quick Find `Background Jobs`: the **Organization-Wide Default Update** rows say **Completed**; or Sharing Settings, refresh, and the yellow banner is gone.
-- **Or the CLI:** run this until the top row says `owdUpdateFinished`:
+- **Or the CLI:** run this until a row says `owdUpdateFinished` with a time **after your deploy** (older rows are your org's first build):
 
 ```bash
-sf data query -q "SELECT CreatedDate, Action FROM SetupAuditTrail WHERE Action LIKE 'owd%' ORDER BY CreatedDate DESC LIMIT 3"
+sf data query -q "SELECT CreatedDate, Action FROM SetupAuditTrail WHERE Action LIKE 'owd%' ORDER BY CreatedDate DESC LIMIT 5"
 ```
 
 Then give the deals their owners:
