@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Deal</fullName>
+    <active>true</active>
+    <businessProcess>Dealer Sales</businessProcess>
+    <description>A deal with a dealer: five stages</description>
+    <label>Dealer Deal</label>
+</RecordType>
