@@ -26,6 +26,7 @@ One playlist that builds Miller Supply's **Customer Desk** from zero: the screen
 | 16 | iterator: the First and the Last | [016-lwc-iterator](016-lwc-iterator/) |
 | 17 | Cards, Icons and a Button | [017-lwc-base-components](017-lwc-base-components/) |
 | 18 | Spacing and Text with Classes | [018-lwc-css-slds](018-lwc-css-slds/) |
+| 19 | A Cream Card | [019-lwc-cream-card](019-lwc-cream-card/) |
 | 31 | Load Your Sample Customers into Your Org | [031-lwc-sample-customers](031-lwc-sample-customers/) |
 | 42 | The Lead Source Dropdown | [042-lwc-lead-source-dropdown](042-lwc-lead-source-dropdown/) |
 | 47 | Your First Apex Class | [047-apex-first-class](047-apex-first-class/) |

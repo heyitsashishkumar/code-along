@@ -4,7 +4,7 @@ The code at the end of **video 19** of *LWC & Apex from Zero: Code Along*, "A Cr
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#19 · LWC: A Cream Card (Scoped CSS and Styling Hooks)](VIDEO-LINK-TO-FILL-IN)
+Video: [#19 · LWC: A Cream Card (Scoped CSS and Styling Hooks)](https://youtu.be/sQZ0TK1FSx4)
 
 ## What you built
 
