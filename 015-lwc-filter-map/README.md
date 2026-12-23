@@ -4,7 +4,7 @@ The code at the end of **video 15** of *LWC & Apex from Zero: Code Along*, "Func
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#15 · LWC: Functions as Values: filter, map and Arrow Functions](VIDEO-LINK-TO-FILL-IN)
+Video: [#15 · LWC: Functions as Values: filter, map and Arrow Functions](https://youtu.be/xgHupYcAhhc)
 
 ## What you built
 
