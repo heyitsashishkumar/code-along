@@ -22,7 +22,7 @@ ep-10b/
 
 **Nothing, for good.** Part 2 does these in the video, and your org ends where part 1 left it:
 
-- **Raised, then lowered.** **Opportunity** goes up to **Public Read Only** (the new value shows at once; Salesforce then spends about 45 seconds tidying up) and back down to **Private** (the page shows the old value, with a yellow banner, until the recalculation finishes).
+- **Raised, then lowered.** **Opportunity** goes up to **Public Read Only** (the new value shows at once; Salesforce then spends about 30 to 55 seconds tidying up) and back down to **Private** (the page shows the old value, with a yellow banner, until the recalculation finishes).
 - **Only looked at, then Cancel.** The whole Organization-Wide Defaults table: every object's own default, including **Installed Unit** (and **Covered Unit**), which is **Controlled by Parent** and **isn't on the Edit page at all**, because a master-detail child follows its parent and can't be changed. **Contact's** list, opened and read, nothing picked. **Cancel**.
 - **A save Setup refuses.** On **Account, Contract and Asset**, **Default External Access** offers **Public Read/Write**, but **Save** is refused, because the outside default can't be more open than the inside one (Account's inside default is Public Read Only). Nothing is saved. **Cancel**.
 - **Not changed:** every default you start with. **Opportunity is Private · Private. Account, Contract and Asset: Public Read Only. Contact and Order: Controlled by Parent. Case: Private. Lead: Public Read/Write/Transfer.** The three deals keep their owners. Every profile, permission set, group and user, **System Administrator**, and every login setting.
@@ -101,7 +101,7 @@ sf project deploy start --ignore-conflicts
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
 - **Deploy** with `--ignore-conflicts`, because each folder is its own project. It ends with `Status: Succeeded` and changes nothing that matters: this folder's files are `ep-10a`'s. The Opportunity default is already Private, so **no recalculation starts**.
 - **No script to run, and don't load `data/`.** Your org already has everything.
-- Did part 2's cards? You already have this folder's end state, **as long as Opportunity is back at Private** (card 1) and you saved nothing on the Account row. Check Sharing Settings; if Opportunity says Public Read Only, do card 1's second half, or run the deploy: it puts Private back, and the recalculation takes about a minute.
+- Did part 2's cards? You already have this folder's end state, **as long as Opportunity is back at Private** (card 1) and you saved nothing on the Account row. Check Sharing Settings; if Opportunity says Public Read Only, do card 1's second half, or run the deploy: it puts Private back, and the recalculation takes about 30 to 55 seconds.
 - **Not on `ep-10a` yet** (your org is at the end of `ep-09b`)? Do `ep-10a`'s existing-org steps first.
 
 ### What a deploy can't do

@@ -15,7 +15,7 @@ Episode 10, part 2's traps come first (the Edit page and the outside default), t
 
 ## I set accounts to Private and my deals and cases changed too
 
-- **Why:** Opportunity and Case must be at least as private as Account. Setup warns you with an alert that names deals, then switches deals and cases to Private together with accounts. The follow-on is a recalculation.
+- **Why:** Setup's own rule: when Account is Private, Opportunity must be Private too (Salesforce's Help says the same for Case). Setup warns you with an alert, then switches deals and cases to Private together with accounts. The follow-on is a recalculation.
 - **Fix:** if you didn't mean it, **Cancel** before saving. If you saved, set the rows back one by one, one change at a time, waiting for each recalculation. Part 2 never saves that change.
 
 ## Edit says Invalid Data
@@ -30,7 +30,7 @@ Episode 10, part 2's traps come first (the Edit page and the outside default), t
 
 ## I lowered deals and the page still shows the old value
 
-- **Why:** lowering a default keeps the old value on the page, with a yellow banner, until the recalculation finishes (about 30 to 50 seconds in this small org). Raising shows the new value at once.
+- **Why:** lowering a default keeps the old value on the page, with a yellow banner, until the recalculation finishes (about 30 to 55 seconds in this small org). Raising shows the new value at once.
 - **Fix:** refresh after a minute.
 
 ## My Opportunity row says Public Read Only after part 2
@@ -45,8 +45,8 @@ Episode 10, part 2's traps come first (the Edit page and the outside default), t
 
 ## I chose Private and it still says Public Read Only
 
-- **Why:** lowering a default makes Salesforce work through every deal. Setup keeps showing the old value, with a yellow banner, until it is done (about 30 to 50 seconds in this small org).
-- **Fix:** wait a minute, then refresh the Sharing Settings page. If you used the CLI, run the `owdUpdateFinished` check from the README until it shows a row.
+- **Why:** lowering a default makes Salesforce work through every deal. Setup keeps showing the old value, with a yellow banner, until it is done (about 30 to 55 seconds in this small org).
+- **Fix:** wait a minute, then refresh the Sharing Settings page. If you used the CLI, run the `owdUpdateFinished` check from the README until it shows a row timed after your deploy.
 
 ## Setup says I can't change it now
 
