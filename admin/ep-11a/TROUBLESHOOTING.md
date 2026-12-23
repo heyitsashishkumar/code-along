@@ -1,7 +1,56 @@
-# Troubleshooting · ep-10b · The floor, not the ceiling
+# Troubleshooting · ep-11a · The org chart gets a vote
 
-Episode 10, part 2's traps come first (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 11, part 1's traps come first (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
 
+## I set the Manager field and nothing changed
+
+- **Why:** the **Manager** field on a user (Setup, Users, Edit, under Approver Settings) opens **no records**. It names a user's manager for approval processes. Sharing deals upward is the **role hierarchy's** job, so Diane still can't see Danny's deal until both of them sit in roles and Diane's role is above Danny's. The video leaves Danny's Manager set to Diane on purpose, and this folder does too.
+- **Fix:** nothing to fix. Put Diane in **Chief Revenue Officer** and Danny in **Sales Rep, Chicago**.
+
+## Diane still can't see Danny's deal
+
+- **Why:** both people need a role. A user with no role isn't on the stairs: nobody above them, and nobody they sit above. Diane's role must also be **above** Danny's, on the same branch. It shows within seconds of the second save, with no banner.
+- **Fix:** Setup, **Roles**, **Set Up Roles**: Diane under **Chief Revenue Officer**, Danny under **Sales Rep, Chicago**, and Sales Rep, Chicago under Sales Manager, Chicago under Chief Revenue Officer. Check by the query in the README (`UserRecordAccess`), never by logging in as her.
+
+## The role form shows Opportunity Access and Case Access
+
+- **Why:** they are settings for the people who **own accounts** in the role (can they also see or edit the deals and cases on those accounts?). They don't open deals owned by people below them: the hierarchy does that. The next episode's.
+- **Fix:** leave both at the form's defaults. The three roles in this folder use the form's defaults too (Opportunity Edit, Case None). If your own deals are Public Read/Write, the form may not show Opportunity Access at all (Salesforce Help, "Role Fields").
+
+## My new role's page says "This role reports to: None"
+
+- **Why:** that's a **top role**. On the form the field shows your company's name (Kestrel Industrial), which is the company itself, and Salesforce shows it as **None** once the role is saved. The page also says `Hierarchy: Kestrel Industrial » Chief Revenue Officer`. Nothing is wrong.
+- **Fix:** nothing to fix.
+
+## There's already a role called SVP Customer Experience
+
+- **Why:** a sample role Salesforce puts in a new org. Nobody sits in it, and nothing here uses it. A Trailhead hands-on org has a whole sample tree of 18 roles under CEO instead.
+- **Fix:** leave it. Build the three roles beside it. The Roles page then shows four (in a scratch org).
+
+## There's no Add Role link under my new role
+
+- **Why:** the tree is collapsed. After you save a role, Setup lands on that role's own page, which has no Add Role link and no link back to the tree.
+- **Fix:** Setup, **Roles**, **Set Up Roles** (every visit opens on **Understanding Roles**), then **Expand All**, and the link is under each role.
+
+## I can't delete a role
+
+- **Why:** a role that still has users in it, or roles below it, can't be deleted. Setup says so when you try; we haven't walked the exact words in a browser, so they aren't quoted here.
+- **Fix:** move the users out first (their Edit page, **Role**), delete from the bottom up, or leave the roles alone.
+
+## "The roles are missing" (the script)
+
+- **Why:** you ran `put-danny-diane-in-roles.apex` before the deploy that brings the three roles.
+- **Fix:** `sf project deploy start --ignore-conflicts` from this folder, then the script again.
+
+## "There is no Danny Reyes or no Diane Foster" (the script)
+
+- **Why:** the script found no such user, so it changed nothing. A hands-on org has neither, and a new org gets them from `add-danny-diane.apex`.
+- **Fix:** in a new org, run the README's list in order; in a hands-on org, use the By clicks cards.
+
+## The script says a user is "already in another role"
+
+- **Why:** someone put Diane or Danny in a different role, so the script left them alone rather than move them.
+- **Fix:** move them by clicks (Setup, Users, Edit, **Role**), or clear the role there and run the script again.
 
 ## Installed Unit isn't on the Edit page
 
