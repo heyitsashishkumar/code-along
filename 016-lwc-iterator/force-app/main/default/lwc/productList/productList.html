@@ -1,0 +1,10 @@
+<template>
+    <ul>
+        <template iterator:it={labels}>
+            <li key={it.value.id}>
+                <template lwc:if={it.first}>Best seller: </template>
+                {it.value.text}
+            </li>
+        </template>
+    </ul>
+</template>

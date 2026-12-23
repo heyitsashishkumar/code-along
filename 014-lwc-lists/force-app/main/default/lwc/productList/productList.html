@@ -1,0 +1,7 @@
+<template>
+    <ul>
+        <template for:each={products} for:item="product">
+            <li key={product.id}>{product.name} {product.price}</li>
+        </template>
+    </ul>
+</template>
