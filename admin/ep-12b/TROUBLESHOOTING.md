@@ -64,7 +64,7 @@ Episode 12, part 2's traps come first (implicit sharing, the account owner's rol
 
 ## I made accounts Private and nothing changed yet
 
-- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **40 seconds** from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
+- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** (51 to 59 seconds in two orgs) from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
 - **Fix:** wait. Setup, Quick Find `View Setup Audit Trail` shows the start and the end, and `scripts/check-access.apex` shows the result once it ends. Don't save the page a second time.
 
 ## Sharing rules can take a while
@@ -151,6 +151,11 @@ Episode 12, part 2's traps come first (implicit sharing, the account owner's rol
 
 - **Why:** the rule needs the group and the field to exist in the same deploy or before it, and the account default must be Private or Public Read Only for the rule to add anything. Deploy the whole folder (`sf project deploy start --ignore-conflicts`), not just the rule's file.
 - **Fix:** deploy the folder. Don't deploy `sharingRules` alone into an org that has no Service Hub field yet.
+
+## The deploy says contactAccessLevel is missing
+
+- **Why:** this happens only if you wrote your own sharing rule file. Salesforce's rule file needs `contactAccessLevel` under `accountSettings` even when Contact is Controlled by Parent, where the rule form has no Contact Access box. Measured: `Required field is missing: contactAccessLevel`.
+- **Fix:** copy `force-app/main/default/sharingRules/Account.sharingRules-meta.xml` from this folder and change only its names and values.
 
 ## I can't untick Grant Access Using Hierarchies
 

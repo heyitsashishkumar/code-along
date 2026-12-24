@@ -53,7 +53,7 @@ Finished the clicks of [`ep-12a`](../ep-12a/README.md#by-clicks-no-code-nothing-
 
 - **Account and Opportunity are Public Read/Write and Case is Public Read/Write/Transfer** unless an earlier card changed them. The **Sharing Hierarchy** may list fewer people (Help: it shows only access that is greater than the org-wide default), and a queue's case is open to everyone anyway (the Queue Edit page says so). The queue still owns the case.
 - **No Danny, Tom or Diane**, one spare Salesforce license, and no group or queue. Card 1 works on any account; its **View** reads whatever reasons your account has.
-- **18 sample roles under CEO.** Card 2 can open any sample role, read its two settings, then **Cancel**.
+- **18 sample roles under CEO.** For card 2, use the role you built in part one (**Head of Service, Manchester**), no Tom needed. No role? Open any sample role, read its two settings, then **Cancel**. **No Opportunity Access on the form?** Your deals are still Public Read/Write, where Salesforce Help says that choice isn't shown; nothing is wrong.
 - **Card 3's queue needs a member group.** Use part 1's group if you made it; if not, **Add** your own extra user, if you have one, and watch the rest.
 
 ## Deploy it
@@ -98,6 +98,8 @@ sf org open
 ```
 
 (For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-12b`.) Every line down to `set-service-hub` is `ep-12a`'s list ([its README](../ep-12a/README.md#deploy-it)), and the deploy now also brings the queue and the role's new Opportunity Access. **The last two are new.** Each script says `Already there, skipped` if you run it again.
+
+If `give-danny-contract-reps` says `Outdated`, wait a few seconds and run it again.
 
 Already have a `kestrel` org? A new one with the same alias takes over the name. Delete the old one first if you don't need it: `sf org delete scratch --target-org kestrel --no-prompt`.
 
