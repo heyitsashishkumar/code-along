@@ -44,8 +44,8 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## `The pumps deal is Danny's again`
 
-- **Why:** an older folder's `give-deals-their-owners.apex` was run after this one. It gives the deal back to Danny, and the owner change deletes Tom's manual share.
-- **Fix:** run `scripts/give-pumps-deal-to-diane.apex`, then `scripts/share-pumps-deal-with-tom.apex`. The team members survive the move.
+- **Why:** an older folder's `give-deals-their-owners.apex` was run after this one (this folder's copy now leaves the deal with Diane). It gives the deal back to Danny, and the owner change deletes Tom's manual share and cuts Danny's team access to Read (he is both owner and team member; in a test org his team row read Read afterwards).
+- **Fix:** run `scripts/give-pumps-deal-to-diane.apex`, then `scripts/share-pumps-deal-with-tom.apex`, then `scripts/add-pumps-deal-team.apex`, which now puts Danny's row back to Read/Write (Edit) and leaves Tom's. The team rows themselves are still there after the move; only the access level can need repairing.
 
 ## "No deal called Brookfield Water - pumps" (a script)
 
@@ -169,7 +169,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## "Include records owned by users who can't have an assigned role" is greyed out
 
-- **Why:** Salesforce Help says you can't change it after the rule is saved. This folder's rule has it ticked, the box's default (it matters for records owned by someone with no role, like Owen's Brookfield).
+- **Why:** Salesforce Help says you can't change it after the rule is saved. This folder's rule has it ticked, the box's default (it covers records owned by users who can't have an assigned role).
 - **Fix:** nothing to fix. To change it, delete the rule and make it again.
 
 ## `Invalid field Service_Hub__c for Account` (a script)
@@ -189,7 +189,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## Midway Cold Storage is there twice, or Tom can see it
 
-- **Why:** two copies come from doing card 2 by clicks and also running `scripts/add-midway.apex`; the script skips if the name already exists, so it adds none. Tom can see Midway only while the temporary **owner rule** exists.
+- **Why:** two copies come from making Midway by clicks (card 2) after `scripts/add-midway.apex` already made it, or by clicking it in twice. The script itself skips a name that already exists, so it never adds the second copy. Tom can see Midway only while the temporary **owner rule** exists.
 - **Fix:** delete the copy you don't want, and the owner rule (card 3). Midway should be Danny's, Service Hub **Chicago**.
 
 ## "The role Head of Service, Manchester is missing" or "The group Manchester Service ... is missing" (a script)
@@ -204,7 +204,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## The deploy rejects the sharing rule
 
-- **Why:** the rule needs the group and the field to exist in the same deploy or before it, and needs a closed default for accounts. Deploy the whole folder (`sf project deploy start --ignore-conflicts`), not just the rule's file.
+- **Why:** the rule needs the group and the field to exist in the same deploy or before it, and the account default must be Private or Public Read Only for the rule to add anything. Deploy the whole folder (`sf project deploy start --ignore-conflicts`), not just the rule's file.
 - **Fix:** deploy the folder. Don't deploy `sharingRules` alone into an org that has no Service Hub field yet.
 
 ## I can't untick Grant Access Using Hierarchies

@@ -8,6 +8,8 @@
 // Deploy this folder first (the deal's record type is metadata), and run scripts/add-danny-diane.apex
 // and scripts/set-deal-types.apex before it. Run it from the ep-10a folder:
 //   sf apex run --file scripts/give-deals-their-owners.apex
+// WARNING for ep-12c: this copy never takes the pumps deal back from Diane. From episode 12 part 3 on,
+// Diane owns it, so this script leaves its owner alone and says so.
 // If there is no Danny or no Diane in your org (a Trailhead hands-on org has neither: see the
 // README), it changes nothing and says so.
 
@@ -31,7 +33,9 @@ if (pumps.isEmpty()) {
     throw new IllegalArgumentException('No deal called Brookfield Water - pumps. Run scripts/add-deals.apex first.');
 }
 List<Opportunity> toSave = new List<Opportunity>();
-if (pumps[0].OwnerId != danny[0].Id) {
+if (pumps[0].OwnerId == diane[0].Id) {
+    System.debug('Left alone: Brookfield Water - pumps is Diane Foster\'s (episode 12 part 3), so it was not given back to Danny.');
+} else if (pumps[0].OwnerId != danny[0].Id) {
     pumps[0].OwnerId = danny[0].Id;
     toSave.add(pumps[0]);
 }

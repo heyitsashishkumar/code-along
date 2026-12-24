@@ -35,7 +35,7 @@ ep-12c/
 - **The deal's team.** **Danny Reyes**: Team Role **Sales Rep**, Opportunity Access **Read/Write**. **Tom Ashworth**: Team Role **Pre-Sales Consultant** (the closest of the seven default team roles), Opportunity Access **Read Only**.
 - **Tom's manual share, made again.** The deal is **shared by hand with Tom Ashworth, Read Only** (row cause **Manual**). Danny shared it with Tom the Friday before (story only); by default **changing the owner deletes manual shares**, which is why the script runs after the owner change. A team member stays with the record.
 - **Tom on Brookfield's account team.** Team Role **Pre-Sales Consultant**, Account Access **Read/Write**, Case Access **Read Only**, Opportunity Access **Private**. Part 1's rule gave him Read; the team gives him more, and Salesforce "always applies the highest level of access from any source".
-- **What it leaves** (the CLI check, below): **Tom** reads and edits **Brookfield Water**, reads **the pumps deal**, still can't see **Midway** or **Lakeside**, and still owns the queue's case. **Danny** reads and edits the pumps deal (no delete) through its team and reads Brookfield again. **Diane** owns the deal. **Lena** still sees no Chicago account.
+- **What it leaves** (the CLI check, below): **Tom** reads and edits **Brookfield Water**, reads **the pumps deal**, still can't see **Midway** or **Lakeside**, and has full access to the queue's case as a member of the queue (the queue owns it, Tom doesn't). **Danny** reads and edits the pumps deal (no delete) through its team and reads Brookfield again. **Diane** owns the deal. **Lena** still sees no Chicago account.
 - **Not changed:** every org-wide default, every Grant Access Using Hierarchies box, **Manager Groups**, **Keep manual shares when transferring records** (unticked), the role **Head of Service, Manchester**, the group, the rule, the queue and its case, every profile, permission set and user, **System Administrator**, every login setting. Lakeside and Pennine's deals keep their owners.
 
 ## See the changes on GitHub
@@ -49,11 +49,11 @@ Finished the clicks of [`ep-12b`](../ep-12b/README.md#by-clicks-no-code-nothing-
 1. **Share the pumps deal with Tom, change its owner to Diane, then share it again.**
    - **App Launcher**, **Opportunities**, the list view picker, **All Opportunities**, **Brookfield Water - pumps**. (The Kestrel Service app has no Opportunities tab.)
    - **Show more actions**, **Sharing** (not **Sharing Hierarchy**, just below it). In the **Share** dialog: **User**, **Tom Ashworth**, **Opportunity Access: Read Only**, **Save**. The toast says `Record share data for Tom Ashworth was created.`
-   - **Change Owner**, **Diane Foster**, leave "Send notification email" unticked, **Submit**. Open **Sharing** again: Tom's share is **gone** (Danny's old one went with the old owner).
+   - **Show more actions**, **Change Owner**, **Diane Foster**, leave "Send notification email" unticked, **Submit**. Then **Show more actions**, **Sharing Hierarchy**: Tom is no longer on the list through a manual share (the share was made under the old owner and went with him; the Share dialog itself doesn't list who has a share).
    - **Sharing**, **User**, **Tom Ashworth**, **Read Only**, **Save**, again.
 2. **Switch on Team Selling, then put Danny and Tom on the deal's team.**
    - Setup, Quick Find `Opportunity Team`, **Opportunity Team Settings**, **Enable Team Selling**, **Save**. Under **Page Layout Selection**, tick **Opportunity Layout**, **Save**.
-   - **Brookfield Water - pumps**, **Opportunity Team** (the last related list; scroll to it), **Add Opportunity Team Members**. Row 1: **Danny Reyes**, Team Role **Sales Rep**, Opportunity Access **Read/Write**. Row 2: **Tom Ashworth**, Team Role **Pre-Sales Consultant**, **Read Only**. **Save**.
+   - **Brookfield Water - pumps**, **Opportunity Team** (the last related list; scroll to it), **Add Opportunity Team Members** (in the list's ▾ menu if you don't see it). Row 1: **Danny Reyes**, Team Role **Sales Rep**, Opportunity Access **Read/Write**. Row 2: **Tom Ashworth**, Team Role **Pre-Sales Consultant**, **Read Only**. **Save**.
 3. **Switch on account teams, then add Tom to Brookfield's team.**
    - Setup, Quick Find `Account Teams`, **Account Teams**, **Enable Account Teams**, tick **Account Teams Enabled**, **Save**. Tick **Account Layout** and **Dealer Account Layout**, **Save**.
    - **Brookfield Water**, **Account Team**, **Add Team Members**: **Tom Ashworth**, Team Role **Pre-Sales Consultant**, **Account Access: Read/Write**, **Case Access: Read Only**, **Opportunity Access: Private**, **Save**.
@@ -136,7 +136,7 @@ sf apex run --file scripts/add-tom-to-brookfield-team.apex
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
 - **Deploy** with `--ignore-conflicts`, because each folder is its own project. It switches Team Selling and Account Teams on (no recalculation to wait for) and brings the three layouts, which now show the team lists.
 - **The four scripts, in this order.** The owner moves first, then the team, then the share; each finds its people and its deal by name and skips what is already there.
-- **Done the cards by clicks already?** Then the deploy says `Succeeded`, and the scripts say `Already there, skipped`. Your own layouts may then list the teams twice; remove the extra on the layout.
+- **Done the cards by clicks already?** Then the deploy says `Succeeded`, and the scripts say `Already there, skipped`. The deploy overwrites those three layouts with this folder's versions, so a layout you changed by hand is replaced.
 - **Not on `ep-12b` yet** (your org is at the end of `ep-12a`)? Do `ep-12b`'s existing-org steps first.
 
 ### What a deploy can't do
