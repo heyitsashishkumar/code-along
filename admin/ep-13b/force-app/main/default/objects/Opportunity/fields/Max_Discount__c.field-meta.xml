@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Max_Discount__c</fullName>
+    <description>The biggest discount, in percent, that a deal may be sold at. Reps must never see it: its field-level security is off on Kestrel Sales Rep and Kestrel Inside Sales.</description>
+    <externalId>false</externalId>
+    <label>Max Discount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>
