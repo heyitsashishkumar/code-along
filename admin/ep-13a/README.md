@@ -1,75 +1,75 @@
-# ep-12c · Who keeps the deal?
+# ep-13a · Nobody outside HR
 
-The finished org for **The Accidental Admin, episode 12, part 3**. Start the episode from [`ep-12b`](../ep-12b/); this folder is what your org looks like at the end of part 3, **the end of episode 12**. The next episode starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+The finished org for **The Accidental Admin, episode 13, part 1**. Start the episode from [`ep-12c`](../ep-12c/); this folder is what your org looks like at the end of part 1. Part 2 (`ep-13b`) starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-> **Draft:** the episode's script is draft 1 and the owner hasn't approved it yet. This folder follows the draft; a label, a name or a step may change.
+> **Draft:** the episode's script is a draft for the owner's review, not approved. This folder follows the draft; a label, a name or a step may change.
 
-> **Edition note:** like `ep-12b`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, all 5 used (you, Tom, Lena, Danny and Diane). This episode adds **no user**.
+> **Edition note:** like `ep-12c`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, all 5 used (you, Tom, Lena, Danny and Diane). This episode adds **no user**.
 
-> **One way only:** this folder still turns on **multiple currencies** (from `ep-02a`) and still adds a **trusted IP range** to the org's Network Access (from `ep-08b`). Fine in a scratch org. Never deploy this folder to a work org.
+> **One way only:** this folder still turns on **multiple currencies** (from `ep-02a`), a **trusted IP range** (from `ep-08b`), and **Team Selling** and **Account Teams** (from `ep-12c`, for good). Fine in a scratch org. Never deploy this folder to a work org.
 
-> **Switched on for good:** this folder turns on **Team Selling** (opportunity teams) and **Account Teams**. Salesforce Help says switching either off later **deletes every team** of that kind. Don't switch them off. And **never run an older folder's `give-deals-their-owners.apex` after this one**: it gives the pumps deal back to Danny.
+> **Made-up numbers:** Kestrel is a made-up company and so are HR's salary bands. They are fake. Never type a real salary into a practice org.
 
 ## What's in this folder
 
-**A copy of [`ep-12b`](../ep-12b/) plus two switches, three page layouts, four scripts and this README and TROUBLESHOOTING.**
+**A copy of [`ep-12c`](../ep-12c/) plus one field on deals, one custom object with its tab, layout and one field, one permission set, seven profile files, a changed layout, three scripts and this README and TROUBLESHOOTING.**
 
 ```
-ep-12c/
-  force-app/main/default/settings/Opportunity.settings...   NEW: Team Selling on (opportunity teams)
-  force-app/main/default/settings/Account.settings...       NEW: Account Teams on
-  force-app/main/default/layouts/Opportunity-Opportunity Layout...   NEW: with the Opportunity Team list
-  force-app/main/default/layouts/Account-Account Layout, Account-Dealer Account Layout   CHANGED: with the Account Team list
-  scripts/give-pumps-deal-to-diane.apex       NEW: the pumps deal's new owner
-  scripts/add-pumps-deal-team.apex            NEW: Danny and Tom on the deal's team
-  scripts/share-pumps-deal-with-tom.apex      NEW: Tom's manual share, made again
-  scripts/add-tom-to-brookfield-team.apex     NEW: Tom on Brookfield's account team
-  scripts/give-deals-their-owners.apex        CHANGED: leaves the pumps deal with Diane
-  force-app/ (the rest), data/, config/, other scripts   as in ep-12b
-  README.md  TROUBLESHOOTING.md               NEW: what part 3 changed and its click cards
+ep-13a/
+  force-app/main/default/objects/Opportunity/fields/Max_Discount__c...   NEW: Max Discount (Percent) on deals
+  force-app/main/default/layouts/Opportunity-Opportunity Layout...       CHANGED: Max Discount on the page again
+  force-app/main/default/objects/Job_Grade__c/                           NEW: Job Grade (the object) and its Salary Band field
+  force-app/main/default/tabs/Job_Grade__c...                            NEW: the Job Grades tab
+  force-app/main/default/layouts/Job_Grade__c-Job Grade Layout...        NEW: the page, without Salary Band
+  force-app/main/default/permissionsets/Salary_Bands_Read...             NEW: Salary Band, read only, and no more
+  force-app/main/default/profiles/                                       CHANGED: Admin, Standard, Kestrel Sales Rep, Kestrel Inside Sales
+                                                                         NEW: Contract Manager, Marketing User, Solution Manager (field permissions only)
+  scripts/set-max-discount.apex     NEW: the pumps deal's Max Discount, 30 percent
+  scripts/add-job-grades.apex       NEW: HR's four job grades and their made-up bands
+  scripts/check-field-access.apex   NEW: who can read and edit the two fields (it only reads)
+  force-app/ (the rest), data/, config/, other scripts   as in ep-12c
+  README.md  TROUBLESHOOTING.md     NEW: what part 1 changed and its click cards
 ```
 
-## What changed in EP 12c
+## What changed in EP 13a
 
-- **Team Selling and Account Teams are on, for good** (a deploy switches them on). The team lists are on three page layouts: **Opportunity Layout** (the **Opportunity Team** list), **Account Layout** and **Dealer Account Layout** (the **Account Team** list). In the video each is a click: **Enable Team Selling**, **Enable Account Teams**, and the **Page Layout Selection** boxes.
-- **The pumps deal is Diane's.** **Brookfield Water - pumps** moves from **Danny Reyes** to **Diane Foster** (Short 14's story: "I took the deal from Danny. It's big now."). It is her deal from now on.
-- **The deal's team.** **Danny Reyes**: Team Role **Sales Rep**, Opportunity Access **Read/Write**. **Tom Ashworth**: Team Role **Pre-Sales Consultant** (the closest of the seven default team roles), Opportunity Access **Read Only**.
-- **Tom's manual share, made again.** The deal is **shared by hand with Tom Ashworth, Read Only** (row cause **Manual**). Danny shared it with Tom the Friday before (story only); by default **changing the owner deletes manual shares**, which is why the script runs after the owner change. A team can stay when the owner changes (pick **Keep Opportunity Team**).
-- **Tom on Brookfield's account team.** Team Role **Pre-Sales Consultant**, Account Access **Read/Write**, Case Access **Read Only**, Opportunity Access **Private**. Part 1's rule gave him Read; the team gives him more, and Salesforce "always applies the highest level of access from any source".
-- **What it leaves** (the CLI check, below): **Tom** reads and edits **Brookfield Water**, reads **the pumps deal**, still can't see **Midway** or **Lakeside**, and has full access to the queue's case as a member of the queue (the queue owns it, Tom doesn't). **Danny** reads and edits the pumps deal (no delete) through its team and reads Brookfield again. **Diane** owns the deal. **Lena** still sees no Chicago account.
-- **Not changed:** every org-wide default, every Grant Access Using Hierarchies box, **Manager Groups**, **Keep manual shares when transferring records** (unticked), the role **Head of Service, Manchester**, the group, the rule, the queue and its case, every profile, permission set and user, **System Administrator**, every login setting. Lakeside and Pennine's deals keep their owners.
+- **Max Discount** is a new **Percent** field on **Opportunity** (a deal): the most a deal may be discounted. Its **field-level security**: **Visible** (read and edit) on **System Administrator**, **Standard User**, **Contract Manager**, **Marketing User** and **Solution Manager**, and **hidden** on **Kestrel Sales Rep** and **Kestrel Inside Sales**. No permission set gives it. The field is on **Opportunity Layout**. **The pumps deal** (Diane's) reads **30%**.
+- **Job Grade** is a new custom object (**Job Grade**, **Job Grades**, record name **Job Grade Name**) with a **Job Grades** tab and **Job Grade Layout**. Its **sharing model** is **Public Read/Write** for people inside the company and **Private** for outside users, which is what the clicks give. Its object permissions go to **System Administrator** only; **Standard User** and both Kestrel profiles get **none**.
+- **Salary Band** is a **Text (40)** field on Job Grade. **Visible only on System Administrator**: every other profile in this folder is unticked. It is on **no page layout**. Hiding a field from a page and hiding it from people are different things, and the episode shows both.
+- **Four job grades** with **made-up** bands: **Field Engineer, Manchester** (GBP 36,000-44,000), **Field Service Lead, Manchester** (GBP 46,000-55,000), **Account Executive, Chicago** (USD 58,000-72,000) and **Senior Account Executive, Chicago** (USD 92,000-118,000).
+- **Salary Bands Read** is a new **permission set** with **Salary Band: Read Access, no Edit Access**, and **no object permission** on Job Grades. **It is assigned to nobody.** (A field permission opens nothing without its object; part 2 uses that.)
+- **Not changed:** every org-wide default, role, group, queue, team, share and sharing rule, every user (Lena is still active; Anita has no login yet), Installed Value and every other field permission, **System Administrator** (except for the two new fields and the new object, which it needs).
 
 ## See the changes on GitHub
 
-This folder was added in two commits: a plain copy of `ep-12b` (`copy ep-12b to ep-12c`), then everything above. Open the pull request or the second commit on GitHub to see only what part 3 added. On your own computer: `git diff --no-index admin/ep-12b admin/ep-12c`.
+This folder was added in two commits: a plain copy of `ep-12c` (`copy ep-12c to ep-13a`), then everything above. Open the pull request or the second commit on GitHub to see only what part 1 added. On your own computer: `git diff --no-index admin/ep-12c admin/ep-13a`.
 
 ## By clicks (no code, nothing to deploy)
 
-Finished the clicks of [`ep-12b`](../ep-12b/README.md#by-clicks-no-code-nothing-to-deploy)? Then do episode 12c's three cards, in order. Open Setup from the gear at the top right. **Never open your own user's page, never change System Administrator, and never click a Login link.** In the video Owen shares the deal with Tom first (Danny's Friday share), then moves it to Diane and shares it again; **do all three**, in this order, so you see the share go.
+Finished the clicks of [`ep-12c`](../ep-12c/README.md#by-clicks-no-code-nothing-to-deploy)? Then do these two cards. Open Setup from the gear at the top right. **Never open your own user's page, never untick anything on System Administrator, and never click a Login link.** The video's two Try it now cards are the same steps.
 
-1. **Share the pumps deal with Tom, change its owner to Diane, then share it again.**
-   - **App Launcher**, **Opportunities**, the list view picker, **All Opportunities**, **Brookfield Water - pumps**. (The Kestrel Service app has no Opportunities tab.)
-   - **Show more actions**, **Sharing** (not **Sharing Hierarchy**, just below it). In the **Share** dialog: **User**, **Tom Ashworth**, **Opportunity Access: Read Only**, **Save**. The toast says `Record share data for Tom Ashworth was created.`
-   - **Show more actions**, **Change Owner**, **Diane Foster**, leave "Send notification email" unticked, **Submit**. Then **Show more actions**, **Sharing Hierarchy**: Tom is no longer on the list through a manual share (change the owner, and by default, the manual shares go; the Share dialog itself doesn't list who has a share).
-   - **Show more actions**, **Sharing**, **User**, **Tom Ashworth**, **Read Only**, **Save**, again.
-2. **Switch on Team Selling, then put Danny and Tom on the deal's team.**
-   - Setup, Quick Find `Opportunity Team`, **Opportunity Team Settings**, **Enable Team Selling**, **Save**. Under **Page Layout Selection**, tick **Opportunity Layout**, **Save**.
-   - **Brookfield Water - pumps**, **Opportunity Team** (the last related list; scroll to it), **Add Opportunity Team Members** (in the list's ▾ menu if you don't see it). Row 1: **Danny Reyes**, Team Role **Sales Rep**, Opportunity Access **Read/Write**. Row 2: **Tom Ashworth**, Team Role **Pre-Sales Consultant**, **Read Only**. **Save**.
-3. **Switch on account teams, then add Tom to Brookfield's team.**
-   - Setup, Quick Find `Account Teams`, **Account Teams**, **Enable Account Teams**, tick **Account Teams Enabled**, **Save**. Tick **Account Layout** and **Dealer Account Layout**, **Save**.
-   - **Brookfield Water**, **Account Team**, **Add Team Members**: **Tom Ashworth**, Team Role **Pre-Sales Consultant**, **Account Access: Read/Write**, **Case Access: Read Only**, **Opportunity Access: Private**, **Save**.
-   - Optional: **Show more actions**, **Sharing Hierarchy**, **View** beside Tom: the rule's row and the account team's row.
+1. **Max Discount: take it off the page first (it hides nothing), then hide it with field-level security.**
+   - Setup, **Object Manager**, **Opportunity**, **Fields & Relationships**, **New**, **Percent**, **Next**. **Field Label:** `Max Discount`. **Next**. Leave the length (18) and the decimal places (0). **Next** (step 3, field-level security): leave it at its defaults, **Visible** ticked on almost every profile. **Next**. Leave **Opportunity Layout** ticked. **Save**.
+   - Open the pumps deal (**App Launcher**, **Opportunities**, the list view picker, **All Opportunities**, **Brookfield Water - pumps**, **Edit**), type `30` in **Max Discount**, **Save**. The new field can take a few minutes (the video measured about 7) to show on a page; reload.
+   - **Object Manager**, **Opportunity**, **Page Layouts**, **Opportunity Layout**: drag **Max Discount** off the page onto the palette, **Save**. Then **Fields & Relationships**, **Max Discount**, **Set Field-Level Security**: it is still **Visible** for **Kestrel Sales Rep** and **Kestrel Inside Sales**. **Cancel**. The page layout changed nothing about who can see the field.
+   - Same page (**Set Field-Level Security**): untick **Visible** for **Kestrel Sales Rep** and **Kestrel Inside Sales**, **Save**. Now it is hidden for them everywhere, not just on a page.
+   - **Opportunity Layout**: drag **Max Discount** back into **Opportunity Information**, **Save** (the video puts it back for Diane).
+2. **Job Grades and Salary Band: off on the profiles, on in a permission set.**
+   - **Object Manager**, **Create**, **Custom Object**. **Label** `Job Grade`, **Plural Label** `Job Grades`, **Record Name** `Job Grade Name` (Text). Tick **Launch New Custom Tab Wizard after saving this custom object** (it starts unticked). **Save**. Pick any **Tab Style** (it opens in a small window), **Next**, **Next**, **Save**.
+   - **Fields & Relationships**, **New**, **Text**, **Next**. **Field Label:** `Salary Band`, **Length:** `40`. **Next**. At step 3 every profile starts **Visible**: click the box in the header row to untick them all, then tick **System Administrator** again (**never leave it unticked**). **Next**. Untick **Job Grade Layout** (step 4), **Save**.
+   - **App Launcher**, **Job Grades**, **New**: one grade is enough, for example **Field Engineer, Manchester**. **Save**. **Salary Band stays empty**, because a field on no page layout can't be typed into here. (The scripts fill all four bands, below.)
+   - **Setup**, **Permission Sets**, **New**: **Label** `Salary Bands Read` (leave **License** on `--None--`), **Save**. **Object Settings**, **Job Grades**, **Edit**. Under **Field Permissions** tick **Read Access** for **Salary Band** (**not** Edit Access), **Save**. **Don't tick anything under Object Permissions.** **Manage Assignments** says `No assignments defined.` and stays that way.
 
-*The click paths in this README follow the script's draft 1 and a click walk by the script's authors (by command, not by browser). The folder's own tests were CLI only (see Tested).*
+*The click paths in this README follow the script's draft and a click walk by the script's authors in a one-day org (the walk and the field-level security results are described in Tested). Nothing was clicked in a Trailhead Playground.*
 
 ### A Trailhead hands-on org does differently
 
 **Not walked in a Trailhead Playground.** What the channel's Playground showed when it was only looked at (not clicked in), and what follows from it:
 
-- **If your accounts aren't Private yet** (part 1's card 1 makes them Private): Account and Opportunity are Public Read/Write in a hands-on org, so a manual share or a team **adds nothing you can see** there (the **Sharing** item still shows). Help: a share or a team member never gives less than the default.
-- **Teams are off there** (the same two switches, in cards 2 and 3, should work; not walked), and there is **no public group or queue**.
-- **Two Salesforce licenses, one used**, so you have at most the one extra user episode 11's card offered, and **no Danny, Diane or Tom**. Each card runs on that extra user if you made one: share any deal you own with them and read the toast; put them on any deal's team or any account's team. If you made none, watch.
-- **Your account layouts may differ** from Account Layout and Dealer Account Layout, so the **Page Layout Selection** list may show other names.
+- **No Kestrel profiles, users or deals.** A hands-on org has **Custom: Sales Profile**, **Custom: Marketing Profile**, **Custom: Support Profile**, **Read Only** and **Standard User**. In card 1, untick **Visible** for **Custom: Sales Profile** (and use any deal you have, or make one) instead of the two Kestrel profiles. A standard profile's field permissions can be edited there too (Salesforce Help, "Standard Profiles").
+- **You may have more than one Opportunity layout.** Take the layout your own profile uses (the **Page Layouts** list shows them).
+- **Card 2 works on its own**: it needs nothing from card 1. You only have your own user and the standard profiles, so **Salary Bands Read** is simply your first permission set; leave it assigned to nobody.
+- **Your Salary Band column stays empty**, as above.
 
 ## Deploy it
 
@@ -77,13 +77,14 @@ Do the one-time setup from the setup video first (Dev Hub, the CLI, `sf org logi
 
 **Two paths. Pick one.**
 
-- **A new org:** create it from this folder and run the steps below (they are `ep-12b`'s, plus four lines at the end).
-- **The org you already have** (your `kestrel` org at the end of `ep-12b`): see "The org you already have", further down.
+- **A new org:** create it from this folder and run the steps below (they are `ep-12c`'s, plus two lines at the end).
+- **The org you already have** (your `kestrel` org at the end of `ep-12c`): see "The org you already have", further down.
 
 For a **new org**, from this folder:
 
 ```bash
-cd code-along/admin/ep-12c
+
+cd code-along/admin/ep-13a
 sf org create scratch --definition-file config/project-scratch-def.json --alias kestrel --set-default --duration-days 30
 sf project deploy start --source-dir force-app/main/default/settings
 sf project deploy start
@@ -113,10 +114,12 @@ sf apex run --file scripts/give-pumps-deal-to-diane.apex
 sf apex run --file scripts/add-pumps-deal-team.apex
 sf apex run --file scripts/share-pumps-deal-with-tom.apex
 sf apex run --file scripts/add-tom-to-brookfield-team.apex
+sf apex run --file scripts/set-max-discount.apex
+sf apex run --file scripts/add-job-grades.apex
 sf org open
 ```
 
-(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-12c`.) Every line down to `untick-queue-hierarchy` is `ep-12b`'s list ([its README](../ep-12b/README.md#deploy-it)), and the deploy now also switches the two team features on and brings the three layouts. **The last four are new, and their order matters:** the deal changes owner **before** it is shared and before the team is added (an owner change deletes a manual share). Each script says `Already there, skipped` if you run it again. **`give-deals-their-owners.apex` runs once, in the middle of the list; never run it again afterwards.**
+(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-13a`.) Every line down to `add-pumps-deal-team`, `share-pumps-deal-with-tom` and `add-tom-to-brookfield-team` is `ep-12c`'s list ([its README](../ep-12c/README.md#deploy-it)); the deploy now also brings the field, the object, the tab, the layouts, the permission set and the profiles' field permissions. **The last two are new:** the field must exist before a deal can say `30`, and the object before a grade can be added. Each script says `Already there, skipped` if you run it again.
 
 If `give-danny-contract-reps` says `Outdated`, wait a few seconds and run it again.
 
@@ -124,39 +127,39 @@ Already have a `kestrel` org? A new one with the same alias takes over the name.
 
 ### The org you already have
 
-Your `kestrel` org is at the end of episode 12, part 2 (`ep-12b`). From **this** folder:
+Your `kestrel` org is at the end of episode 12, part 3 (`ep-12c`). From **this** folder:
 
 ```bash
-cd code-along/admin/ep-12c
+cd code-along/admin/ep-13a
 sf config set target-org kestrel
-sf project deploy start --ignore-conflicts --source-dir force-app/main/default/settings
 sf project deploy start --ignore-conflicts
-sf apex run --file scripts/give-pumps-deal-to-diane.apex
-sf apex run --file scripts/add-pumps-deal-team.apex
-sf apex run --file scripts/share-pumps-deal-with-tom.apex
-sf apex run --file scripts/add-tom-to-brookfield-team.apex
+sf apex run --file scripts/set-max-discount.apex
+sf apex run --file scripts/add-job-grades.apex
 ```
 
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
-- **Two deploys, in this order, with `--ignore-conflicts`** (each folder is its own project). The first switches Team Selling and Account Teams on (no recalculation to wait for). The second brings the three layouts, which then show the team lists. **Don't do it in one deploy:** with Team Selling still off, Salesforce saves **Opportunity Layout** without its **Opportunity Team** list and says nothing, and deploying again says `Nothing to deploy`. If that happened to you, see TROUBLESHOOTING.
-- **The four scripts, in this order.** The owner moves first, then the team, then the share; each finds its people and its deal by name and skips what is already there.
-- **Done the cards by clicks already?** Then the deploy says `Succeeded`, and the scripts say `Already there, skipped`. The deploy overwrites those three layouts with this folder's versions, so a layout you changed by hand is replaced.
-- **Not on `ep-12b` yet** (your org is at the end of `ep-12a`)? Do `ep-12b`'s existing-org steps first.
+- **One deploy, with `--ignore-conflicts`** (each folder is its own project). It adds the field, the object, the tab, the layouts, the permission set and the field permissions on seven profiles. **A field made by metadata with no field permission is hidden from everyone, you too**, so this folder ships the field permissions with the fields. If you deployed your own copy of the fields without them, see TROUBLESHOOTING.
+- **The two scripts, in this order.** The deal first (it finds it by name), then the four job grades (each by name; a grade that exists keeps its band, and an empty band is filled).
+- **Done the cards by clicks already?** Then the deploy says `Succeeded` and **overwrites** what the clicks made: the Opportunity Layout, Job Grade Layout, the profiles' field permissions on the seven profiles, and the permission set. The two scripts say `Already there, skipped` for a deal at 30 and for a grade that already has its band. **If you made Salary Band or Max Discount with a different name or API name, you now have two fields:** delete yours first.
+- **Not on `ep-12c` yet** (your org is at the end of `ep-12b`)? Do `ep-12c`'s existing-org steps first.
 
 ### What a deploy can't do
 
-- **Danny's Friday share and Diane taking the deal.** Story: the video's Monday morning. The folder starts at its end: the deal is Diane's, and Tom's share is made again.
-- **Team members and the manual share.** They are records, so scripts add them; in the video each is a dialog.
-- **Watching the deal vanish from Tom's list.** That needs Tom to look, and nobody logs in as anyone; read his access with `scripts/check-access.apex` instead.
-- **The "Keep manual shares when transferring records" box.** It is Setup only (Sharing Settings, Edit), and stays unticked, which is why the owner change deleted the share.
-- **A hands-on org's licenses and sample roles.** A deploy can't give a Trailhead org more Salesforce licenses, and this folder can't be deployed there.
+- **The wizard's choices on screen.** In the video Owen picks step three's boxes, the layout and the tab style by clicks. A deploy sets the same results from files, so the files hold what the clicks end with: no step to repeat.
+- **Records.** The pumps deal's **30%** and the four job grades are records, so two scripts make them. A deploy doesn't touch records.
+- **Waiting for a page.** A new field can take a few minutes to show on a record page for the admin (Help says up to about 15 minutes; the video measured about 7). A deploy can't speed it up; reload.
+- **Typing a band by clicks.** Salary Band is on no layout, so its list cell is locked. The script loads the bands.
+- **Watching another user.** Whether Danny sees Max Discount is read by `scripts/check-field-access.apex` (Salesforce's own field check), never by logging in as him.
+- **A hands-on org's profiles.** This folder can't be deployed there; use the clicks above.
 
 ## What you should see
 
-- **Setup, Opportunity Team Settings:** **Enable Team Selling** ticked. **Account Teams:** **Account Teams Enabled** ticked.
-- **Brookfield Water - pumps:** **Opportunity Owner: Diane Foster**. **Opportunity Team** list: **Danny Reyes** (Sales Rep, Read/Write) and **Tom Ashworth** (Pre-Sales Consultant, Read Only). **Show more actions**, **Sharing Hierarchy**, **View** beside Tom: a team row and a manual share (`OpportunityShare` row cause **Manual**, Read). The **Sharing** dialog itself doesn't list who has a share.
-- **Brookfield Water, Account Team:** **Tom Ashworth**, Pre-Sales Consultant, Account Read/Write, Case Read Only, Opportunity Private.
-- **Everything else as `ep-12b`:** accounts Private, the group, the field and the one rule (**Manchester-supported accounts**), Midway Cold Storage, the queue **Manchester Cases** and its case, Tom's role at Opportunity Access view, Salesforce 5 · 5 · 0.
-- **Who can read what** (`sf apex run --file scripts/check-access.apex`): **Tom** **EDIT** on Brookfield, none on Midway, **READ** on the pumps deal, none on Lakeside, **READ** on Pennine's deal, **EDIT** (All) on the queue's case; **Danny** **READ** on Brookfield, **EDIT** (Edit, not All: no delete) on the pumps deal, none on Lakeside and the case; **Diane** **READ** on Brookfield, **EDIT** (All) on the pumps deal and Lakeside; **Lena** none on everything. In the share rows (`OpportunityShare` on the pumps deal): Diane **Owner**, Tom **Team** and **Manual** (both Read), Danny **Team** (Edit).
+- **Setup, Object Manager, Opportunity, Fields & Relationships:** **Max Discount** (Percent). **Set Field-Level Security** on it: **Visible** on **System Administrator**, **Standard User**, **Contract Manager**, **Marketing User**, **Solution Manager**; **not** Visible on **Kestrel Sales Rep** and **Kestrel Inside Sales**. **Brookfield Water - pumps:** **Max Discount 30%**, on the page.
+- **Setup, Object Manager, Job Grade, Fields & Relationships:** **Salary Band** (Text, 40). **Set Field-Level Security**: **Visible** on **System Administrator** only. **Job Grade Layout:** **Job Grade Name** and **Owner**, no Salary Band.
+- **Setup, Sharing Settings, Organization-Wide Defaults:** **Job Grade**: **Public Read/Write** (internal), **Private** (external).
+- **App Launcher, Job Grades:** four grades with their made-up bands in **Salary Band** (add it to the list view from the list's gear, **Select Fields to Display**).
+- **Setup, Permission Sets, Salary Bands Read:** **Object Settings**, **Job Grades**: **Field Permissions**, **Salary Band**, **Read Access** only. **Manage Assignments:** `No assignments defined.`
+- **Who can read the fields** (`sf apex run --file scripts/check-field-access.apex`): **you** READ+EDIT on both fields; **Danny** hidden on Max Discount; **Diane**, **Tom** and **Lena** READ+EDIT on Max Discount (the check is about the field, not about which deals they can open). Salary Band reads **hidden** for everyone but you, for two reasons at once: no field permission and no object permission on Job Grades.
+- **Everything else as `ep-12c`.** Salesforce 5 · 5 · 0.
 
-> **Tested:** 24 Dec 2026, Salesforce CLI 2.138.6, one-day Enterprise scratch orgs on a Dev Hub, CLI only (nobody logged in as anyone; nothing was opened in a browser). **A new org** followed the new-org path to the end. **An org built new from `ep-12a`, taken through `ep-12b`'s existing-org path** took this folder's existing-org path (round 1 used one deploy; round 2 found that one deploy with Team Selling still off saves Opportunity Layout without its Opportunity Team list, so the path now deploys the settings first, then the folder, then the four scripts). A second run of each script said `Already there, skipped`. The two orgs were compared by `scripts/check-access.apex` and read back by SOQL. Before the scripts, in the `ep-12b` org, Tom had none on the pumps deal and Danny owned it; after them: access (UserRecordAccess) **Tom** EDIT on Brookfield, none on Midway and Lakeside, READ on the pumps deal; **Danny** READ on Brookfield, EDIT (Edit) on the pumps deal; **Diane** EDIT (All) on the pumps deal and Lakeside; **Lena** none on everything; Salesforce 5 · 5. The share rows (AccountShare and OpportunityShare) were as listed above. In a one-day test org the owner change was seen to delete Tom's manual share (the video's Short 14), and the share made again was Read, row cause Manual. **Not tested:** the Setup clicks (Opportunity Team Settings, Account Teams, the Page Layout Selection boxes, the Sharing and Change Owner dialogs, the team dialogs, the Sharing Hierarchy) by browser, a login as anyone (so Tom's own list was never opened), and a Trailhead hands-on org (a Playground).
+> **Tested:** 24 Dec 2026, Salesforce CLI 2.138.6, one-day Enterprise scratch orgs on a Dev Hub, CLI only (nobody logged in as anyone; nothing was opened in a browser). **A new org** followed the new-org path to the end. **An org built new from `ep-12c`** took this folder's existing-org path (one deploy, then the two scripts); a second deploy said `No changes to deploy`, and a second run of each script said `Already there, skipped`. The two orgs were read back by SOQL and gave **identical answers**: `FieldPermissions` on Max Discount (System Administrator, Standard User, Solution Manager, Marketing User and Contract Manager read and edit; no row for Kestrel Sales Rep or Kestrel Inside Sales), on Salary Band (System Administrator read and edit, and the permission set Salary Bands Read, read only); `ObjectPermissions` on Job Grade (System Administrator full access, plus the two profiles Salesforce gives a new object to, Service Cloud and Analytics Cloud Integration User; none for Standard User, Kestrel Sales Rep, Kestrel Inside Sales or any permission set); `PermissionSetAssignment` for Salary Bands Read (none); the four job grades with their bands; the pumps deal (Diane's) at 30; Lena, Danny, Diane, Tom and you active, Salesforce licenses 5 · 5; and the Job Grade object's sharing model by a metadata retrieve (`sharingModel` ReadWrite, `externalSharingModel` Private: Public Read/Write and Private). `scripts/check-field-access.apex` (Salesforce's own field check, UserFieldAccess) read: you READ+EDIT on both fields; Danny hidden on both; Diane, Tom and Lena READ+EDIT on Max Discount and hidden on Salary Band. `scripts/check-access.apex` (episode 12's record check) gave the same lines in both orgs. **Not tested:** the Setup clicks by browser, a login as anyone (so Danny's own report was never opened), how long a new field takes to show on a page, the profiles a new field's wizard ticks (the folder ticks the five profiles above on purpose; the wizard ticks 13 of the 15 standard profiles on Opportunity), a deploy over clicks you had already done, and a Trailhead hands-on org (a Playground).

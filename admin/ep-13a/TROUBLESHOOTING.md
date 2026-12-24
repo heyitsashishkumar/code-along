@@ -1,6 +1,67 @@
-# Troubleshooting · ep-12c · Who keeps the deal?
+# Troubleshooting · ep-13a · Nobody outside HR
 
-Episode 12, part 3's traps come first (manual shares and the owner change, opportunity teams, account teams and the highest level of access), then episode 12, part 2's (implicit sharing, the account owner's role settings, queues and the case they own), then episode 12, part 1's traps (the Private default and its recalculation, the role, the group and its member, the two kinds of sharing rule, and the Service Hub field), then episode 11, part 2's (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 13, part 1's traps come first (a field made by metadata, field-level security against page layouts, the page that takes a while to show a new field, a field with no object, and the scripts), then episode 12, part 3's traps (manual shares and the owner change, opportunity teams, account teams and the highest level of access), then episode 12, part 2's (implicit sharing, the account owner's role settings, queues and the case they own), then episode 12, part 1's traps (the Private default and its recalculation, the role, the group and its member, the two kinds of sharing rule, and the Service Hub field), then episode 11, part 2's (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## Max Discount or Salary Band is missing, even for me
+
+- **Why:** a field made by **metadata** (a deploy) with **no field permissions** is hidden from **everyone**, the admin too. A new field made by the wizard starts **Visible** on almost every profile (step three); a deployed one starts on none. This folder ships the field permissions with the fields (Admin, Standard, Contract Manager, Marketing User, Solution Manager; and **Kestrel Sales Rep** and **Kestrel Inside Sales** hidden on purpose). If you deployed your own copy of the fields, or only part of this folder, yours has none.
+- **Fix:** deploy this folder again (`sf project deploy start --ignore-conflicts`), or open the field (Setup, Object Manager, the object, Fields & Relationships, the field), **Set Field-Level Security**, tick **Visible** for **System Administrator**, **Save**. **Never untick System Administrator.** Check it with `sf apex run --file scripts/check-field-access.apex`: you should read **READ+EDIT** on both.
+
+## The new Max Discount field isn't on the deal's page
+
+- **Why:** a new field can take a few minutes to show on a record page, even for the admin (Salesforce Help says up to about 15 minutes; the video measured about 7), or the field is not on the layout the deal uses. Opportunity Layout is the one this folder changes; a deal with a different record-type layout needs it on that one too.
+- **Fix:** wait and reload. Then check **Object Manager**, **Opportunity**, **Page Layouts**: is **Max Discount** on the layout your record type uses?
+
+## I took Max Discount off the page layout, and Danny can still read it
+
+- **Why:** a page layout only arranges the record page. Reports, list views, search and the API still show the field. The script's click walk measured it: after Max Discount was taken off Opportunity Layout, Danny's field access still read accessible and editable. That is the lesson.
+- **Fix:** hide it with field-level security: **Max Discount**, **Set Field-Level Security**, untick **Visible** for the profiles. (This folder already did that for **Kestrel Sales Rep** and **Kestrel Inside Sales**.) Put the field back on the layout afterwards if the people who may see it need it on the page.
+
+## The reps still see Max Discount
+
+- **Why:** **Visible** is still ticked on their profile, or **a permission set still gives it back**: field permissions add up, and a profile's "off" doesn't beat a permission set's "on". In this folder no permission set gives Max Discount to anyone.
+- **Fix:** on the field's **Set Field-Level Security** page untick **Visible** for the profile. Then look at who else grants it: a user's **View Summary**, **Field Permissions**, **Access Granted By**. The field's **Field Accessibility** page shows **profiles only**, never permission sets.
+
+## Field Accessibility says Hidden, but the user has the field
+
+- **Why:** **Field Accessibility** shows what the **profiles** give, never what a **permission set** adds. A person who reads Salary Band only through Salary Bands Read still shows a hidden profile there.
+- **Fix:** nothing to fix. Read the person's own answer in **View Summary**, **Field Permissions**, or with `scripts/check-field-access.apex`.
+
+## I can't type a salary band in the list (the cell shows a lock)
+
+- **Why:** **Salary Band** is on **no page layout** on purpose. A field on no page can't be typed into from a list. By clicks, your **Salary Band** column stays empty for now.
+- **Fix:** `scripts/add-job-grades.apex` loads the four made-up bands (and fills an empty band on a grade that exists). Or put Salary Band on **Job Grade Layout** (part 2 does this on purpose) and type it on a grade's page.
+
+## Danny, Diane, Tom and Lena all read "hidden" on Salary Band
+
+- **Why:** two locks at once. None of them has a field permission for Salary Band (only System Administrator has it), **and** none of them has any permission on the **Job Grade** object. Salesforce's field check says **hidden** whenever the object itself is shut. That is why this part never uses it to prove field-level security for them: Salary Band's own **Set Field-Level Security** page does (only System Administrator is Visible).
+- **Fix:** nothing to fix. The object lock is part 2's first lock.
+
+## Salary Bands Read doesn't give anyone anything
+
+- **Why:** it is a **field permission with no object permission**. A field permission opens nothing without its object. It is also **assigned to nobody** in this folder.
+- **Fix:** nothing to fix in part 1. Part 2 gives the set **Read** on Job Grades and assigns it to Anita.
+
+## The deploy says it can't find a profile, or "Job_Grade__c" doesn't exist
+
+- **Why:** this folder deploys to a **scratch org**. The profile files (Admin, Standard, Contract Manager, Marketing User, Solution Manager) exist in an Enterprise scratch org, but not in every org (a hands-on org names its profiles differently), and the object has to come in the same deploy as its tab and layout.
+- **Fix:** use the clicks above in a hands-on org. In a scratch org run the whole deploy again, not a part of it.
+
+## `set-max-discount.apex` says "No deal called Brookfield Water - pumps"
+
+- **Why:** the earlier folders' scripts haven't run in this org, so the deal doesn't exist.
+- **Fix:** do the new-org path from the top, or `sf apex run --file scripts/add-deals.apex` and the scripts after it, in the README's order.
+
+## `check-field-access.apex` says "no answer"
+
+- **Why:** the field doesn't exist in this org yet, or you ran the script before the deploy.
+- **Fix:** deploy this folder first.
+
+## I deployed this folder over the clicks I'd done, and now I have two Max Discount fields
+
+- **Why:** a field made by clicks gets the API name from your label (`Max_Discount__c` if you typed `Max Discount`). A different label gives a different name, and the deploy adds this folder's field next to yours.
+- **Fix:** delete your own field (Object Manager, the object, Fields & Relationships, the field, **Delete**), or keep it and ignore this folder's.
+
 
 ## Tom lost the deal when I changed its owner
 
