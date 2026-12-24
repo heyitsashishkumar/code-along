@@ -10,7 +10,7 @@ Episode 11, part 1's traps come first (roles, the Manager field and the Role and
 ## Diane still can't see Danny's deal
 
 - **Why:** both people need a role. A user with no role isn't on the stairs: nobody above them, and nobody they sit above. Diane's role must also be **above** Danny's, on the same branch. It shows within seconds of the second save, with no banner.
-- **Fix:** Setup, **Roles**, **Set Up Roles**: Diane under **Chief Revenue Officer**, Danny under **Sales Rep, Chicago**, and Sales Rep, Chicago under Sales Manager, Chicago under Chief Revenue Officer. Check by the query in the README (`UserRecordAccess`), never by logging in as her.
+- **Fix:** Setup, **Users**: the **Role** column should say **Chief Revenue Officer** for Diane and **Sales Rep, Chicago** for Danny (or open each role's own page, which lists its users; the role tree under **Set Up Roles** doesn't list users). Then check the stairs in **Set Up Roles**: Sales Rep, Chicago under Sales Manager, Chicago under Chief Revenue Officer. Check by the query in the README (`UserRecordAccess`), never by logging in as her.
 
 ## The role form shows Opportunity Access and Case Access
 
