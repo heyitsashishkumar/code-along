@@ -4,7 +4,7 @@ Episode 12, part 1's traps come first (the Private default and its recalculation
 
 ## I made accounts Private and nothing changed yet
 
-- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** (51 to 76 seconds in three orgs) from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
+- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
 - **Fix:** wait. Setup, Quick Find `View Setup Audit Trail` shows the start and the end, and `scripts/check-access.apex` shows the result once it ends. Don't save the page a second time.
 
 ## Sharing rules can take a while
@@ -956,7 +956,7 @@ Spring Bank Holiday is there, but its **Business Hours** list is empty.
 Nothing arrived, and nothing will.
 
 - **Why:** their emails are made up. `example.com` is reserved for examples, so no mail reaches a real person. The users script also sends no welcome email.
-- **Fix:** none needed. You test as Tom with the **Login** link in the Users list, which needs no password.
+- **Fix:** none needed. Nobody logs in as Tom in this episode. To see what he can open, use the record's **Sharing Hierarchy** (View) or its **Sharing** button, or run `scripts/check-access.apex`.
 
 ## "No matching record found" when setting the time zone
 
