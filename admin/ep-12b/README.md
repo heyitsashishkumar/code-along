@@ -25,7 +25,7 @@ ep-12b/
 ## What changed in EP 12b
 
 - **Tom's role: Opportunity Access goes from edit to view.** **Head of Service, Manchester** now says "Users in this role can **view** all opportunities associated with accounts that they own" (a deploy brings it). **Case Access** stays **cannot access**. The effect: Tom owns the account **Pennine Pumps**, so he reads its deal, **Pennine Pumps - Manchester**, whoever owns the deal. In part 1 he could also edit it (the form's default is edit); from here he can only read it.
-- **A queue.** **Manchester Cases**: it can own **cases** (Supported Objects: Case), its one member is the public group **Manchester Service** (the same badge list part 1's rule uses), **Queue Email** empty, **Send Email to Members** unticked, **Grant Access Using Hierarchies** unticked (a deploy brings the queue; a script unticks the box if the deploy left it ticked, as it did in one of the two test orgs).
+- **A queue.** **Manchester Cases**: it can own **cases** (Supported Objects: Case), its one member is the public group **Manchester Service** (the same badge list part 1's rule uses), **Queue Email** empty, **Send Email to Members** unticked, **Grant Access Using Hierarchies** unticked (the deploy brings the queue and leaves the box unticked; a script unticks it only if it came out ticked anyway).
 - **A case.** One case on **Brookfield Water**: **PX-60 bearing noise**, Status **New**, Case Origin **Phone**, owned by the queue **Manchester Cases** (a script; a case is a record).
 - **What it leaves** (the CLI check, below): **Tom** has full access to the queue's case (he is in the group that is the queue's member, and the queue owns the case) and **can only read** Pennine's deal. **Danny** still reads **Brookfield Water**, at Read Only, because he owns a deal on it ("nobody shared it": Salesforce did, by itself), and has **no access** to the case. **Lena** still sees none of it. **Tom** can't see the pumps deal; nobody has shared it with him yet.
 - **Not changed:** everything in `ep-12a` otherwise (accounts Private, the group, the field, the rule **Manchester-supported accounts**, Midway Cold Storage), every org-wide default, every Grant Access Using Hierarchies box, **Manager Groups**, **Keep manual shares when transferring records**, every profile, permission set, user and login setting. **No manual share, no team** (part 3's).
@@ -125,7 +125,6 @@ sf apex run --file scripts/untick-queue-hierarchy.apex
 
 - **A case, and its owner.** A case is a record, so a script makes it and gives it to the queue; in the video it is two sets of clicks.
 - **Taking the case.** An engineer taking the case from the queue is a person clicking; nobody is made for it here (no license), and nobody logs in as anyone.
-- **The queue's "Grant Access Using Hierarchies" box.** The queue file says `doesIncludeBosses` false, so a deploy leaves it unticked (a retrieve and a check-only deploy showed the element is accepted). The script is a safety net: it unticks the box if it came out ticked anyway.
 - **The Sharing Hierarchy and its View.** Screens, not files. `scripts/check-access.apex` (from `ep-12a`) reads Salesforce's own access check.
 - **A hands-on org's licenses and sample roles.** A deploy can't give a Trailhead org more Salesforce licenses, and this folder can't be deployed there.
 
