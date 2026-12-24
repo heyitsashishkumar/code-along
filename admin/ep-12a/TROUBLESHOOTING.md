@@ -4,7 +4,7 @@ Episode 12, part 1's traps come first (the Private default and its recalculation
 
 ## I made accounts Private and nothing changed yet
 
-- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** (51 to 59 seconds in two orgs) from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
+- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** (51 to 76 seconds in three orgs) from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
 - **Fix:** wait. Setup, Quick Find `View Setup Audit Trail` shows the start and the end, and `scripts/check-access.apex` shows the result once it ends. Don't save the page a second time.
 
 ## Sharing rules can take a while
@@ -50,7 +50,7 @@ Episode 12, part 1's traps come first (the Private default and its recalculation
 ## My criteria rule matches nothing
 
 - **Why:** the value is matched exactly. `manchester`, `Manchester ` with a space, or a picklist value you made with another spelling doesn't match `Manchester`. A record with Service Hub empty never matches an **equals** rule.
-- **Fix:** set the account's Service Hub from the picklist (`scripts/set-service-hub.apex` does Brookfield, Pennine and Midway) and check the rule's Value.
+- **Fix:** set the account's Service Hub from the picklist (`scripts/set-service-hub.apex` does Brookfield and Midway) and check the rule's Value.
 
 ## "Include records owned by users who can't have an assigned role" is greyed out
 
