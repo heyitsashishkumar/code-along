@@ -611,7 +611,7 @@ The first record's Unit Number reads `U-00000`, not `U-00001`.
 Tom has Kestrel Service, the app opens on **Accounts**, and the App Launcher finds nothing for `Installed`.
 
 - **Why:** a new custom object gives profiles **no object permissions**. System Administrator gets them automatically, which is why you can see the object. Standard User, Tom's profile, gets none, and a standard profile's object permissions can't be edited. A tab with **Default On** only means the door isn't hidden; he still has no key.
-- **Fix:** give him the key with a permission set. Log out as Tom. Setup, Quick Find `permission sets`, open **Installed Unit Access**, Object Settings, Installed Units, Edit: Tab Settings **Available** and **Visible**, Object Permissions **Read, Create, Edit**, Save. Then give it to Tom: Users, Tom Ashworth, Permission Set Assignments, Edit Assignments, **Installed Unit Access**, Add, Save. Or run `sf apex run --file scripts/give-tom-access.apex`. Log in as Tom again.
+- **Fix:** give him the key with a permission set. Setup, Quick Find `permission sets`, open **Installed Unit Access**, Object Settings, Installed Units, Edit: Tab Settings **Available** and **Visible**, Object Permissions **Read, Create, Edit**, Save. Then give it to Tom: Users, Tom Ashworth, Permission Set Assignments, Edit Assignments, **Installed Unit Access**, Add, Save. Or run `sf apex run --file scripts/give-tom-access.apex`. Nobody needs to log in as Tom: from episode 10 on, the videos never do. Check without logging in: open the record, **Show more actions**, **Sharing Hierarchy**, **View**, or run the `UserRecordAccess` query under **Check without logging in as anyone** in this folder's README.
 
 ## I gave Tom the permission set, and the unit list is empty
 
@@ -708,9 +708,9 @@ The Users list has no **Login** link next to Tom or Lena.
 
 ## Logged in as Tom, I can't see Danny's deal
 
-As Tom, Opportunities is empty, and searching for `Brookfield` finds nothing.
+As Tom, Opportunities shows no Brookfield deal, and searching for `Brookfield` finds the account but no deal.
 
-- **Why:** nothing is wrong. From this episode deals are **Private** on purpose: each person sees only the deals they own, and Danny's deal is Danny's. Tom owns none and nothing else reaches him. Accounts are still **Public Read Only**. (Earlier episodes did log in as Tom, when every deal was readable; this one doesn't.)
+- **Why:** nothing is wrong. From this episode deals are **Private** on purpose: each person sees only the deals they own, and Danny's deal is Danny's. Tom owns none of Danny's or Diane's deals, so he sees neither. (In an org upgraded from ep-09b he can still read **Pennine Pumps - Manchester** through his own account; that isn't a Brookfield deal.) Accounts are still **Public Read Only**. (Earlier episodes did log in as Tom, when every deal was readable; this one doesn't.)
 - **Fix:** none needed. Don't set Opportunity to **Public Read Only** to "fix" it: that undoes the season, and deploying this folder sets it back to **Private**. The video never logs in as Tom or anyone else, and it gives Tom no deal. Check access without logging in: open the deal, **Show more actions**, **Sharing Hierarchy**, **View**. It lists only the owner and people with View All, so Tom isn't there, which is right. Or run the `UserRecordAccess` query under **Check without logging in as anyone** in this folder's README: Tom has no read access to Danny's deal.
 
 ## Danny's deal shows dollars, with no pounds in brackets
