@@ -1,6 +1,36 @@
-# Troubleshooting · ep-11a · The org chart gets a vote
+# Troubleshooting · ep-11b · Can managers just read?
 
-Episode 11, part 1's traps come first (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 11, part 2's traps come first (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## I can't untick Grant Access Using Hierarchies
+
+- **Why:** on a **standard object** the box is ticked and greyed out: Salesforce Help says it is "enabled for most standard objects, but not all of them", and that you can only deselect it for **custom objects** that don't have a default access of Controlled by Parent. Clicking a greyed box does nothing.
+- **Fix:** nothing to fix. Don't look for a way round it; there isn't one for Opportunity. **Cancel** the Edit page and save nothing.
+
+## I took a user's role away and their manager lost their deals
+
+- **Why:** that's the lesson. Diane read Danny's deals through the **role hierarchy**: her role above his. With his role blank, Danny isn't on the stairs, so nobody above him reaches his records. Nothing else was lost: Danny still owns and sees his own deals, and his Manager field is untouched.
+- **Fix:** put the role back: Setup, **Users**, **Danny Reyes**, **Edit**, **Role**: **Sales Rep, Chicago**, **Save**. Diane can read his deals again within seconds. Or run `sf apex run --file scripts/put-danny-diane-in-roles.apex`, which gives him his role again.
+
+## Salesforce let me save a user with no role
+
+- **Why:** it saves without a warning. Salesforce Help says every user must be assigned to a role, or their data won't display in role-based reports, but Setup doesn't stop you. A user with no role is simply off the stairs.
+- **Fix:** nothing to fix in this part: put the role back (card 3). In your own org, give each user a role on purpose.
+
+## My own admin user has no role
+
+- **Why:** that's how this org starts, and a hands-on org too. System Administrator has **View All Data**, so you see every deal anyway.
+- **Fix:** nothing to fix. Don't put your own user in a role here, and never open your own user's Edit page for this.
+
+## My extra user's Managers in the Role Hierarchy says [0]
+
+- **Why:** the list shows only people who sit in a role **above** the user's role. In a hands-on org your own user has no role, so nobody above your extra user has one: the list stays **[0]** with the role on or off. Danny's list reads [1], Diane Foster, only because Diane sits in Chief Revenue Officer above him.
+- **Fix:** nothing to fix. Make sure the extra user's role is set (card 3, then back), and remember the list is on the user's own page, in the links at the top.
+
+## Where is Grant Access Using Hierarchies in the metadata?
+
+- **Why:** it isn't in the object's metadata files, so no deploy here sets or reads it. It is a Setup-only setting.
+- **Fix:** nothing to fix. Sharing Settings, Organization-Wide Defaults, **Edit**, only to look, then **Cancel**.
 
 ## I set the Manager field and nothing changed
 
