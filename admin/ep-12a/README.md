@@ -62,7 +62,7 @@ Finished the clicks of [`ep-11b`](../ep-11b/README.md#by-clicks-no-code-nothing-
    - Setup, **Object Manager**, **Account**, **Fields & Relationships**, **New**, **Picklist**, **Next**. **Field Label**: `Service Hub`. Values, one a line: `Chicago`, `Manchester`, `Munich`. **Next**, through to **Save** (leave the later steps as they come).
    - **Brookfield Water**, **Edit**, **Service Hub**: **Manchester**, **Save**. **Midway Cold Storage**: **Chicago**. (And **Pennine Pumps**: **Manchester**, which the video skips.)
    - Setup, Sharing Settings, Account Sharing Rules, **New**. **Label**: `Manchester-supported accounts`. **Rule Type**: **Based on criteria**. **Field**: **Service Hub**, **Operator**: **equals**, **Value**: `Manchester`. Leave "Include records owned by users who can't have an assigned role" ticked. **Share with**: **Public Groups**, **Manchester Service**. **Read Only**, **Private**, **Private**. **Save**.
-   - Back on Account Sharing Rules, click **Del** beside **Chicago accounts for Manchester** and confirm.
+   - Back on Account Sharing Rules, click **Del** beside the row **Owner in Role and Internal Subordinates: Chief Revenue Officer** (the list shows no label, so find the row by those words) and confirm.
    - Check: Brookfield, **Show more actions**, **Sharing Hierarchy**: Tom's row, **View**: **Reason for Access: Account Sharing Rule**, **Relationship: Group Member**. And without logging in as anyone, run `scripts/check-access.apex` (see "What you should see").
 
 *The click paths in this README follow the script's draft 1 and a click walk by the script's authors (every part by command, not by browser). The folder's own tests were CLI only (see Tested).*
@@ -71,7 +71,7 @@ Finished the clicks of [`ep-11b`](../ep-11b/README.md#by-clicks-no-code-nothing-
 
 **Not walked in a Trailhead Playground.** What the channel's Playground showed when it was only looked at (not clicked in), and what follows from it:
 
-- **Account and Opportunity are Public Read/Write** unless an earlier episode's card changed them. A sharing rule needs a closed default: Help says the org-wide defaults "must be Public Read Only or Private". Card 1 makes accounts Private first, so do it.
+- **Account and Opportunity are Public Read/Write** unless an earlier episode's card changed them. A sharing rule only helps above a closed default: Help says it can only open access up, so it adds something only when the org-wide default is Private or Public Read Only. Card 1 makes accounts Private first, so do it.
 - **No group, queue or team.** Cards 1 and 3 build the role, the group, the field and the rules. Help advises a group for "at least a few users": a group whose role holds nobody is allowed.
 - **18 sample roles under CEO**, and your own user has no role. **Add Role** under your company still makes a top role.
 - **One free Salesforce license, so no Tom, Danny or Diane**, unless you made one extra user in episode 11. Card 1's **Assign Users to Role** can use that user, or you skip it. Card 2's Midway can go to the extra user, or stays yours; its **Sharing Hierarchy** then shows nobody new. Card 3 builds the field and the rule, and the proof is something you watch.
