@@ -1,6 +1,6 @@
 // Episode 12 part 1: the Service Hub picklist's values on the accounts the episode uses:
 //   Brookfield Water      Manchester   (the video: Brookfield, Edit, Service Hub, Save)
-//   Pennine Pumps         Manchester   (this folder only; the video never shows it)
+//   (Pennine Pumps is left blank, as the video leaves it: no script sets it.)
 //   Midway Cold Storage   Chicago      (scripts/add-midway.apex already sets it; this keeps it right)
 // Deploy first: the Service Hub field comes with `sf project deploy start`.
 // Accounts are found by name. Safe to run twice: it changes only what differs. An account that isn't
@@ -10,7 +10,6 @@
 
 Map<String, String> wanted = new Map<String, String>{
     'Brookfield Water' => 'Manchester',
-    'Pennine Pumps' => 'Manchester',
     'Midway Cold Storage' => 'Chicago'
 };
 List<Account> toUpdate = new List<Account>();
