@@ -4,7 +4,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## Tom lost the deal when I changed its owner
 
-- **Why:** a **manual share** belongs to the owner it was made under. By default, changing the owner **deletes** the deal's manual shares (Salesforce Help: the box "Keep manual shares when transferring records" is unticked, and here it stays so). That's the lesson: a share goes with the old owner, and a team stays with the record. In a test org, Tom's share was gone as soon as the owner changed.
+- **Why:** a **manual share** belongs to the owner it was made under. By default, changing the owner **deletes** the deal's manual shares (Salesforce Help: the box "Keep manual shares when transferring records" is unticked, and here it stays so). That's the lesson: change the owner, and by default, the manual shares go. A team can stay when the owner changes. In a test org, Tom's share was gone as soon as the owner changed.
 - **Fix:** share it again after the move (card 1's last step, or `scripts/share-pumps-deal-with-tom.apex`), or put Tom on the deal's team (card 2), which an owner change doesn't delete. Run the share script **after** `give-pumps-deal-to-diane.apex`, never before.
 
 ## Danny lost Brookfield when the deal moved
@@ -44,7 +44,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## `The pumps deal is Danny's again`
 
-- **Why:** an older folder's `give-deals-their-owners.apex` was run after this one (this folder's copy now leaves the deal with Diane). It gives the deal back to Danny, and the owner change deletes Tom's manual share and cuts Danny's team access to Read (he is both owner and team member; in a test org his team row read Read afterwards).
+- **Why:** an older folder's `give-deals-their-owners.apex` was run after this one (this folder's copy now leaves the deal with Diane). It gives the deal back to Danny, and the owner change deletes Tom's manual share, and Danny's team access can change when the deal changes owner (he is both owner and team member; in a test org his team row stayed Edit until the deal moved back to Diane).
 - **Fix:** run `scripts/give-pumps-deal-to-diane.apex`, then `scripts/share-pumps-deal-with-tom.apex`, then `scripts/add-pumps-deal-team.apex`, which now puts Danny's row back to Read/Write (Edit) and leaves Tom's. The team rows themselves are still there after the move; only the access level can need repairing.
 
 ## "No deal called Brookfield Water - pumps" (a script)
@@ -104,7 +104,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## The queue's "Grant Access Using Hierarchies" is ticked
 
-- **Why:** a queue made by a deploy can come out ticked, and a queue made by clicks takes its starting state from the org's setting **Grant Access Using Hierarchies by Default in New Queues** (unticked here). Nobody sits above Tom's role, so ticked or not, nothing changes today.
+- **Why:** the queue file says it should be unticked (`doesIncludeBosses` false), but a queue changed by hand or an older copy of the file can be ticked, and a queue made by clicks takes its starting state from the org's setting **Grant Access Using Hierarchies by Default in New Queues** (unticked here). Nobody sits above Tom's role, so ticked or not, nothing changes today.
 - **Fix:** run `scripts/untick-queue-hierarchy.apex`, or untick the box on the queue's Edit page and **Save**.
 
 ## I added myself to the queue
@@ -119,7 +119,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## I made accounts Private and nothing changed yet
 
-- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** (51 to 59 seconds in two orgs) from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
+- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** (51 to 76 seconds in three orgs) from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
 - **Fix:** wait. Setup, Quick Find `View Setup Audit Trail` shows the start and the end, and `scripts/check-access.apex` shows the result once it ends. Don't save the page a second time.
 
 ## Sharing rules can take a while
@@ -165,7 +165,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 ## My criteria rule matches nothing
 
 - **Why:** the value is matched exactly. `manchester`, `Manchester ` with a space, or a picklist value you made with another spelling doesn't match `Manchester`. A record with Service Hub empty never matches an **equals** rule.
-- **Fix:** set the account's Service Hub from the picklist (`scripts/set-service-hub.apex` does Brookfield, Pennine and Midway) and check the rule's Value.
+- **Fix:** set the account's Service Hub from the picklist (`scripts/set-service-hub.apex` does Brookfield and Midway) and check the rule's Value.
 
 ## "Include records owned by users who can't have an assigned role" is greyed out
 

@@ -50,7 +50,7 @@ Finished the clicks of [`ep-12b`](../ep-12b/README.md#by-clicks-no-code-nothing-
 1. **Share the pumps deal with Tom, change its owner to Diane, then share it again.**
    - **App Launcher**, **Opportunities**, the list view picker, **All Opportunities**, **Brookfield Water - pumps**. (The Kestrel Service app has no Opportunities tab.)
    - **Show more actions**, **Sharing** (not **Sharing Hierarchy**, just below it). In the **Share** dialog: **User**, **Tom Ashworth**, **Opportunity Access: Read Only**, **Save**. The toast says `Record share data for Tom Ashworth was created.`
-   - **Show more actions**, **Change Owner**, **Diane Foster**, leave "Send notification email" unticked, **Submit**. Then **Show more actions**, **Sharing Hierarchy**: Tom is no longer on the list through a manual share (the share was made under the old owner and went with him; the Share dialog itself doesn't list who has a share).
+   - **Show more actions**, **Change Owner**, **Diane Foster**, leave "Send notification email" unticked, **Submit**. Then **Show more actions**, **Sharing Hierarchy**: Tom is no longer on the list through a manual share (change the owner, and by default, the manual shares go; the Share dialog itself doesn't list who has a share).
    - **Show more actions**, **Sharing**, **User**, **Tom Ashworth**, **Read Only**, **Save**, again.
 2. **Switch on Team Selling, then put Danny and Tom on the deal's team.**
    - Setup, Quick Find `Opportunity Team`, **Opportunity Team Settings**, **Enable Team Selling**, **Save**. Under **Page Layout Selection**, tick **Opportunity Layout**, **Save**.
