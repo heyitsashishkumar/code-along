@@ -116,7 +116,7 @@ sf apex run --file scripts/set-service-hub.apex
 sf org open
 ```
 
-(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-12a`.) The first fifteen lines are `ep-11b`'s list ([its README](../ep-11b/README.md#deploy-it)), and the deploy now also brings Private accounts, the role, the group, the field and the rule. **The last four are new.** Each script says `Already there, skipped` if you run it again. The deploy may sit for a minute on Account while Salesforce recalculates.
+(For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-12a`.) Every line down to `put-danny-diane-in-roles` is `ep-11b`'s list ([its README](../ep-11b/README.md#deploy-it)), and the deploy now also brings Private accounts, the role, the group, the field and the rule. **The last four are new.** Each script says `Already there, skipped` if you run it again. The deploy may sit for a minute on Account while Salesforce recalculates.
 
 Already have a `kestrel` org? A new one with the same alias takes over the name. Delete the old one first if you don't need it: `sf org delete scratch --target-org kestrel --no-prompt`.
 
