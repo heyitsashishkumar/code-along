@@ -1,6 +1,66 @@
-# Troubleshooting · ep-12a · Manchester needs Chicago's accounts
+# Troubleshooting · ep-12b · Nobody shared it
 
-Episode 12, part 1's traps come first (the Private default and its recalculation, the role, the group and its member, the two kinds of sharing rule, and the Service Hub field), then episode 11, part 2's (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 12, part 2's traps come first (implicit sharing, the account owner's role settings, queues and the case they own), then episode 12, part 1's traps (the Private default and its recalculation, the role, the group and its member, the two kinds of sharing rule, and the Service Hub field), then episode 11, part 2's (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## Tom can still edit Pennine's deal
+
+- **Why:** the role's **Opportunity Access** is still **edit** (the form's default, which part 1 left), or the change wasn't saved. Tom owns the account Pennine Pumps, and his role decides how far he reaches into its deals: **edit** gives Read and Edit, **view** gives Read.
+- **Fix:** Setup, **Roles**, **Set Up Roles**, **Expand All**, **Head of Service, Manchester**, **Edit**: **Opportunity Access**: the "can **view** all opportunities" choice, **Save**. Or deploy this folder (`sf project deploy start --ignore-conflicts`). Check with `scripts/check-access.apex`: Tom on Pennine's deal says READ.
+
+## Tom can't see Pennine's deal at all
+
+- **Why:** the account Pennine Pumps must be **Tom's** (he owns it) and Tom must be **in** his role. An account owner with no role gets nothing on the account's deals and cases (Help: "Sharing access on related opportunities and cases is No Access"). Or the deal isn't on Pennine Pumps.
+- **Fix:** run `scripts/put-tom-in-his-role.apex` (part 1's) and check that **Pennine Pumps** is owned by Tom and that **Pennine Pumps - Manchester** sits on it.
+
+## Danny can still read Brookfield, and nobody shared it
+
+- **Why:** that's the lesson. Danny owns a deal on Brookfield Water, and Salesforce gives a user who can see a deal, case or contact **Read Only** access to its account, by itself, even when accounts are Private. It reads the account and **only** the account.
+- **Fix:** nothing to fix. Check it with the **Sharing Hierarchy**: **View** beside Danny says **Reason for Access: Associated record owner or sharing**. Never make Danny's deal go away to "fix" it.
+
+## The Sharing Hierarchy list is shorter than the video's
+
+- **Why:** the list shows only people who have **more** access than the org-wide default. At Public Read/Write or Public Read Only, fewer people qualify, so a hands-on org or an org that skipped `ep-12a`'s Private default shows few rows. It also hides nobody who matters: Salesforce's own system users are on it too.
+- **Fix:** make accounts Private (`ep-12a`'s card 1) and look again. Use **Sharing Hierarchy**, not **Sharing**, the item above it, which is part 3's.
+
+## I can't give the case to the queue: Queues isn't in the Change Owner list
+
+- **Why:** a queue appears in a record's **Change Owner** only if the queue's **Supported Objects** include that object. If **Case** isn't in the queue's list, the queue isn't offered. And the dialog's picker starts on **Users**: change it to **Queues** before you type.
+- **Fix:** Setup, **Queues**, **Manchester Cases**, **Edit**, add **Case** under **Supported Objects**, **Save**. Or deploy this folder: the queue's file lists Case.
+
+## The queue accepts an account or a deal
+
+- **Why:** it doesn't. A queue can own cases, leads, orders and custom objects' records, never an account or a deal. If a Change Owner list shows the queue on one, the queue wasn't made by this folder.
+- **Fix:** nothing to fix: give accounts and deals to a user. Part 1's group is the way to share them with a team.
+
+## Tom can't open the queue's case
+
+- **Why:** Tom is only a member through the group **Manchester Service**, whose member is his role. If the queue has no member, or Tom isn't in the role, or the case isn't owned by the queue, he has no access. In the test org the case showed **EDIT** with Max Access **All** for Tom, and nothing for Danny or Lena.
+- **Fix:** check the queue's **Queue Members**: **Public Group: Manchester Service**; check Tom's role (`scripts/put-tom-in-his-role.apex`); and the case's **Case Owner**: **Manchester Cases**. Run `scripts/check-access.apex`.
+
+## Danny can read Brookfield's case
+
+- **Why:** he shouldn't. His read on Brookfield doesn't open its cases: cases are Private and the queue's members are Manchester Service. If he can, he owns the case, or the case's owner isn't the queue, or cases were changed to Public.
+- **Fix:** look at the case's owner and at Setup, **Sharing Settings**: **Case: Private**.
+
+## "The queue Manchester Cases is missing" (a script)
+
+- **Why:** the deploy brings the queue; the scripts don't make it.
+- **Fix:** `sf project deploy start --ignore-conflicts` from this folder, then the script.
+
+## The queue's "Grant Access Using Hierarchies" is ticked
+
+- **Why:** a queue made by a deploy can come out ticked, and a queue made by clicks takes its starting state from the org's setting **Grant Access Using Hierarchies by Default in New Queues** (unticked here). Nobody sits above Tom's role, so ticked or not, nothing changes today.
+- **Fix:** run `scripts/untick-queue-hierarchy.apex`, or untick the box on the queue's Edit page and **Save**.
+
+## I added myself to the queue
+
+- **Why:** a queue's members get the owner's access to its cases, which you already have as admin. It adds nothing but noise, and it makes your own user part of the list.
+- **Fix:** open the queue, **Edit**, remove yourself, **Save**. Never edit your own user's page for this.
+
+## I made the queue twice
+
+- **Why:** you did card 3 by clicks and gave the queue another label or name, and the deploy added `Manchester Cases` beside it.
+- **Fix:** open **Queues**, delete the one you don't want after moving any case to the other (**Change Owner**).
 
 ## I made accounts Private and nothing changed yet
 
