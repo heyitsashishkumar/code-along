@@ -1,6 +1,61 @@
-# Troubleshooting · ep-12b · Nobody shared it
+# Troubleshooting · ep-12c · Who keeps the deal?
 
-Episode 12, part 2's traps come first (implicit sharing, the account owner's role settings, queues and the case they own), then episode 12, part 1's traps (the Private default and its recalculation, the role, the group and its member, the two kinds of sharing rule, and the Service Hub field), then episode 11, part 2's (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 12, part 3's traps come first (manual shares and the owner change, opportunity teams, account teams and the highest level of access), then episode 12, part 2's (implicit sharing, the account owner's role settings, queues and the case they own), then episode 12, part 1's traps (the Private default and its recalculation, the role, the group and its member, the two kinds of sharing rule, and the Service Hub field), then episode 11, part 2's (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## Tom lost the deal when I changed its owner
+
+- **Why:** a **manual share** belongs to the owner it was made under. By default, changing the owner **deletes** the deal's manual shares (Salesforce Help: the box "Keep manual shares when transferring records" is unticked, and here it stays so). That's the lesson: a share goes with the old owner, and a team stays with the record. In a test org, Tom's share was gone as soon as the owner changed.
+- **Fix:** share it again after the move (card 1's last step, or `scripts/share-pumps-deal-with-tom.apex`), or put Tom on the deal's team (card 2), which an owner change doesn't delete. Run the share script **after** `give-pumps-deal-to-diane.apex`, never before.
+
+## Danny lost Brookfield when the deal moved
+
+- **Why:** Danny read Brookfield because he owned a deal on it (part 2's implicit sharing). When the deal moved to Diane, that way in went. Salesforce lets a person who can see a deal read its account; with no deal and no other way, no account.
+- **Fix:** nothing to fix: it comes back when Danny is on the deal's team (card 2), which gives him the deal again and, through it, Brookfield.
+
+## The Sharing dialog won't list Tom
+
+- **Why:** a deal can be shared only with someone who **already reads its account**, or by someone who can share the account. Tom reads Brookfield through part 1's rule. If he doesn't (the rule is missing, or Brookfield's Service Hub isn't Manchester), Help says the dialog stops you then (not tried here with Tom). And at **Public Read/Write** the Sharing item still shows, but sharing adds nothing.
+- **Fix:** check part 1's rule and Brookfield's Service Hub (`scripts/set-service-hub.apex`), then share again.
+
+## The Sharing item is there, but sharing adds nothing
+
+- **Why:** a share can only open more than the org-wide default, never less. If the default for deals is **Public Read/Write** (a hands-on org's), everyone already has the most a share can give.
+- **Fix:** nothing to fix. In this folder's org, deals are Private, so a share does add.
+
+## I can't set a team member below the default
+
+- **Why:** Help says a team member's access "must be equal to or less restrictive than the org-wide default. You can grant team members more access than the default, but not less." With accounts and deals Private, Private is the lowest.
+- **Fix:** pick a level at or above the default. For Tom's Opportunity Access on Brookfield's team, **Private** is allowed because it equals the default.
+
+## I can't find a Service team role
+
+- **Why:** the default team roles are seven: Account Manager, Channel Manager, Executive Sponsor, Lead Qualifier, **Pre-Sales Consultant**, Sales Manager, Sales Rep. None is called Service. The video uses **Pre-Sales Consultant**, the closest.
+- **Fix:** use Pre-Sales Consultant, or add a role of your own under Setup, **Team Roles**. The team scripts use Pre-Sales Consultant and Sales Rep, so they fail if you delete those.
+
+## The Opportunity Team or Account Team list isn't on the page
+
+- **Why:** switching a team on doesn't put its list on a layout: the **Page Layout Selection** boxes do. A layout of yours may not be one of the three this folder changes (Opportunity Layout, Account Layout, Dealer Account Layout).
+- **Fix:** tick the layout under Opportunity Team Settings or Account Teams, **Save**, or add the list to your layout in Object Manager, Page Layouts. This folder's deploy brings the three.
+
+## Team Selling won't switch off, or I switched it off and the teams vanished
+
+- **Why:** Help says disabling Opportunity Teams or Account Teams is an **irreversible process** that deletes every team of that kind. That is why this folder switches them on for good and the README says not to switch them off.
+- **Fix:** don't switch them off. If you did, run `scripts/add-pumps-deal-team.apex` and `scripts/add-tom-to-brookfield-team.apex` again after switching them on (`sf project deploy start --ignore-conflicts`).
+
+## `The pumps deal is Danny's again`
+
+- **Why:** an older folder's `give-deals-their-owners.apex` was run after this one. It gives the deal back to Danny, and the owner change deletes Tom's manual share.
+- **Fix:** run `scripts/give-pumps-deal-to-diane.apex`, then `scripts/share-pumps-deal-with-tom.apex`. The team members survive the move.
+
+## "No deal called Brookfield Water - pumps" (a script)
+
+- **Why:** the earlier folders' scripts haven't run in this org, so the deal doesn't exist.
+- **Fix:** do the new-org path from the top, or `sf apex run --file scripts/add-deals.apex` and the scripts after it, in the README's order.
+
+## The deploy says it "Cannot find related list" on a layout (not tested with the switches off)
+
+- **Why:** the team lists exist only once Team Selling and Account Teams are on, and the layouts ask for them. Salesforce reports `Cannot find related list` for a list name it doesn't know, and a team list is unknown until its feature is on (the order was not tested in a deploy of layouts alone).
+- **Fix:** deploy the whole folder (`sf project deploy start --ignore-conflicts`), which brings the switches too, or deploy `force-app/main/default/settings` first.
 
 ## Tom can still edit Pennine's deal
 
