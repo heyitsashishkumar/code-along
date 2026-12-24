@@ -20,7 +20,7 @@ for (Case c : [SELECT Id, Subject FROM Case]) {
 for (String first : new List<String>{ 'Tom', 'Danny', 'Diane', 'Lena' }) {
     List<User> found = [SELECT Id, Name FROM User WHERE FirstName = :first AND IsActive = true LIMIT 1];
     if (found.isEmpty()) {
-        System.debug('ACCESS ' + first + ': not in this org, skipped');
+        System.debug('ACCESS ' + first + ': not active in this org, skipped');
         continue;
     }
     List<String> lines = new List<String>();
