@@ -978,10 +978,10 @@ The Users list has no **Login** link next to Tom or Lena.
 
 ## Logged in as Tom, I can't see Danny's deal
 
-As Tom, Opportunities is empty, and searching for `Brookfield` finds nothing.
+As Tom, Opportunities shows no Brookfield deal, and searching for `Brookfield` finds the account but no deal.
 
-- **Why:** a new Enterprise Edition org starts Account and Opportunity sharing at **Private**: each person sees only the records they own, and Danny's deal is yours (Owen's). Our org was changed off screen before recording (see the README's sharing note). Sharing is taught in a later episode.
-- **Fix:** log out as Tom. Setup, Quick Find `sharing`, Sharing Settings, Edit. Set **Account** to **Public Read Only**, then **Opportunity** to **Public Read Only**, Save. Salesforce won't take Opportunity Public Read Only while Account is still Private, so set Account first, or both at once. Or deploy this folder: it sets both. Wait a minute while Salesforce recalculates sharing, then log in as Tom again.
+- **Why:** nothing is wrong. Deals and accounts are both **Private** on purpose. Tom reads **Brookfield Water** through part 1's account sharing rule, and this part makes his role's Opportunity Access **Read** and gives his team a case queue. It gives him no access to Danny's or Diane's deals.
+- **Fix:** none needed. Don't set Opportunity to **Public Read Only** to "fix" it: that undoes the season, and deploying this folder sets it back to **Private**. Nobody logs in as Tom in the video. Check access without logging in: **Brookfield Water**, **Show more actions**, **Sharing Hierarchy**, **View**, or run `scripts/check-access.apex` (Tom: **READ** on Brookfield, none on Midway and both Brookfield deals, **EDIT** on the queue's case).
 
 ## Danny's deal shows dollars, with no pounds in brackets
 
@@ -1016,7 +1016,7 @@ Spring Bank Holiday is there, but its **Business Hours** list is empty.
 Nothing arrived, and nothing will.
 
 - **Why:** their emails are made up. `example.com` is reserved for examples, so no mail reaches a real person. The users script also sends no welcome email.
-- **Fix:** none needed. Nobody logs in as Tom in this episode. To see what he can open, use the record's **Sharing Hierarchy** (View) or its **Sharing** button, or run `scripts/check-access.apex`.
+- **Fix:** none needed. Nobody logs in as Tom in this episode. To see what he can open, use the record's **Sharing Hierarchy** (View), or run `scripts/check-access.apex`.
 
 ## "No matching record found" when setting the time zone
 
