@@ -1,6 +1,6 @@
 // Episode 12 part 2: the queue Manchester Cases has "Grant Access Using Hierarchies" left unticked, as
 // the video's Queue Edit page leaves it (this org's own default for new queues is unticked). A deploy
-// of a queue can't say so: Queue metadata has no such setting, and a deployed queue comes out ticked.
+// of a queue can't say so: Queue metadata has no such setting, and a deployed queue can come out ticked (measured ticked in one test org, unticked in another).
 // This script unticks it (the queue's DoesIncludeBosses). Nobody sits above Tom's role, so nothing
 // else changes today; it keeps the folder as the video shows it.
 // Deploy first: `sf project deploy start` brings the queue. The queue is found by name.
