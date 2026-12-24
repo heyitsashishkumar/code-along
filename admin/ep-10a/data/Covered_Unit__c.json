@@ -1,0 +1,28 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Covered_Unit__c",
+                "referenceId": "Covered_Unit__cRef1"
+            },
+            "Contract__c": "@ContractRef1",
+            "Installed_Unit__c": "@Installed_Unit__cRef1"
+        },
+        {
+            "attributes": {
+                "type": "Covered_Unit__c",
+                "referenceId": "Covered_Unit__cRef2"
+            },
+            "Contract__c": "@ContractRef1",
+            "Installed_Unit__c": "@Installed_Unit__cRef2"
+        },
+        {
+            "attributes": {
+                "type": "Covered_Unit__c",
+                "referenceId": "Covered_Unit__cRef3"
+            },
+            "Contract__c": "@ContractRef1",
+            "Installed_Unit__c": "@Installed_Unit__cRef3"
+        }
+    ]
+}
