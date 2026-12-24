@@ -795,8 +795,8 @@ The Users list has no **Login** link next to Tom or Lena.
 
 As Tom, Opportunities is empty, and searching for `Brookfield` finds nothing.
 
-- **Why:** a new Enterprise Edition org starts Account and Opportunity sharing at **Private**: each person sees only the records they own, and Danny's deal is yours (Owen's). Our org was changed off screen before recording (see the README's sharing note). Sharing is taught in a later episode.
-- **Fix:** log out as Tom. Setup, Quick Find `sharing`, Sharing Settings, Edit. Set **Account** to **Public Read Only**, then **Opportunity** to **Public Read Only**, Save. Salesforce won't take Opportunity Public Read Only while Account is still Private, so set Account first, or both at once. Or deploy this folder: it sets both. Wait a minute while Salesforce recalculates sharing, then log in as Tom again.
+- **Why:** nothing is wrong. Deals are **Private** on purpose (since EP 10). This episode opens them **upward** only: Diane, Danny's manager, reads and edits his deals through the role hierarchy. Tom isn't in that hierarchy (he has no role), so he still sees none. Accounts are still **Public Read Only**.
+- **Fix:** none needed. Don't set Opportunity to **Public Read Only** to "fix" it: that undoes the season, and deploying this folder sets it back to **Private**. The video never logs in as Tom or Diane. Check access without logging in: the deal's **Show more actions**, **Sharing Hierarchy**, **View** (Diane's row says why she can open it; Tom isn't listed), or the `UserRecordAccess` query under **Check without logging in as anyone** in this folder's README: Diane has access to Danny's deal, Tom has none.
 
 ## Danny's deal shows dollars, with no pounds in brackets
 
