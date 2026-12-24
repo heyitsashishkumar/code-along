@@ -746,8 +746,8 @@ The Users list has no **Login** link next to Tom or Lena.
 
 As Tom, Opportunities is empty, and searching for `Brookfield` finds nothing.
 
-- **Why:** a new Enterprise Edition org starts Account and Opportunity sharing at **Private**: each person sees only the records they own, and Danny's deal is yours (Owen's). Our org was changed off screen before recording (see the README's sharing note). Sharing is taught in a later episode.
-- **Fix:** log out as Tom. Setup, Quick Find `sharing`, Sharing Settings, Edit. Set **Account** to **Public Read Only**, then **Opportunity** to **Public Read Only**, Save. Salesforce won't take Opportunity Public Read Only while Account is still Private, so set Account first, or both at once. Or deploy this folder: it sets both. Wait a minute while Salesforce recalculates sharing, then log in as Tom again.
+- **Why:** nothing is wrong. Deals are **Private** on purpose since part 1: each person sees only the deals they own, and Danny's deal is Danny's. This part changes no one's access to deals (it is about which objects get which default, and a sharing rule can only open records up). Tom owns none, so he sees none. Accounts are still **Public Read Only**.
+- **Fix:** none needed. Don't set Opportunity to **Public Read Only** to "fix" it: that undoes the season, and deploying this folder sets it back to **Private**. Nobody logs in as Tom in the video. Check access without logging in: the deal's **Show more actions**, **Sharing Hierarchy**, **View** (Tom isn't listed, which is right), or the `UserRecordAccess` query in [`ep-10a`'s README](../ep-10a/README.md) under **Check without logging in as anyone**: Tom has no read access to Danny's deal.
 
 ## Danny's deal shows dollars, with no pounds in brackets
 
