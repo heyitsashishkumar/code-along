@@ -13,6 +13,7 @@
     <label>Kestrel Service</label>
     <navType>Standard</navType>
     <tabs>Installed_Unit__c</tabs>
+    <tabs>Job_Grade__c</tabs>
     <tabs>standard-Account</tabs>
     <tabs>standard-Case</tabs>
     <tabs>standard-report</tabs>
