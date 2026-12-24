@@ -1,6 +1,61 @@
-# Troubleshooting · ep-13a · Nobody outside HR
+# Troubleshooting · ep-13b · Why can't Anita see it?
 
-Episode 13, part 1's traps come first (a field made by metadata, field-level security against page layouts, the page that takes a while to show a new field, a field with no object, and the scripts), then episode 12, part 3's traps (manual shares and the owner change, opportunity teams, account teams and the highest level of access), then episode 12, part 2's (implicit sharing, the account owner's role settings, queues and the case they own), then episode 12, part 1's traps (the Private default and its recalculation, the role, the group and its member, the two kinds of sharing rule, and the Service Hub field), then episode 11, part 2's (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 13, part 2's traps come first (a user, a license, and the three locks in order: the object, then the record, then the field), then episode 13, part 1's traps (a field made by metadata, field-level security against page layouts, a field with no object, and the scripts), then episode 12, part 3's and the earlier episodes'.
+
+## `License Limit Exceeded - Salesforce`, or "No Salesforce license is free"
+
+- **Why:** the practice org has **5 Salesforce licenses and all 5 are used** (you, Tom, Lena, Danny and Diane) until Lena's login is deactivated. A new user, Anita, needs one.
+- **Fix:** run `scripts/deactivate-lena.apex` first (or by clicks, card 1: **Active** unticked on Lena's user, **OK**, **Save**), then `scripts/add-anita.apex`. Check **Setup**, **Company Information**, **User Licenses**: Salesforce should read 4 used before Anita and 5 after. **Deactivate only Lena. Never your own user.**
+
+## `Duplicate Username`
+
+- **Why:** a username must be unique across **every Salesforce org in the world**, not just yours.
+- **Fix:** by clicks, add another number: `anita.rao.<any other number>@kestrel.example`. The script tries a new number itself, up to three times.
+
+## Anita is "not active" or isn't there when I run the checks
+
+- **Why:** `scripts/give-anita-salary-bands.apex` and `scripts/check-three-locks.apex` look for an **active** Anita Rao. She isn't made until `add-anita.apex` has run, and that needs a free license.
+- **Fix:** run `deactivate-lena.apex`, then `add-anita.apex`, then `give-anita-salary-bands.apex`.
+
+## "No permission set Salary Bands Read"
+
+- **Why:** the permission set comes with the deploy, and it wasn't deployed (or you deleted it).
+- **Fix:** `sf project deploy start --ignore-conflicts` from this folder, then `scripts/give-anita-salary-bands.apex` again.
+
+## Anita can't see Job Grades at all (the first lock)
+
+- **Why:** her profile, **Minimum Access - Salesforce**, gives no object permission, and a **field permission opens nothing without its object**. Salary Bands Read in part 1 gave Salary Band and no **Read** on Job Grades. In **View Summary**, **Object Permissions** has no Job Grade row. Order: object, then record, then field.
+- **Fix:** give the set **Read** on Job Grades and the tab: **Permission Sets**, **Salary Bands Read**, **Object Settings**, **Job Grades**, **Edit**, **Read** and the tab **Visible**, **Save**. Or deploy this folder. **Never** Edit, Create, Delete, View All Fields or Modify All.
+
+## Anita sees the grades, but no Salary Band
+
+- **Why:** the **field** lock or the page. Check **View Summary**, **Field Permissions**, **Job Grade**, **Salary Band**: **Read Access** ticked, **Edit Access** not, **Access Granted By** the set. If it is, the **page layout** may not have Salary Band yet (**Job Grade Layout**), or it hasn't reached her (Salesforce Help: up to an hour). A page layout only arranges the record page: it decides whether the field sits there, not whether she may read it.
+- **Fix:** put **Salary Band** in **Information** on **Job Grade Layout** (this folder does), and wait. Check it without her: `sf apex run --file scripts/check-three-locks.apex` says `field Salary Band open (read only)`.
+
+## Field Accessibility says Hidden for Anita's profile, and she can read the field
+
+- **Why:** **Field Accessibility** shows **profiles only**, never permission sets. Her profile gives no field, and her set does.
+- **Fix:** nothing to fix. Read her answer in **View Summary**, **Field Permissions**, or with `scripts/check-three-locks.apex`.
+
+## Tom can't see Lakeside plant
+
+- **Why:** that is the **record** lock, not the field. Tom opens deals (the object is open), but deals are **Private**, and nothing opens Lakeside to him: **Show more actions**, **Sharing Hierarchy** on the deal has no Tom row. Adding a field permission wouldn't help.
+- **Fix:** nothing to fix: it is what episode 12 built. (A record is opened by the owner, the role hierarchy or sharing, never by a field setting.)
+
+## Danny sees the pumps deal but not Max Discount
+
+- **Why:** that is the **field** lock. Danny's object and record are open; **Max Discount** is hidden for **Kestrel Sales Rep** by field-level security (part 1). A page layout wouldn't change it.
+- **Fix:** nothing to fix: it is what part 1 built.
+
+## Diane can't open a job grade
+
+- **Why:** the **object** lock. **Standard User** has no permission on Job Grade, and her profile is Standard User.
+- **Fix:** nothing to fix. Check with `scripts/check-three-locks.apex`: `object SHUT`. (A field check reads **hidden** for her too, but only because the object is shut.)
+
+## Lena is back, or I need her back
+
+- **Why:** a deactivated user is only inactive. Nothing deletes her.
+- **Fix:** tick **Active** on her user page. It needs a free Salesforce license, so Anita would have to take another path (a user can't be deleted). An older folder's `add-users.apex` won't bring her back: it skips a user that exists.
 
 ## Max Discount or Salary Band is missing, even for me
 

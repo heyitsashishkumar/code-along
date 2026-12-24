@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Gives the Salary Band field on Job Grade, read only. It gives no object permission on Job Grades: a field permission opens nothing without its object. Assigned to nobody in episode 13, part 1.</description>
+    <description>Gives the Salary Band field on Job Grade, read only, and the object it sits on: Read on Job Grade and its tab. Never Edit Access. Assigned to Anita in episode 13, part 2.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>Job_Grade__c.Salary_Band__c</field>
@@ -8,4 +8,18 @@
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Salary Bands Read</label>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Job_Grade__c</object>
+        <viewAllFields>false</viewAllFields>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <tabSettings>
+        <tab>Job_Grade__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
 </PermissionSet>
