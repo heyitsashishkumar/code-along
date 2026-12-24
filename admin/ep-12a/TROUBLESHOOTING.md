@@ -1,6 +1,96 @@
-# Troubleshooting · ep-11b · Can managers just read?
+# Troubleshooting · ep-12a · Manchester needs Chicago's accounts
 
-Episode 11, part 2's traps come first (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+Episode 12, part 1's traps come first (the Private default and its recalculation, the role, the group and its member, the two kinds of sharing rule, and the Service Hub field), then episode 11, part 2's (the greyed box, a user with no role and a role taken away and put back), then episode 11, part 1's (roles, the Manager field and the Role and Manager scripts), then episode 10, part 2's (the Edit page and the outside default), then episode 10, part 1's (owners, the org-wide default and the recalculation), then episode 9, part 2's (permission set groups and muting permission sets), then episode 9, part 1's (profiles, object permissions, Delete, permission sets that only add), then episode 8, part 2's (login hours, IP ranges, MFA and the new profile), then episode 8, part 1's (users, licenses, Freeze and Deactivate, Add Multiple Users and the new scripts), then episode 7, part 2's (Dynamic Forms, a new field, visibility rules and the script), then episode 7, part 1's (Lightning pages, compact layouts and activation), then every earlier episode's, in the order they are listed. The messages marked as copied were copied from a real terminal (Salesforce CLI 2.138.6) when this folder or an earlier one was tested in a fresh scratch org. The video was made on a Mac. Nothing was tested on Windows, so a Windows message is described here, never quoted. If yours isn't listed, paste the exact error in the video's comments and say whether you're on Windows or Mac. See [ep-02b's TROUBLESHOOTING.md](../ep-02b/TROUBLESHOOTING.md) for the currency and time zone traps.
+
+## I made accounts Private and nothing changed yet
+
+- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **40 seconds** from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
+- **Fix:** wait. Setup, Quick Find `View Setup Audit Trail` shows the start and the end, and `scripts/check-access.apex` shows the result once it ends. Don't save the page a second time.
+
+## Sharing rules can take a while
+
+- **Why:** a new, edited or deleted sharing rule starts a recalculation too (a few seconds here: the test org showed 6 to 16 seconds for a new rule). Salesforce Help says these calculations "can take a while" in a big org, and emails you when a long one finishes.
+- **Fix:** wait, then look again. Tom's access appears when the recalculation ends, not before.
+
+## Tom still can't see Brookfield Water
+
+- **Why, in order of how often:** the rule only shares accounts whose **Service Hub** equals **Manchester**, so Brookfield's Service Hub must be **Manchester** (card 3, or `scripts/set-service-hub.apex`); the group must hold Tom's role (`scripts/add-manchester-service-member.apex`) and Tom must be in that role (`scripts/put-tom-in-his-role.apex`); accounts must be Private, and the recalculation must have ended.
+- **Fix:** run `scripts/check-access.apex`. If Tom says `none` on Brookfield, check those four things in that order. Never log in as Tom to find out.
+
+## The group has no members, or I can't add Tom to it
+
+- **Why:** a public group's members aren't in the deploy (Group metadata has no member list), and **Tom isn't a member himself**: the group's member is his **role**, with everyone below it. On Setup's Public Group page, **Search** lists **Roles and Internal Subordinates**, not users, for that.
+- **Fix:** run `scripts/add-manchester-service-member.apex`, or on the group's **Edit** page choose **Roles and Internal Subordinates**, **Head of Service, Manchester**, **Add**, **Save**. "A rule names a group or a role, never one person" is the point.
+
+## Setup says Manchester Service has "Grant Access Using Hierarchies" ticked, and I don't know why
+
+- **Why:** it is the box's default on a new public group (and this folder leaves it that way). Salesforce Help says that when it is ticked, "any records shared with users in this group are also shared with users higher in the hierarchy". Tom's role is a top role, so nobody sits above him and it changes nothing here.
+- **Fix:** nothing to fix. Leave it ticked.
+
+## Share with doesn't list Tom, or any person
+
+- **Why:** a sharing rule shares with a **public group, a role, or a role and its subordinates**, never a single user. In the test org the list offered **Public Groups**, **Roles** and **Roles and Internal Subordinates**.
+- **Fix:** share with the group **Manchester Service**. If it isn't in the list, deploy the folder (it brings the group) or make it by card 1.
+
+## The owner rule opened Midway but not Brookfield
+
+- **Why:** that's the lesson, not a mistake. An owner-based rule follows **who owns** the records: "owned by members of Roles and Internal Subordinates: Chief Revenue Officer" opens what Danny and Diane own, which is Midway. **Owen owns Brookfield, and Owen has no role**, so no owner rule on a role reaches it. A criteria rule follows what is **in** the record instead.
+- **Fix:** delete the owner rule (card 3, **Del**) and use the criteria rule. This folder never holds the owner rule.
+
+## My rule opened every deal on the account
+
+- **Why:** on an account rule, **Opportunity Access** and **Case Access** are their own settings. At **Read Only** they open every deal or case on every shared account, whoever owns them. In the test org Tom read every deal on an account at Read Only. The video sets **Private** on both, so Tom reads Brookfield and none of its deals.
+- **Fix:** edit the rule: **Opportunity Access: Private**, **Case Access: Private**, **Save** (Salesforce recalculates).
+
+## The criteria rule's Field list doesn't offer the field I want
+
+- **Why:** a criteria rule's field must be a type Salesforce Help allows: a **picklist** (like Service Hub), text, number, date, checkbox and the like. Help leaves out formula fields and fields "whose values are derived from other fields", so **Installed Value** (a roll-up) and **Unit Count** aren't offered. A free-text field such as Billing Country matches letter for letter, upper and lower case included.
+- **Fix:** use a picklist, as the video does: Service Hub, **equals**, `Manchester`.
+
+## My criteria rule matches nothing
+
+- **Why:** the value is matched exactly. `manchester`, `Manchester ` with a space, or a picklist value you made with another spelling doesn't match `Manchester`. A record with Service Hub empty never matches an **equals** rule.
+- **Fix:** set the account's Service Hub from the picklist (`scripts/set-service-hub.apex` does Brookfield, Pennine and Midway) and check the rule's Value.
+
+## "Include records owned by users who can't have an assigned role" is greyed out
+
+- **Why:** Salesforce Help says you can't change it after the rule is saved. This folder's rule has it ticked, the box's default (it matters for records owned by someone with no role, like Owen's Brookfield).
+- **Fix:** nothing to fix. To change it, delete the rule and make it again.
+
+## `Invalid field Service_Hub__c for Account` (a script)
+
+- **Why:** a new field is hidden from everyone, your admin included, until a permission set or profile says otherwise, and this folder's permission set **Kestrel Practice** does. Either the deploy didn't finish, or your admin doesn't have the permission set.
+- **Fix:** `sf project deploy start --ignore-conflicts` again, then `sf org assign permset --name Kestrel_Practice` (it says it's already assigned if it is), then the script.
+
+## I can't find the Add Role link, or Tom isn't in the Assign Users to Role list
+
+- **Why:** **Add Role** sits under a role on Set Up Roles, **Expand All** first; the one under your company name (Kestrel Industrial) makes a **top** role. **Assign Users to Role** lists people who have **no role** when you search **All Unassigned**. Tom has none at the end of `ep-11b`. If you already put him in another role, search for that role instead.
+- **Fix:** or run `scripts/put-tom-in-his-role.apex`. It leaves a user in another role alone and says so.
+
+## I changed a user and a password box was ticked
+
+- **Why:** every **User Edit** page has "Generate new password and notify user immediately" at the foot. Saved ticked, it resets that user's password and sends an email. This part's clicks never need a User Edit page: Tom's role goes in through the role's **Assign Users to Role**, and the scripts send nothing.
+- **Fix:** untick it before any Save on a user. Never log in as anyone, and never open your own user's page for this.
+
+## Midway Cold Storage is there twice, or Tom can see it
+
+- **Why:** two copies come from doing card 2 by clicks and also running `scripts/add-midway.apex`; the script skips if the name already exists, so it adds none. Tom can see Midway only while the temporary **owner rule** exists.
+- **Fix:** delete the copy you don't want, and the owner rule (card 3). Midway should be Danny's, Service Hub **Chicago**.
+
+## "The role Head of Service, Manchester is missing" or "The group Manchester Service ... is missing" (a script)
+
+- **Why:** the scripts need the deploy first: it brings the role and the group.
+- **Fix:** `sf project deploy start --ignore-conflicts` from this folder, then the script.
+
+## "Salesforce has not made the role's own group yet" (a script)
+
+- **Why:** each role gets its own "Role and Internal Subordinates" group a moment after the role is made, and the script found it too soon.
+- **Fix:** wait a minute, run `scripts/add-manchester-service-member.apex` again.
+
+## The deploy rejects the sharing rule
+
+- **Why:** the rule needs the group and the field to exist in the same deploy or before it, and needs a closed default for accounts. Deploy the whole folder (`sf project deploy start --ignore-conflicts`), not just the rule's file.
+- **Fix:** deploy the folder. Don't deploy `sharingRules` alone into an org that has no Service Hub field yet.
 
 ## I can't untick Grant Access Using Hierarchies
 
