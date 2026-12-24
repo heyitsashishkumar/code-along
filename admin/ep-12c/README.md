@@ -24,6 +24,7 @@ ep-12c/
   scripts/add-pumps-deal-team.apex            NEW: Danny and Tom on the deal's team
   scripts/share-pumps-deal-with-tom.apex      NEW: Tom's manual share, made again
   scripts/add-tom-to-brookfield-team.apex     NEW: Tom on Brookfield's account team
+  scripts/give-deals-their-owners.apex        CHANGED: leaves the pumps deal with Diane
   force-app/ (the rest), data/, config/, other scripts   as in ep-12b
   README.md  TROUBLESHOOTING.md               NEW: what part 3 changed and its click cards
 ```
@@ -50,7 +51,7 @@ Finished the clicks of [`ep-12b`](../ep-12b/README.md#by-clicks-no-code-nothing-
    - **App Launcher**, **Opportunities**, the list view picker, **All Opportunities**, **Brookfield Water - pumps**. (The Kestrel Service app has no Opportunities tab.)
    - **Show more actions**, **Sharing** (not **Sharing Hierarchy**, just below it). In the **Share** dialog: **User**, **Tom Ashworth**, **Opportunity Access: Read Only**, **Save**. The toast says `Record share data for Tom Ashworth was created.`
    - **Show more actions**, **Change Owner**, **Diane Foster**, leave "Send notification email" unticked, **Submit**. Then **Show more actions**, **Sharing Hierarchy**: Tom is no longer on the list through a manual share (the share was made under the old owner and went with him; the Share dialog itself doesn't list who has a share).
-   - **Sharing**, **User**, **Tom Ashworth**, **Read Only**, **Save**, again.
+   - **Show more actions**, **Sharing**, **User**, **Tom Ashworth**, **Read Only**, **Save**, again.
 2. **Switch on Team Selling, then put Danny and Tom on the deal's team.**
    - Setup, Quick Find `Opportunity Team`, **Opportunity Team Settings**, **Enable Team Selling**, **Save**. Under **Page Layout Selection**, tick **Opportunity Layout**, **Save**.
    - **Brookfield Water - pumps**, **Opportunity Team** (the last related list; scroll to it), **Add Opportunity Team Members** (in the list's ▾ menu if you don't see it). Row 1: **Danny Reyes**, Team Role **Sales Rep**, Opportunity Access **Read/Write**. Row 2: **Tom Ashworth**, Team Role **Pre-Sales Consultant**, **Read Only**. **Save**.
@@ -65,7 +66,7 @@ Finished the clicks of [`ep-12b`](../ep-12b/README.md#by-clicks-no-code-nothing-
 
 **Not walked in a Trailhead Playground.** What the channel's Playground showed when it was only looked at (not clicked in), and what follows from it:
 
-- **Account and Opportunity are Public Read/Write**, so a manual share or a team **adds nothing you can see** there (the **Sharing** item still shows). Help: a share or a team member never gives less than the default.
+- **If your accounts aren't Private yet** (part 1's card 1 makes them Private): Account and Opportunity are Public Read/Write in a hands-on org, so a manual share or a team **adds nothing you can see** there (the **Sharing** item still shows). Help: a share or a team member never gives less than the default.
 - **Teams are off there** (the same two switches, in cards 2 and 3, should work; not walked), and there is **no public group or queue**.
 - **Two Salesforce licenses, one used**, so you have at most the one extra user episode 11's card offered, and **no Danny, Diane or Tom**. Each card runs on that extra user if you made one: share any deal you own with them and read the toast; put them on any deal's team or any account's team. If you made none, watch.
 - **Your account layouts may differ** from Account Layout and Dealer Account Layout, so the **Page Layout Selection** list may show other names.
@@ -117,6 +118,8 @@ sf org open
 
 (For a ZIP download the first line is `cd Downloads/code-along-main/admin/ep-12c`.) Every line down to `untick-queue-hierarchy` is `ep-12b`'s list ([its README](../ep-12b/README.md#deploy-it)), and the deploy now also switches the two team features on and brings the three layouts. **The last four are new, and their order matters:** the deal changes owner **before** it is shared and before the team is added (an owner change deletes a manual share). Each script says `Already there, skipped` if you run it again. **`give-deals-their-owners.apex` runs once, in the middle of the list; never run it again afterwards.**
 
+If `give-danny-contract-reps` says `Outdated`, wait a few seconds and run it again.
+
 Already have a `kestrel` org? A new one with the same alias takes over the name. Delete the old one first if you don't need it: `sf org delete scratch --target-org kestrel --no-prompt`.
 
 ### The org you already have
@@ -126,6 +129,7 @@ Your `kestrel` org is at the end of episode 12, part 2 (`ep-12b`). From **this**
 ```bash
 cd code-along/admin/ep-12c
 sf config set target-org kestrel
+sf project deploy start --ignore-conflicts --source-dir force-app/main/default/settings
 sf project deploy start --ignore-conflicts
 sf apex run --file scripts/give-pumps-deal-to-diane.apex
 sf apex run --file scripts/add-pumps-deal-team.apex
@@ -134,7 +138,7 @@ sf apex run --file scripts/add-tom-to-brookfield-team.apex
 ```
 
 - **`sf config set target-org kestrel`** tells the CLI which org to use **in this folder**. Without it every command here stops with `No default environment found`. Do it once per folder.
-- **Deploy** with `--ignore-conflicts`, because each folder is its own project. It switches Team Selling and Account Teams on (no recalculation to wait for) and brings the three layouts, which now show the team lists.
+- **Two deploys, in this order, with `--ignore-conflicts`** (each folder is its own project). The first switches Team Selling and Account Teams on (no recalculation to wait for). The second brings the three layouts, which then show the team lists. **Don't do it in one deploy:** with Team Selling still off, Salesforce saves **Opportunity Layout** without its **Opportunity Team** list and says nothing, and deploying again says `Nothing to deploy`. If that happened to you, see TROUBLESHOOTING.
 - **The four scripts, in this order.** The owner moves first, then the team, then the share; each finds its people and its deal by name and skips what is already there.
 - **Done the cards by clicks already?** Then the deploy says `Succeeded`, and the scripts say `Already there, skipped`. The deploy overwrites those three layouts with this folder's versions, so a layout you changed by hand is replaced.
 - **Not on `ep-12b` yet** (your org is at the end of `ep-12a`)? Do `ep-12b`'s existing-org steps first.
@@ -150,9 +154,9 @@ sf apex run --file scripts/add-tom-to-brookfield-team.apex
 ## What you should see
 
 - **Setup, Opportunity Team Settings:** **Enable Team Selling** ticked. **Account Teams:** **Account Teams Enabled** ticked.
-- **Brookfield Water - pumps:** **Opportunity Owner: Diane Foster**. **Opportunity Team** list: **Danny Reyes** (Sales Rep, Read/Write) and **Tom Ashworth** (Pre-Sales Consultant, Read Only). **Sharing**: Tom Ashworth, Read Only, **Manual**.
+- **Brookfield Water - pumps:** **Opportunity Owner: Diane Foster**. **Opportunity Team** list: **Danny Reyes** (Sales Rep, Read/Write) and **Tom Ashworth** (Pre-Sales Consultant, Read Only). **Show more actions**, **Sharing Hierarchy**, **View** beside Tom: a team row and a manual share (`OpportunityShare` row cause **Manual**, Read). The **Sharing** dialog itself doesn't list who has a share.
 - **Brookfield Water, Account Team:** **Tom Ashworth**, Pre-Sales Consultant, Account Read/Write, Case Read Only, Opportunity Private.
 - **Everything else as `ep-12b`:** accounts Private, the group, the field and the one rule (**Manchester-supported accounts**), Midway Cold Storage, the queue **Manchester Cases** and its case, Tom's role at Opportunity Access view, Salesforce 5 · 5 · 0.
 - **Who can read what** (`sf apex run --file scripts/check-access.apex`): **Tom** **EDIT** on Brookfield, none on Midway, **READ** on the pumps deal, none on Lakeside, **READ** on Pennine's deal, **EDIT** (All) on the queue's case; **Danny** **READ** on Brookfield, **EDIT** (Edit, not All: no delete) on the pumps deal, none on Lakeside and the case; **Diane** **READ** on Brookfield, **EDIT** (All) on the pumps deal and Lakeside; **Lena** none on everything. In the share rows (`OpportunityShare` on the pumps deal): Diane **Owner**, Tom **Team** and **Manual** (both Read), Danny **Team** (Edit).
 
-> **Tested:** 24 Dec 2026, Salesforce CLI 2.138.6, one-day Enterprise scratch orgs on a Dev Hub, CLI only (nobody logged in as anyone; nothing was opened in a browser). **A new org** followed the new-org path to the end. **An org built new from `ep-12a`, taken through `ep-12b`'s existing-org path** took this folder's existing-org path (one deploy that switched the teams on and changed the layouts, then the four scripts). A second run of each script said `Already there, skipped`. The two orgs were compared by `scripts/check-access.apex` and read back by SOQL. Before the scripts, in the `ep-12b` org, Tom had none on the pumps deal and Danny owned it; after them: access (UserRecordAccess) **Tom** EDIT on Brookfield, none on Midway and Lakeside, READ on the pumps deal; **Danny** READ on Brookfield, EDIT (Edit) on the pumps deal; **Diane** EDIT (All) on the pumps deal and Lakeside; **Lena** none on everything; Salesforce 5 · 5. The share rows (AccountShare and OpportunityShare) were as listed above. In a development org the owner change was seen to delete Tom's manual share (the video's Short 14), and the share made again was Read, row cause Manual. **Not tested:** the Setup clicks (Opportunity Team Settings, Account Teams, the Page Layout Selection boxes, the Sharing and Change Owner dialogs, the team dialogs, the Sharing Hierarchy) by browser, a login as anyone (so Tom's own list was never opened), and a Trailhead hands-on org (a Playground).
+> **Tested:** 24 Dec 2026, Salesforce CLI 2.138.6, one-day Enterprise scratch orgs on a Dev Hub, CLI only (nobody logged in as anyone; nothing was opened in a browser). **A new org** followed the new-org path to the end. **An org built new from `ep-12a`, taken through `ep-12b`'s existing-org path** took this folder's existing-org path (round 1 used one deploy; round 2 found that one deploy with Team Selling still off saves Opportunity Layout without its Opportunity Team list, so the path now deploys the settings first, then the folder, then the four scripts). A second run of each script said `Already there, skipped`. The two orgs were compared by `scripts/check-access.apex` and read back by SOQL. Before the scripts, in the `ep-12b` org, Tom had none on the pumps deal and Danny owned it; after them: access (UserRecordAccess) **Tom** EDIT on Brookfield, none on Midway and Lakeside, READ on the pumps deal; **Danny** READ on Brookfield, EDIT (Edit) on the pumps deal; **Diane** EDIT (All) on the pumps deal and Lakeside; **Lena** none on everything; Salesforce 5 · 5. The share rows (AccountShare and OpportunityShare) were as listed above. In a development org the owner change was seen to delete Tom's manual share (the video's Short 14), and the share made again was Read, row cause Manual. **Not tested:** the Setup clicks (Opportunity Team Settings, Account Teams, the Page Layout Selection boxes, the Sharing and Change Owner dialogs, the team dialogs, the Sharing Hierarchy) by browser, a login as anyone (so Tom's own list was never opened), and a Trailhead hands-on org (a Playground).

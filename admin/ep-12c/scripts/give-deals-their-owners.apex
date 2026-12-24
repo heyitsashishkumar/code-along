@@ -33,7 +33,9 @@ if (pumps.isEmpty()) {
     throw new IllegalArgumentException('No deal called Brookfield Water - pumps. Run scripts/add-deals.apex first.');
 }
 List<Opportunity> toSave = new List<Opportunity>();
+Boolean pumpsLeftWithDiane = false;
 if (pumps[0].OwnerId == diane[0].Id) {
+    pumpsLeftWithDiane = true;
     System.debug('Left alone: Brookfield Water - pumps is Diane Foster\'s (episode 12 part 3), so it was not given back to Danny.');
 } else if (pumps[0].OwnerId != danny[0].Id) {
     pumps[0].OwnerId = danny[0].Id;
@@ -59,8 +61,12 @@ if (lakeside.isEmpty()) {
 }
 
 if (toSave.isEmpty()) {
-    System.debug('Already there, skipped: Danny owns Brookfield Water - pumps and Diane owns Brookfield Water - Lakeside plant');
+    if (pumpsLeftWithDiane) {
+        System.debug('Already there, skipped: Diane owns both Brookfield deals');
+    } else {
+        System.debug('Already there, skipped: Danny owns Brookfield Water - pumps and Diane owns Brookfield Water - Lakeside plant');
+    }
 } else {
     upsert toSave;
-    System.debug('Done: Danny Reyes owns Brookfield Water - pumps; Diane Foster owns Brookfield Water - Lakeside plant (' + toSave.size() + ' change(s))');
+    System.debug('Done: ' + toSave.size() + ' change(s). Diane Foster owns Brookfield Water - Lakeside plant; ' + (pumpsLeftWithDiane ? 'the pumps deal was left with Diane.' : 'Danny Reyes owns Brookfield Water - pumps.'));
 }

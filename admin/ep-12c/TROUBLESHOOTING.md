@@ -34,8 +34,8 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## The Opportunity Team or Account Team list isn't on the page
 
-- **Why:** switching a team on doesn't put its list on a layout: the **Page Layout Selection** boxes do. A layout of yours may not be one of the three this folder changes (Opportunity Layout, Account Layout, Dealer Account Layout).
-- **Fix:** tick the layout under Opportunity Team Settings or Account Teams, **Save**, or add the list to your layout in Object Manager, Page Layouts. This folder's deploy brings the three.
+- **Why:** switching a team on doesn't put its list on a layout: the **Page Layout Selection** boxes do. A layout of yours may not be one of the three this folder changes (Opportunity Layout, Account Layout, Dealer Account Layout). Or you deployed the whole folder **in one go with Team Selling still off**: Salesforce then saves Opportunity Layout without its Opportunity Team list, with no error (measured: the deploy said it changed the layout, and the list wasn't there), and a second deploy says `Nothing to deploy`.
+- **Fix:** with Team Selling on (deploy `force-app/main/default/settings` first), run the measured repair: `sf project deploy start --ignore-conflicts --metadata "Layout:Opportunity-Opportunity Layout"`. Or tick the layout under Opportunity Team Settings or Account Teams, **Save**, or add the list to your layout in Object Manager, Page Layouts.
 
 ## Team Selling won't switch off, or I switched it off and the teams vanished
 
@@ -52,10 +52,10 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 - **Why:** the earlier folders' scripts haven't run in this org, so the deal doesn't exist.
 - **Fix:** do the new-org path from the top, or `sf apex run --file scripts/add-deals.apex` and the scripts after it, in the README's order.
 
-## The deploy says it "Cannot find related list" on a layout (not tested with the switches off)
+## The deploy says it "Cannot find related list" on a layout, or the deploy worked and the Opportunity Team list is missing
 
-- **Why:** the team lists exist only once Team Selling and Account Teams are on, and the layouts ask for them. Salesforce reports `Cannot find related list` for a list name it doesn't know, and a team list is unknown until its feature is on (the order was not tested in a deploy of layouts alone).
-- **Fix:** deploy the whole folder (`sf project deploy start --ignore-conflicts`), which brings the switches too, or deploy `force-app/main/default/settings` first.
+- **Why:** the team lists exist only once Team Selling and Account Teams are on, and the layouts ask for them. Measured in a full-folder deploy with the switches still off: **no error**, `Changed Layout Opportunity-Opportunity Layout`, but the saved layout had no Opportunity Team list (both Account layouts did get theirs). Salesforce drops a list it doesn't know yet. A second deploy then says `Nothing to deploy`, so deploying the whole folder again doesn't help. (The exact `Cannot find related list` text was not reproduced.)
+- **Fix:** deploy the settings first, then the layout: `sf project deploy start --ignore-conflicts --source-dir force-app/main/default/settings`, then `sf project deploy start --ignore-conflicts --metadata "Layout:Opportunity-Opportunity Layout"` (the measured repair), then `sf project deploy start --ignore-conflicts`.
 
 ## Tom can still edit Pennine's deal
 
@@ -119,7 +119,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## I made accounts Private and nothing changed yet
 
-- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **40 seconds** from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
+- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** (51 to 59 seconds in two orgs) from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
 - **Fix:** wait. Setup, Quick Find `View Setup Audit Trail` shows the start and the end, and `scripts/check-access.apex` shows the result once it ends. Don't save the page a second time.
 
 ## Sharing rules can take a while
@@ -206,6 +206,11 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 - **Why:** the rule needs the group and the field to exist in the same deploy or before it, and the account default must be Private or Public Read Only for the rule to add anything. Deploy the whole folder (`sf project deploy start --ignore-conflicts`), not just the rule's file.
 - **Fix:** deploy the folder. Don't deploy `sharingRules` alone into an org that has no Service Hub field yet.
+
+## The deploy says contactAccessLevel is missing
+
+- **Why:** this happens only if you wrote your own sharing rule file. Salesforce's rule file needs `contactAccessLevel` under `accountSettings` even when Contact is Controlled by Parent, where the rule form has no Contact Access box. Measured: `Required field is missing: contactAccessLevel`.
+- **Fix:** copy `force-app/main/default/sharingRules/Account.sharingRules-meta.xml` from this folder and change only its names and values.
 
 ## I can't untick Grant Access Using Hierarchies
 
