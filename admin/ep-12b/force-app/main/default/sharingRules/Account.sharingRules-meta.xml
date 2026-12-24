@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Manchester_supported_accounts</fullName>
+        <accessLevel>Read</accessLevel>
+        <accountSettings>
+            <caseAccessLevel>None</caseAccessLevel>
+            <contactAccessLevel>Read</contactAccessLevel>
+            <opportunityAccessLevel>None</opportunityAccessLevel>
+        </accountSettings>
+        <description>Accounts that Manchester supports: Service Hub equals Manchester, shared read only with the public group Manchester Service. Deals and cases stay private.</description>
+        <label>Manchester-supported accounts</label>
+        <sharedTo>
+            <group>Manchester_Service</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Service_Hub__c</field>
+            <operation>equals</operation>
+            <value>Manchester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>
