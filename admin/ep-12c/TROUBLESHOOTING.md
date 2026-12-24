@@ -4,8 +4,8 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## Tom lost the deal when I changed its owner
 
-- **Why:** a **manual share** belongs to the owner it was made under. By default, changing the owner **deletes** the deal's manual shares (Salesforce Help: the box "Keep manual shares when transferring records" is unticked, and here it stays so). That's the lesson: change the owner, and by default, the manual shares go. A team can stay when the owner changes. In a test org, Tom's share was gone as soon as the owner changed.
-- **Fix:** share it again after the move (card 1's last step, or `scripts/share-pumps-deal-with-tom.apex`), or put Tom on the deal's team (card 2), which an owner change doesn't delete. Run the share script **after** `give-pumps-deal-to-diane.apex`, never before.
+- **Why:** by default, changing the owner **deletes** the deal's manual shares (Salesforce Help: the box "Keep manual shares when transferring records" is unticked, and here it stays so). That's the lesson: change the owner, and by default, the manual shares go. A team can stay when the owner changes. In a test org, Tom's share was gone as soon as the owner changed.
+- **Fix:** share it again after the move (card 1's last step, or `scripts/share-pumps-deal-with-tom.apex`), or put Tom on the deal's team (card 2): a team can stay when the owner changes, if you pick **Keep Opportunity Team**. Run the share script **after** `give-pumps-deal-to-diane.apex`, never before.
 
 ## Danny lost Brookfield when the deal moved
 
@@ -119,7 +119,7 @@ Episode 12, part 3's traps come first (manual shares and the owner change, oppor
 
 ## I made accounts Private and nothing changed yet
 
-- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** (51 to 76 seconds in three orgs) from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
+- **Why:** Salesforce recalculates who sees what, and a change to an org-wide default is the big one. In the test org it took about **a minute** from "Started default internal access update" to "Finished Organization-Wide Defaults update" in Setup's audit trail; a bigger org takes much longer. Until it finishes, access can still look like the old default.
 - **Fix:** wait. Setup, Quick Find `View Setup Audit Trail` shows the start and the end, and `scripts/check-access.apex` shows the result once it ends. Don't save the page a second time.
 
 ## Sharing rules can take a while
@@ -1071,7 +1071,7 @@ Spring Bank Holiday is there, but its **Business Hours** list is empty.
 Nothing arrived, and nothing will.
 
 - **Why:** their emails are made up. `example.com` is reserved for examples, so no mail reaches a real person. The users script also sends no welcome email.
-- **Fix:** none needed. You test as Tom with the **Login** link in the Users list, which needs no password.
+- **Fix:** none needed. Nobody logs in as Tom in this episode. To see what he can open, use the record's **Sharing Hierarchy** (View) or its **Sharing** button, or run `scripts/check-access.apex`.
 
 ## "No matching record found" when setting the time zone
 
