@@ -4,7 +4,7 @@ The code at the end of **video 23** of *LWC & Apex from Zero: Code Along*, "#23 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#23 · LWC: A List of Tiles](VIDEO-LINK-TO-FILL-IN)
+Video: [#23 · LWC: A List of Tiles](https://youtu.be/gQvUOqLiyL4)
 
 This folder is the whole project at the end of video 23: video 22's project, plus a new `contactList` component and two changed files in `customerDesk`.
 
