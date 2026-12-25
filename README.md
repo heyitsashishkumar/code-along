@@ -28,6 +28,7 @@ One playlist that builds Miller Supply's **Customer Desk** from zero: the screen
 | 18 | Spacing and Text with Classes | [018-lwc-css-slds](018-lwc-css-slds/) |
 | 19 | A Cream Card | [019-lwc-cream-card](019-lwc-cream-card/) |
 | 20 | Your Component's Tag | [020-lwc-component-tag](020-lwc-component-tag/) |
+| 21 | Parent and Children: the Customer Desk Box | [021-lwc-customer-desk](021-lwc-customer-desk/) |
 | 31 | Load Your Sample Customers into Your Org | [031-lwc-sample-customers](031-lwc-sample-customers/) |
 | 42 | The Lead Source Dropdown | [042-lwc-lead-source-dropdown](042-lwc-lead-source-dropdown/) |
 | 47 | Your First Apex Class | [047-apex-first-class](047-apex-first-class/) |

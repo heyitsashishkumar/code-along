@@ -4,7 +4,7 @@ The code at the end of **video 21** of *LWC & Apex from Zero: Code Along*, "#21 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#21 · LWC: Parent and Children: the Customer Desk Box](VIDEO-LINK-TO-FILL-IN)
+Video: [#21 · LWC: Parent and Children: the Customer Desk Box](https://youtu.be/H614GXk_hCI)
 
 This folder is the whole project at the end of video 21: video 20's project (`020-lwc-component-tag`), plus one new component, `customerDesk`. Every other component is as video 20 left it.
 
