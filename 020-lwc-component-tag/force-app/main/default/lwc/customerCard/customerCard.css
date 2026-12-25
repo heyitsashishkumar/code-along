@@ -1,0 +1,8 @@
+.details {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+:host {
+    --slds-c-card-color-background: #FFF8E1;
+}
