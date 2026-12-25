@@ -4,7 +4,7 @@ The code at the end of **video 22** of *LWC & Apex from Zero: Code Along*, "#22 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#22 · LWC: Parent to Child: @api (One Tile, One Customer)](VIDEO-LINK-TO-FILL-IN)
+Video: [#22 · LWC: Parent to Child: @api (One Tile, One Customer)](https://youtu.be/gNTBywb8t5A)
 
 This folder is the whole project at the end of video 22: video 21's project, plus a new `contactTile` component and two changed files in `customerDesk`.
 
