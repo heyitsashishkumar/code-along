@@ -4,7 +4,7 @@ The code at the end of **video 20** of *LWC & Apex from Zero: Code Along*, "Your
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#20 · LWC: Your Component's Tag (c- and Kebab Case)](VIDEO-LINK-TO-FILL-IN)
+Video: [#20 · LWC: Your Component's Tag (c- and Kebab Case)](https://youtu.be/BqpqKuTaVQo)
 
 ## What you built
 
