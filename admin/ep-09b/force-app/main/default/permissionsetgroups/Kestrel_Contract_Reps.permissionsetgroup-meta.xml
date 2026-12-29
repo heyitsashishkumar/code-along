@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>The contract reps' keys in one place: Installed Unit Access, with Create, Edit, Delete and Modify All Records on Installed Units muted (look, don't touch).</description>
+    <label>Kestrel Contract Reps</label>
+    <mutingPermissionSets>No_Pump_Edits</mutingPermissionSets>
+    <permissionSets>Installed_Unit_Access</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>
