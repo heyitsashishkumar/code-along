@@ -2,7 +2,7 @@
 
 The finished org for **The Accidental Admin, episode 9, part 2**. Start the episode from [`ep-09a`](../ep-09a/); this folder is what your org looks like at the end of part 2. The next episode starts from here. Stuck on an error? See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-> **Draft:** the episode's script was approved on 27 Dec 2026 and the video isn't made yet. This folder follows the script; a label or a step may still change when the video is built.
+> **The video is finished and not public yet.** Its link goes here once it is out.
 
 > **Edition note:** like `ep-09a`, the video's org and yours are **Enterprise Edition**, with **5 Salesforce licenses**, all 5 used (you, Tom, Lena, Danny and Diane). This episode adds **no user**.
 
