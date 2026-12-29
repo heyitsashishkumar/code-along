@@ -32,6 +32,8 @@ ep-08b/
 
 > **The deployed profile is a trimmed clone.** Clicking **Clone** in Setup copies every permission Standard User has. A deploy can't clone: `Kestrel Inside Sales.profile-meta.xml` is a profile of its own that carries Standard User's trimmed copy in this folder (app visibility, the field permissions, page layouts, record types and the Installed Unit tab) plus the three things above. Use the clicks below if you want the full copy.
 
+> **A deployed Kestrel Inside Sales has no access to Accounts.** A deployed profile starts with only five Read rows (like Minimum Access - Salesforce), and this folder's file carries no object permissions: tested 27 Dec 2026, the deployed profile has **5** object-permission rows where Standard User has **49**, and none for Accounts. Nobody is on the profile in this episode, so the story doesn't need them. If you want a Kestrel Inside Sales that can open Accounts, clone it by clicks (card 1), or deploy [`ep-09a`](../ep-09a/), whose profile files carry Standard User's 49 object permissions (Accounts Delete off).
+
 ## See the changes on GitHub
 
 This folder was added in two commits: a plain copy of `ep-08a` (`copy ep-08a to ep-08b`), then the episode's changes. Open the pull request or the second commit on GitHub: green lines are what episode 8b added. On your own computer: `git diff --no-index admin/ep-08a admin/ep-08b`.
@@ -105,7 +107,7 @@ sf project deploy start --ignore-conflicts
 
 ### What a deploy can't do
 
-- **Cloning.** A deploy can't copy a profile: it creates **Kestrel Inside Sales** with Standard User's *trimmed* copy from this folder, not every permission Standard User has. Card 1 clones the real one.
+- **Cloning.** A deploy can't copy a profile: it creates **Kestrel Inside Sales** with Standard User's *trimmed* copy from this folder, not every permission Standard User has, and **no object permissions** beyond five Read rows (no Accounts). Card 1 clones the real one.
 - **Moving Danny** (or anyone) to the profile and back, and **trying a login**. Users aren't metadata, and the test is a login that is refused. Card 4 shows the clicks. Nobody is on the new profile after a deploy.
 - **Reading Login History and Setup Audit Trail.** They're Setup pages that show what happened. A deploy leaves nothing to see.
 - **Ticking Identity Verification's MFA box**, and **the clone's profile page dates.** Neither is in this folder on purpose.
