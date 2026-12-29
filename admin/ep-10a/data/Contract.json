@@ -1,0 +1,15 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Contract",
+                "referenceId": "ContractRef1"
+            },
+            "AccountId": "@AccountRef1",
+            "Status": "Draft",
+            "StartDate": "2027-01-01",
+            "ContractTerm": 12,
+            "CurrencyIsoCode": "USD"
+        }
+    ]
+}

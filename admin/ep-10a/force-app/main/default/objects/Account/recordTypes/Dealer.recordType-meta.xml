@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Dealer_Compact</compactLayoutAssignment>
+    <description>Sells and installs Kestrel pumps for its own customers</description>
+    <label>Dealer</label>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reseller</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>
