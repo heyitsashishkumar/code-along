@@ -34,6 +34,7 @@ One playlist that builds Miller Supply's **Customer Desk** from zero: the screen
 | 24 | Child to Parent: a Tile Speaks Up | [024-lwc-child-to-parent](024-lwc-child-to-parent/) |
 | 25 | From an Id to a Customer | [025-lwc-find-and-the-empty-box](025-lwc-find-and-the-empty-box/) |
 | 26 | A Setter: Initials | [026-lwc-setter-and-initials](026-lwc-setter-and-initials/) |
+| 27 | Events That Bubble | [027-lwc-events-that-bubble](027-lwc-events-that-bubble/) |
 | 31 | Load Your Sample Customers into Your Org | [031-lwc-sample-customers](031-lwc-sample-customers/) |
 | 42 | The Lead Source Dropdown | [042-lwc-lead-source-dropdown](042-lwc-lead-source-dropdown/) |
 | 47 | Your First Apex Class | [047-apex-first-class](047-apex-first-class/) |

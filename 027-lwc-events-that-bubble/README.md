@@ -4,7 +4,7 @@ The code at the end of **video 27** of *LWC & Apex from Zero: Code Along*, "#27 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#27 · LWC: Events That Bubble, and the Wall They Stop At](VIDEO-LINK-TO-FILL-IN)
+Video: [#27 · LWC: Events That Bubble, and the Wall They Stop At](https://youtu.be/GxPv0yyfITA)
 
 This folder is the whole project at the end of video 27: video 26's project, with two changed files, `contactList.html` and `contactTile.js`. No new component and no meta file changed. There is **no expose step**: the desk already holds the list, so the desk is unchanged, and only the list and the tile change inside it.
 
