@@ -4,7 +4,7 @@ The code at the end of **video 24** of *LWC & Apex from Zero: Code Along*, "#24 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#24 · LWC: Child to Parent: a Tile Speaks Up (CustomEvent)](VIDEO-LINK-TO-FILL-IN)
+Video: [#24 · LWC: Child to Parent: a Tile Speaks Up (CustomEvent)](https://youtu.be/XcQv7KJ_jaE)
 
 This folder is the whole project at the end of video 24: video 23's project, with four changed files, two in `contactTile` and two in `contactList`. No new component and no meta file changed. The desk and every other component are as video 23 left them.
 
