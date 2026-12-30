@@ -1,0 +1,9 @@
+<template>
+    <div onselect={handleSelect}>
+        <template for:each={contacts} for:item="contact">
+            <c-contact-tile key={contact.Id}
+                contact={contact}></c-contact-tile>
+        </template>
+    </div>
+    <p lwc:if={selectedContact}>Selected: {selectedContact.Name}</p>
+</template>
