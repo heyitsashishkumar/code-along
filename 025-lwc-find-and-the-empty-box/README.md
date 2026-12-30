@@ -4,7 +4,7 @@ The code at the end of **video 25** of *LWC & Apex from Zero: Code Along*, "#25 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: VIDEO-LINK-TO-FILL-IN
+Video: https://youtu.be/alkT_Sm47h4
 
 This folder is the whole project at the end of video 25: video 24's project, with two changed files, both in `contactList`.
 
