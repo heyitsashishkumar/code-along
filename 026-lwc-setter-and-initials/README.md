@@ -4,7 +4,7 @@ The code at the end of **video 26** of *LWC & Apex from Zero: Code Along*, "#26 
 
 Something went wrong? Open [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Video: [#26 · LWC: A Setter: Work It Out When the Parent Hands It In](VIDEO-LINK-TO-FILL-IN)
+Video: [#26 · LWC: A Setter: Work It Out When the Parent Hands It In](https://youtu.be/bdjTAXWLeM0)
 
 This folder is the whole project at the end of video 26: video 25's project, with two changed files, both in `contactTile`. No new component and no meta file changed. `contactList` (video 25's two files), the desk and every other component are as video 25 left them.
 
